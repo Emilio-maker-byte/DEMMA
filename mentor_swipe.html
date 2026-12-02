@@ -117,6 +117,74 @@
       font-weight: 700;
     }
 
+    /* ----- Edit filters button (left side of the screen) ----- */
+    .filter-bar {
+      width: 100%;
+      display: flex;
+      justify-content: flex-start;
+      margin-top: -12px;
+      margin-bottom: 18px;
+    }
+
+    .filter-bar .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .filter-bar svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* ----- Match count + how many are left ----- */
+    .progress {
+      width: 100%;
+      max-width: 420px;
+    }
+
+    .progress[hidden] {
+      display: none;
+    }
+
+    .progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .match-count {
+      font-family: "Sora", sans-serif;
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .left-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: #555555;
+    }
+
+    .progress-track {
+      height: 8px;
+      border-radius: 999px;
+      background-color: #dddddd;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0;
+      border-radius: 999px;
+      background-color: #2b2b2b;
+      transition: width 0.3s ease;
+    }
+
     /* ----- Card stack ----- */
     .deck {
       position: relative;
@@ -521,6 +589,288 @@
       background-color: #f1f1f1;
     }
 
+    /* ----- Slide-out filter panel (opens from the left) ----- */
+    .fp-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 20;
+      background-color: rgba(0, 0, 0, 0.35);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+    }
+
+    .fp-backdrop.open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.25s ease;
+    }
+
+    .filter-panel {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      z-index: 30;
+      width: min(400px, 100vw);
+      display: flex;
+      flex-direction: column;
+      background-color: #ffffff;
+      border-right: 2px solid #2b2b2b;
+      box-shadow: 8px 0 24px rgba(0, 0, 0, 0.12);
+      transform: translateX(-100%);
+      visibility: hidden;
+      transition: transform 0.25s ease, visibility 0s linear 0.25s;
+    }
+
+    .filter-panel.open {
+      transform: translateX(0);
+      visibility: visible;
+      transition: transform 0.25s ease;
+    }
+
+    body.fp-lock {
+      overflow: hidden;
+    }
+
+    .fp-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 20px 6px;
+    }
+
+    .fp-head h2 {
+      font-family: "Sora", sans-serif;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .fp-close {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      border: 1.5px solid #2b2b2b;
+      border-radius: 50%;
+      background-color: #ffffff;
+      color: #2b2b2b;
+      cursor: pointer;
+    }
+
+    .fp-close:hover {
+      background-color: #f1f1f1;
+    }
+
+    .fp-close svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .fp-count {
+      padding: 0 20px 14px;
+      border-bottom: 1.5px solid #e2e2e2;
+      font-size: 14px;
+      font-weight: 700;
+      color: #555555;
+    }
+
+    .fp-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .fp-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-top: 10px;
+    }
+
+    .fp-label {
+      font-family: "Sora", sans-serif;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .fp-link {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: #555555;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .fp-note {
+      font-size: 13px;
+      color: #555555;
+    }
+
+    .fp-field {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #2b2b2b;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 14px;
+      color: #2b2b2b;
+      background-color: #ffffff;
+    }
+
+    select.fp-field {
+      appearance: none;
+      cursor: pointer;
+      padding-right: 40px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b2b2b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 16px;
+    }
+
+    .fp-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .fp-chip {
+      position: relative;
+    }
+
+    .fp-chip input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .fp-chip > span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border: 1.5px solid #2b2b2b;
+      border-radius: 999px;
+      background-color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .fp-chip > span:hover {
+      background-color: #f1f1f1;
+    }
+
+    .fp-chip > span::before {
+      content: "+";
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    .fp-chip input:checked + span {
+      background-color: #2b2b2b;
+      color: #ffffff;
+    }
+
+    .fp-chip input:checked + span::before {
+      content: "\2713";
+    }
+
+    .fp-chip input:focus-visible + span {
+      outline: 3px solid #8a8a8a;
+      outline-offset: 2px;
+    }
+
+    /* How many mentors work in this career */
+    .fp-chip .fp-num {
+      min-width: 20px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background-color: #e8e8e8;
+      color: #2b2b2b;
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .fp-chip input:checked + span .fp-num {
+      background-color: #ffffff;
+    }
+
+    .fp-add {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .fp-more {
+      margin-top: 14px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #2b2b2b;
+    }
+
+    .fp-foot {
+      padding: 14px 20px 20px;
+      border-top: 1.5px solid #e2e2e2;
+    }
+
+    .fp-foot .pill-btn {
+      width: 100%;
+      padding: 12px 20px;
+      font-size: 15px;
+    }
+
+    .fp-close:focus-visible,
+    .fp-link:focus-visible,
+    .fp-field:focus,
+    .fp-more:focus-visible {
+      outline: 3px solid #8a8a8a;
+      outline-offset: 2px;
+    }
+
+    /* ----- "Filters applied" message (shows for a few seconds after the panel closes) ----- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 104px; /* just above the bottom nav */
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100% - 40px);
+      padding: 12px 20px;
+      border-radius: 999px;
+      background-color: #2b2b2b;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
     /* Bottom Navigation (same floating pill as home) */
     .bottom-nav {
       display: grid;
@@ -598,15 +948,38 @@
       <div class="left-side">
         <div class="intro">
           <h1>Your Mentor Matches</h1>
-          <p class="subtitle">Swipe right to add a mentor to your coffee chat list, or left to pass. <a href="coffee_filtered_page_2.html">Edit your filters</a></p>
+          <p class="subtitle">Swipe right to add a mentor to your coffee chat list, or left to pass.</p>
         </div>
       </div>
 
       <!-- Bottom: deck + coffee chat list -->
       <div class="right-side">
+        <!-- Left side of the page, above the deck + list. Opens the filter panel. -->
+        <div class="filter-bar">
+          <button type="button" class="pill-btn outline" id="open-filters" aria-controls="filter-panel" aria-expanded="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="4" y1="6" x2="20" y2="6"></line>
+              <line x1="7" y1="12" x2="17" y2="12"></line>
+              <line x1="10" y1="18" x2="14" y2="18"></line>
+            </svg>
+            Edit Your Filters
+          </button>
+        </div>
+
         <div class="layout">
           <section class="deck-area" aria-label="Mentor cards">
             <p class="notice" id="notice" hidden></p>
+
+            <!-- How many mentors matched the filters, and how many are left to view -->
+            <div class="progress" id="progress" hidden>
+              <div class="progress-row">
+                <span class="match-count" id="match-count"></span>
+                <span class="left-count" id="left-count" aria-live="polite"></span>
+              </div>
+              <div class="progress-track" aria-hidden="true">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+            </div>
 
             <div class="deck" id="deck"></div>
 
@@ -680,10 +1053,9 @@
       <!-- Posts -->
       <a href="post.html" class="nav-item" aria-label="Posts">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-          <line x1="8" y1="8" x2="16" y2="8"></line>
-          <line x1="8" y1="12" x2="16" y2="12"></line>
-          <line x1="8" y1="16" x2="13" y2="16"></line>
+          <!-- Post: pencil writing on a square -->
+          <path d="M11 4.5H6a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h11.5a2 2 0 0 0 2-2v-5"></path>
+          <path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L12 14.8l-3.8.9.9-3.8z"></path>
         </svg>
       </a>
 
@@ -698,7 +1070,54 @@
     </nav>
   </div>
 
+  <!-- "Filters applied" message -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="5 12.5 10 17.5 19 7"></polyline>
+    </svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <!-- Slide-out filter panel: change major + careers, matches update right away -->
+  <div class="fp-backdrop" id="fp-backdrop"></div>
+  <aside class="filter-panel" id="filter-panel" role="dialog" aria-modal="true" aria-labelledby="fp-title">
+    <div class="fp-head">
+      <h2 id="fp-title">Edit Filters</h2>
+      <button type="button" class="fp-close" id="fp-close" aria-label="Close filters">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+        </svg>
+      </button>
+    </div>
+    <p class="fp-count" id="fp-count" aria-live="polite"></p>
+
+    <div class="fp-body">
+      <label class="fp-label" for="fp-major">Your Major</label>
+      <select class="fp-field" id="fp-major"></select>
+
+      <div class="fp-label-row">
+        <span class="fp-label" id="fp-careers-label">Mentor Careers</span>
+        <button type="button" class="fp-link" id="fp-clear">Clear all</button>
+      </div>
+      <p class="fp-note">Mentors show up if they work in a career you pick. The number shows how many mentors work in each one.</p>
+      <div class="fp-chips" id="fp-careers" role="group" aria-labelledby="fp-careers-label"></div>
+
+      <div class="fp-add">
+        <input class="fp-field" type="text" id="fp-custom" placeholder="Add your own career..." aria-label="Add your own career" maxlength="50" />
+        <button type="button" class="pill-btn" id="fp-add">Add</button>
+      </div>
+
+      <a class="fp-more" href="coffee_filtered_page_2.html">More filters: goals, hobbies, and meeting style &rarr;</a>
+    </div>
+
+    <div class="fp-foot">
+      <button type="button" class="pill-btn" id="fp-done">Show Matches</button>
+    </div>
+  </aside>
+
   <script src="mentors_data.js"></script>
+  <script src="careers_data.js"></script>
   <script>
     // MENTORS come from mentors_data.js (edit mentor info there)
 
@@ -716,7 +1135,7 @@
       catch (e) { /* storage blocked: page still works until reload */ }
     }
 
-    const prefs = load(PREFS_KEY, null);
+    let prefs = load(PREFS_KEY, null); // changes live from the filter panel
     let decisions = load(DECISIONS_KEY, {});
     let history = []; // swipes this visit, for Undo
 
@@ -736,15 +1155,23 @@
       return text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     }
 
+    // A career is "typed in" if it isn't on any list in careers_data.js
+    const LISTED = ALL_CAREERS.map(c => c.toLowerCase());
+    function isTyped(career) {
+      return !LISTED.includes(career.toLowerCase());
+    }
+
+    // Does the mentor's career `mc` match the student's pick?
+    function careerMatch(mc, pick) {
+      if (mc.toLowerCase() === pick.toLowerCase()) return true;
+      if (!isTyped(pick)) return false;
+      const mcWords = words(mc);
+      return words(pick).every(w => mcWords.includes(w));
+    }
+
     function careerMatches(mentorCareers) {
       const picks = (prefs && prefs.careers) || [];
-      const typed = ((prefs && prefs.customCareers) || []).map(c => c.toLowerCase());
-      return mentorCareers.filter(mc => picks.some(pick => {
-        if (mc.toLowerCase() === pick.toLowerCase()) return true;
-        if (!typed.includes(pick.toLowerCase())) return false;
-        const mcWords = words(mc);
-        return words(pick).every(w => mcWords.includes(w));
-      }));
+      return mentorCareers.filter(mc => picks.some(pick => careerMatch(mc, pick)));
     }
 
     function matchInfo(m) {
@@ -768,16 +1195,23 @@
     // Mentors to show: ONLY ones with a career you picked, best match first.
     // (Major, goals, hobbies, etc. just change the order.)
     // No filters filled out yet -> show everyone.
+    // Runs again whenever the filter panel changes.
     const notice = document.getElementById("notice");
-    let pool = MENTORS.map(m => ({ ...m, match: matchInfo(m) }));
+    let pool = [];
 
-    if (!prefs) {
-      notice.innerHTML = 'Showing all mentors. <a href="coffee_filtered_page.html">Fill out your filters</a> to see your best matches first.';
-      notice.hidden = false;
-    } else {
-      pool = pool.filter(m => m.match.careers.length);
-      pool.sort((a, b) => b.match.score - a.match.score);
+    function buildPool() {
+      pool = MENTORS.map(m => ({ ...m, match: matchInfo(m) }));
+      if (!prefs) {
+        notice.innerHTML = 'Showing all mentors. <a href="coffee_filtered_page.html">Fill out your filters</a> to see your best matches first.';
+        notice.hidden = false;
+      } else {
+        notice.hidden = true;
+        pool = pool.filter(m => m.match.careers.length);
+        pool.sort((a, b) => b.match.score - a.match.score);
+      }
     }
+
+    buildPool();
 
     // ----- Icons -----
     const AVATAR = '<svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>';
@@ -848,18 +1282,44 @@
     const btnChat = document.getElementById("btn-chat");
     const btnUndo = document.getElementById("btn-undo");
 
+    const progress = document.getElementById("progress");
+    const matchCount = document.getElementById("match-count");
+    const leftCount = document.getElementById("left-count");
+    const progressFill = document.getElementById("progress-fill");
+
     function remaining() {
       return pool.filter(m => !decisions[m.id]);
     }
 
+    // "12 matches found" + "8 of 12 left to view", updated after every swipe,
+    // undo, remove, or start over
+    function renderProgress(leftNum) {
+      const total = pool.length;
+      progress.hidden = !total;
+      if (!total) return;
+      const noun = prefs ? "match" : "mentor";
+      const plural = total === 1 ? noun : noun + (prefs ? "es" : "s");
+      matchCount.textContent = `${total} ${plural} found`;
+      leftCount.textContent = leftNum ? `${leftNum} of ${total} left to view` : "All viewed";
+      progressFill.style.width = `${((total - leftNum) / total) * 100}%`;
+    }
+
     function render() {
       const left = remaining();
-      if (!pool.length) {
+      renderProgress(left.length);
+      if (!pool.length && prefs && !(prefs.careers || []).length) {
+        deck.innerHTML = `
+          <div class="deck-empty">
+            <h2>Pick a career</h2>
+            <p>Choose at least one career you're interested in and we'll show you mentors who work in it.</p>
+            <button type="button" class="pill-btn outline" data-open-filters>Edit Filters</button>
+          </div>`;
+      } else if (!pool.length) {
         deck.innerHTML = `
           <div class="deck-empty">
             <h2>No mentors yet</h2>
             <p>No mentors work in the careers you picked right now. Try adding more careers to see more mentors.</p>
-            <a href="coffee_filtered_page_2.html" class="pill-btn outline">Edit Filters</a>
+            <button type="button" class="pill-btn outline" data-open-filters>Edit Filters</button>
           </div>`;
       } else if (left.length) {
         // behind card first so the top card sits on top
@@ -870,7 +1330,7 @@
           <div class="deck-empty">
             <h2>You've seen everyone!</h2>
             <p>Check your coffee chat list, edit your filters, or start over to see the mentors again.</p>
-            <a href="coffee_filtered_page_2.html" class="pill-btn outline">Edit Filters</a>
+            <button type="button" class="pill-btn outline" data-open-filters>Edit Filters</button>
           </div>`;
       }
       btnPass.disabled = btnChat.disabled = !left.length;
@@ -972,7 +1432,7 @@
     });
 
     document.addEventListener("keydown", e => {
-      if (e.target.closest("input, textarea, select")) return;
+      if (panelOpen() || e.target.closest("input, textarea, select")) return;
       if (e.key === "ArrowRight") { e.preventDefault(); decide("chat"); }
       if (e.key === "ArrowLeft") { e.preventDefault(); decide("pass"); }
     });
@@ -993,6 +1453,176 @@
       history = [];
       store(DECISIONS_KEY, decisions);
       render();
+    });
+
+    // =====================================================================
+    // FILTER PANEL: slides out from the left. Changing the major or careers
+    // saves right away (same storage as the filter pages) and updates the deck.
+    // =====================================================================
+    const panel = document.getElementById("filter-panel");
+    const backdrop = document.getElementById("fp-backdrop");
+    const openBtn = document.getElementById("open-filters");
+    const fpMajor = document.getElementById("fp-major");
+    const fpCareers = document.getElementById("fp-careers");
+    const fpCount = document.getElementById("fp-count");
+    const fpDone = document.getElementById("fp-done");
+    const fpCustom = document.getElementById("fp-custom");
+    let lastFocus = null;
+
+    fpMajor.innerHTML = '<option value="">Select your major...</option>'
+      + MAJORS.map(m => `<option>${esc(m)}</option>`).join("");
+
+    function panelOpen() {
+      return panel.classList.contains("open");
+    }
+
+    // How many mentors work in a career (typed-in careers match by keywords)
+    function mentorsIn(career) {
+      return MENTORS.filter(m => m.careers.some(mc => careerMatch(mc, career))).length;
+    }
+
+    // Save a change to the filters, then redraw everything
+    function updatePrefs(change) {
+      prefs = {
+        major: "", careers: [], goals: [], hobbies: [], frequency: "", commitment: "",
+        ...(prefs || {}), ...change
+      };
+      store(PREFS_KEY, prefs);
+      buildPool();
+      render();
+      renderPanel();
+    }
+
+    function renderPanel() {
+      const major = (prefs && prefs.major) || "";
+      const picks = (prefs && prefs.careers) || [];
+      fpMajor.value = major;
+
+      // This major's careers, plus anything picked that isn't on that list (typed in)
+      const options = careersForMajor(major);
+      const extra = picks.filter(p => !options.some(o => o.toLowerCase() === p.toLowerCase()));
+      fpCareers.innerHTML = [...options, ...extra].map(c => {
+        const checked = picks.some(p => p.toLowerCase() === c.toLowerCase());
+        return `<label class="fp-chip">
+            <input type="checkbox" value="${esc(c)}"${checked ? " checked" : ""} />
+            <span>${esc(c)} <span class="fp-num" aria-label="${mentorsIn(c)} mentors">${mentorsIn(c)}</span></span>
+          </label>`;
+      }).join("");
+
+      // Live count at the top, and on the button at the bottom
+      const total = pool.length;
+      if (!prefs) {
+        fpCount.textContent = `Showing all ${total} mentors. Pick careers to see your matches.`;
+        fpDone.textContent = "Show Mentors";
+      } else if (!picks.length) {
+        fpCount.textContent = "Pick at least one career to see mentors.";
+        fpDone.textContent = "Done";
+      } else {
+        fpCount.textContent = `${total} ${total === 1 ? "match" : "matches"} found`;
+        fpDone.textContent = `Show ${total} ${total === 1 ? "Match" : "Matches"}`;
+      }
+    }
+
+    // ----- "Filters applied" message -----
+    const toast = document.getElementById("toast");
+    const toastText = document.getElementById("toast-text");
+    let toastTimer = null;
+    let prefsWhenOpened = ""; // to tell if anything changed while the panel was open
+
+    function showToast(text) {
+      toastText.textContent = text;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 3000);
+    }
+
+    function filtersAppliedMessage() {
+      const picks = (prefs && prefs.careers) || [];
+      if (!picks.length) return "Filters applied · Pick a career to see mentors";
+      const total = pool.length;
+      return `Filters applied · ${total} ${total === 1 ? "match" : "matches"} found`;
+    }
+
+    function openPanel() {
+      lastFocus = document.activeElement;
+      prefsWhenOpened = JSON.stringify(prefs);
+      renderPanel();
+      panel.classList.add("open");
+      backdrop.classList.add("open");
+      document.body.classList.add("fp-lock");
+      openBtn.setAttribute("aria-expanded", "true");
+      fpMajor.focus();
+    }
+
+    function closePanel() {
+      if (!panelOpen()) return;
+      // Only confirm if something actually changed
+      if (JSON.stringify(prefs) !== prefsWhenOpened) showToast(filtersAppliedMessage());
+      panel.classList.remove("open");
+      backdrop.classList.remove("open");
+      document.body.classList.remove("fp-lock");
+      openBtn.setAttribute("aria-expanded", "false");
+      const back = lastFocus && document.contains(lastFocus) ? lastFocus : openBtn;
+      back.focus({ preventScroll: true });
+    }
+
+    openBtn.addEventListener("click", openPanel);
+    // "Edit Filters" buttons inside the empty-deck messages
+    deck.addEventListener("click", e => {
+      if (e.target.closest("[data-open-filters]")) openPanel();
+    });
+    document.getElementById("fp-close").addEventListener("click", closePanel);
+    fpDone.addEventListener("click", closePanel);
+    backdrop.addEventListener("click", closePanel);
+
+    // New major -> keep only picks that are on the new major's list (or typed in)
+    fpMajor.addEventListener("change", () => {
+      const options = careersForMajor(fpMajor.value).map(c => c.toLowerCase());
+      const kept = ((prefs && prefs.careers) || [])
+        .filter(c => options.includes(c.toLowerCase()) || isTyped(c));
+      updatePrefs({ major: fpMajor.value, careers: kept });
+    });
+
+    // Check / uncheck a career
+    fpCareers.addEventListener("change", e => {
+      const box = e.target;
+      const picks = ((prefs && prefs.careers) || []).filter(c => c.toLowerCase() !== box.value.toLowerCase());
+      if (box.checked) picks.push(box.value);
+      updatePrefs({ careers: picks });
+      // keep keyboard focus on the same chip after the redraw
+      const same = [...fpCareers.querySelectorAll("input")].find(i => i.value === box.value);
+      if (same) same.focus();
+    });
+
+    document.getElementById("fp-clear").addEventListener("click", () => updatePrefs({ careers: [] }));
+
+    // Add your own career (checked right away)
+    function addCustomCareer() {
+      const text = fpCustom.value.trim();
+      if (!text) return;
+      const picks = (prefs && prefs.careers) || [];
+      const listed = ALL_CAREERS.find(c => c.toLowerCase() === text.toLowerCase());
+      const career = listed || text; // use the list's spelling if it's a known career
+      if (!picks.some(p => p.toLowerCase() === career.toLowerCase())) {
+        updatePrefs({ careers: [...picks, career] });
+      }
+      fpCustom.value = "";
+      fpCustom.focus();
+    }
+    document.getElementById("fp-add").addEventListener("click", addCustomCareer);
+    fpCustom.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); addCustomCareer(); }
+    });
+
+    // Esc closes; Tab stays inside the panel while it's open
+    panel.addEventListener("keydown", e => {
+      if (e.key === "Escape") { e.preventDefault(); closePanel(); return; }
+      if (e.key !== "Tab") return;
+      const items = [...panel.querySelectorAll("button, select, input, a[href]")]
+        .filter(el => !el.disabled && el.offsetParent !== null);
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     });
 
     render();

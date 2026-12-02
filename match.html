@@ -4,8 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demma Find a Match</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Demma color scheme (same as home_student.html and the other updated pages) */
+    :root {
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --text: #3A4048;
+      --muted: #4A5058;
+      --faint: #6B717A;
+      --line: #E4E1DB;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,30 +29,84 @@
     }
 
     body {
-      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f2f2f2;
-      color: #2b2b2b;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
     }
 
     .app-container {
       width: 100%;
       height: 100vh;
-      background-color: #ffffff;
       display: flex;
       flex-direction: column;
     }
 
-    /* Black Header Bar (same as home) */
-    .top-bar {
-      padding: 16px 40px;
-      background-color: #2b2b2b;
-      color: #ffffff;
-      font-family: "Sora", sans-serif;
-      font-size: 20px;
-      font-weight: 800;
+    /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 40px 0;
     }
 
-    /* Two half-screen containers (same idea as home) */
+    .wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .wordmark:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .nav-item {
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* ---------- Two half-screen containers (same idea as home) ---------- */
     .content {
       flex: 1;
       min-height: 0;
@@ -50,11 +120,7 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 20px 40px 100px; /* bottom room for the nav */
-    }
-
-    .right-side {
-      background-color: #f4f4f4;
+      padding: 32px 40px 40px;
     }
 
     .intro {
@@ -63,59 +129,61 @@
 
     /* Page heading (same style as get_started.html) */
     h1 {
-      font-family: "Sora", sans-serif;
-      font-size: clamp(26px, 4vw, 36px);
+      font-size: clamp(28px, 4vw, 40px);
       font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.2;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
       text-align: center;
     }
 
     .subtitle {
       text-align: center;
       font-size: 16px;
-      color: #555555;
+      line-height: 1.55;
+      color: var(--muted);
       margin-bottom: 28px;
     }
 
-    /* Student cards: one vertical list in a scrolling container */
+    /* Cards: one vertical list in a white scrolling container */
     .student-list {
       width: 100%;
-      max-width: 420px;
+      max-width: 460px;
       max-height: 100%;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       padding: 16px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
+      border-radius: 28px;
+      background-color: var(--surface);
+      box-shadow: 0 10px 30px rgba(31, 35, 40, 0.06);
     }
 
     .student-card {
       flex-shrink: 0;
-    }
-
-    .student-card {
       display: flex;
       align-items: center;
       gap: 14px;
-      padding: 18px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
+      padding: 16px 18px;
+      border-radius: 20px;
+      background-color: var(--soft);
       transition: background-color 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
+    /* Mint circle avatar */
     .avatar {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
       flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--mint);
+      color: var(--accent-dark);
     }
 
     .student-info {
       flex: 1;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 2px;
@@ -123,12 +191,12 @@
 
     .student-name {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .student-detail {
       font-size: 13px;
-      color: #555555;
+      color: var(--muted);
     }
 
     /* Check / X buttons */
@@ -139,20 +207,39 @@
 
     .choice {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid #2b2b2b;
+      border: 1.5px solid var(--line);
       border-radius: 50%;
-      background-color: #ffffff;
+      background-color: var(--surface);
       cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
     }
 
     .choice:hover {
-      background-color: #f1f1f1;
+      background-color: var(--bg);
+    }
+
+    /* Check = request: mint, turns solid green on hover */
+    .choice.yes {
+      border-color: var(--mint);
+      background-color: var(--mint);
+    }
+
+    button.choice.yes {
+      color: var(--accent-dark);
+    }
+
+    .choice.yes:hover {
+      border-color: var(--accent);
+      background-color: var(--accent);
+    }
+
+    button.choice.yes:hover {
+      color: #FFFFFF;
     }
 
     .choice svg {
@@ -163,14 +250,16 @@
     button.choice,
     button.update-btn {
       font-family: inherit;
-      color: #2b2b2b;
+      color: var(--muted);
       cursor: pointer;
     }
 
     .choice:focus-visible,
     .update-btn:focus-visible,
-    .next-btn:focus-visible {
-      outline: 3px solid #8a8a8a;
+    .next-btn:focus-visible,
+    .continue-btn:focus-visible,
+    .reset-link:focus-visible {
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 
@@ -184,7 +273,7 @@
     .pending-box {
       flex-direction: column;
       align-items: flex-end;
-      gap: 2px;
+      gap: 6px;
     }
 
     .approved-box {
@@ -202,8 +291,16 @@
       display: flex;
     }
 
+    /* Approved: green ring, light green fill */
     .student-card[data-state="approved"] {
-      box-shadow: 0 0 0 2px #2b2b2b;
+      background-color: #F3FAF8;
+      box-shadow: 0 0 0 2.5px var(--accent);
+    }
+
+    .approved-text {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--accent-dark);
     }
 
     .student-card[data-state="skipped"] {
@@ -211,8 +308,9 @@
     }
 
     .student-card[data-state="skipped"] .choice.no {
-      background-color: #2b2b2b;
-      color: #ffffff;
+      border-color: var(--muted);
+      background-color: var(--muted);
+      color: #FFFFFF;
     }
 
     /* Small pill button: "Check status" */
@@ -220,46 +318,48 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      border: 1.5px solid #2b2b2b;
+      padding: 7px 14px;
+      border: 1.5px solid var(--line);
       border-radius: 999px;
-      background-color: #ffffff;
-      color: #2b2b2b;
+      background-color: var(--surface);
       font-size: 13px;
       font-weight: 700;
       text-decoration: none;
       white-space: nowrap;
-      transition: background-color 0.15s ease;
+      transition: border-color 0.15s ease;
+    }
+
+    button.update-btn {
+      color: var(--ink);
     }
 
     .update-btn:hover {
-      background-color: #f1f1f1;
+      border-color: var(--accent);
     }
 
     .update-btn svg {
       width: 14px;
       height: 14px;
+      color: var(--accent);
     }
 
-    .pending-box {
-      gap: 6px;
-    }
-
+    /* Round green arrow once approved */
     .next-btn {
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       flex-shrink: 0;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      background-color: #2b2b2b;
-      color: #ffffff;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(23, 128, 106, 0.22);
       transition: background-color 0.15s ease;
     }
 
     .next-btn:hover {
-      background-color: #3b3b3b;
+      background-color: var(--accent-dark);
     }
 
     .next-btn svg {
@@ -276,13 +376,15 @@
     }
 
     a.continue-btn {
-      color: #ffffff;
+      color: #FFFFFF;
       margin-top: 4px;
     }
 
-    /* Waiting status shown on the waiting page */
+    /* "Waiting for response..." */
     .status.pending {
-      color: #555555;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     /* Rounded button (same as get_started.html) */
@@ -291,20 +393,21 @@
       width: 100%;
       max-width: 320px;
       margin: 0 auto;
-      padding: 16px;
+      padding: 18px;
       border: none;
       border-radius: 999px;
-      background-color: #2b2b2b;
-      color: #ffffff;
+      background-color: var(--accent);
+      color: #FFFFFF;
       font-family: inherit;
       font-size: 17px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 10px 24px rgba(23, 128, 106, 0.25);
       transition: background-color 0.15s ease;
     }
 
     .continue-btn:hover {
-      background-color: #3b3b3b;
+      background-color: var(--accent-dark);
     }
 
     /* Scroll cues: always-visible thin scrollbar + fade at the bottom */
@@ -317,7 +420,7 @@
     }
 
     .student-list::-webkit-scrollbar-thumb {
-      background-color: #b5b5b5;
+      background-color: #CFCBC4;
       border-radius: 999px;
     }
 
@@ -325,7 +428,7 @@
     @supports not selector(::-webkit-scrollbar) {
       .student-list {
         scrollbar-width: thin;
-        scrollbar-color: #b5b5b5 transparent;
+        scrollbar-color: #CFCBC4 transparent;
       }
     }
 
@@ -337,51 +440,31 @@
       bottom: 0;
       flex-shrink: 0;
       height: 40px;
-      margin-top: -14px;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+      margin-top: -12px;
+      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), var(--surface));
       pointer-events: none;
     }
 
-    /* Bottom Navigation (same pill as home) */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      width: calc(100% - 40px);
-      max-width: 480px;
-      /* Floats over the page so both halves reach the bottom edge */
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      z-index: 10;
-      border: 2px solid #2b2b2b;
-      border-radius: 999px;
-      overflow: hidden;
-      background-color: #ffffff;
+    /* "Back to Home" shows once a match is approved */
+    .continue-btn[hidden] {
+      display: none;
     }
 
-    .nav-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 0 18px;
-      color: #2b2b2b;
-      text-decoration: none;
-      transition: background-color 0.15s ease;
+    .reset-link {
+      display: block;
+      margin: 16px auto 0;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--faint);
+      text-decoration: underline;
+      cursor: pointer;
     }
 
-    .nav-item + .nav-item {
-      border-left: 1.5px solid #2b2b2b;
-    }
-
-    .nav-item:hover {
-      background-color: #f5f5f5;
-    }
-
-    /* Current page in the nav */
-    .nav-item[aria-current="page"] {
-      background-color: #2b2b2b;
-      color: #ffffff;
+    .reset-link:hover {
+      color: var(--accent);
     }
 
     /* On phones: stack heading above list, page scrolls normally */
@@ -398,40 +481,32 @@
       .left-side,
       .right-side {
         flex: none;
+        padding-left: 20px;
+        padding-right: 20px;
       }
 
       .left-side {
         padding-bottom: 24px;
       }
 
-      .top-bar,
-      .left-side,
-      .right-side {
-        padding-left: 20px;
-        padding-right: 20px;
-      }
-
       .student-list {
         max-width: none;
         max-height: 60vh;
       }
-    }
-  
-    /* "Back to Home" shows once a match is approved */
-    .continue-btn[hidden] {
-      display: none;
-    }
 
-    .reset-link {
-      display: block;
-      margin: 14px auto 0;
-      border: none;
-      background: none;
-      font-family: inherit;
-      font-size: 13px;
-      color: #8a8a8a;
-      text-decoration: underline;
-      cursor: pointer;
+      /* Phones: DEMMA on top, nav centered underneath */
+      .top-header {
+        flex-direction: column;
+        padding: 20px 20px 0;
+      }
+
+      .main-nav {
+        justify-content: center;
+      }
+
+      .nav-item {
+        padding: 10px 14px;
+      }
     }
   </style>
 </head>
@@ -440,8 +515,18 @@
        match.html?role=mentor  -> alumni picking students (Continue goes to mentorship.html)
        match.html?role=student -> students picking mentors (Continue goes to student_mentorship.html) -->
   <div class="app-container">
-    <!-- Black Header Bar -->
-    <header class="top-bar">Demma</header>
+    <!-- Header: small DEMMA on the left, navigation on the right.
+         Home links and Find Mentor are set by the script for each role. -->
+    <header class="top-header">
+      <a href="#" class="wordmark" id="logo-home" aria-label="Demma home">DEMMA<span>.</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#" class="nav-item" id="nav-home">Home</a>
+        <a href="coffee_filtered_page.html" class="nav-item" id="nav-find" hidden>Find Mentor</a>
+        <a href="#" class="nav-item" id="nav-coffee">Coffee Chats</a>
+        <a href="post.html" class="nav-item">Opportunity Posts</a>
+        <a href="#" class="nav-item">Profile</a>
+      </nav>
+    </header>
 
     <main class="content">
       <!-- Left container: heading + subtitle + button -->
@@ -460,46 +545,6 @@
       </div>
     </main>
 
-    <!-- Bottom Tab Navigation -->
-    <nav class="bottom-nav" aria-label="Primary Navigation">
-      <!-- Home (link set by the script) -->
-      <a href="#" class="nav-item" id="nav-home" aria-label="Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path>
-          <path d="M10 20v-6h4v6"></path>
-        </svg>
-      </a>
-
-      <!-- Coffee Chat -->
-      <a href="#" class="nav-item" id="nav-coffee" aria-label="Coffee Chats">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5.1A8.5 8.5 0 1 1 21 11.5z"></path>
-          <path d="M8.5 10.5h6v2.5a2.5 2.5 0 0 1-2.5 2.5h-1a2.5 2.5 0 0 1-2.5-2.5z"></path>
-          <path d="M14.5 11h.8a1.4 1.4 0 0 1 0 2.8h-.8"></path>
-          <line x1="10.3" y1="7.2" x2="10.3" y2="8.6"></line>
-          <line x1="12.7" y1="7.2" x2="12.7" y2="8.6"></line>
-        </svg>
-      </a>
-
-      <!-- Posts -->
-      <a href="post.html" class="nav-item" aria-label="Posts">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Post: pencil writing on a square -->
-          <path d="M11 4.5H6a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h11.5a2 2 0 0 0 2-2v-5"></path>
-          <path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L12 14.8l-3.8.9.9-3.8z"></path>
-        </svg>
-      </a>
-
-      <!-- Profile -->
-      <a href="#" class="nav-item" aria-label="Profile">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9.5"></circle>
-          <circle cx="12" cy="9.5" r="2.8"></circle>
-          <path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path>
-        </svg>
-      </a>
-    </nav>
   </div>
 
   <script>
@@ -608,8 +653,10 @@
     document.getElementById("page-title").textContent = role.title;
     document.getElementById("page-subtitle").textContent = role.subtitle;
     document.getElementById("back-home").href = role.home;
+    document.getElementById("logo-home").href = role.home;
     document.getElementById("nav-home").href = role.home;
     if (role.coffee) document.getElementById("nav-coffee").href = role.coffee;
+    if (roleName === "student") document.getElementById("nav-find").hidden = false; // Find Mentor is a student page
 
     // ----- Button clicks: check -> waiting, Check status -> approved, X -> skip/unskip -----
     list.addEventListener("click", e => {

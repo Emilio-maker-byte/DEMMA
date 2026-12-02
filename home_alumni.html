@@ -4,8 +4,24 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demma Alumni Dashboard</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Demma color scheme (same as welcome.html and get_started.html) */
+    :root {
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --text: #3A4048;
+      --muted: #4A5058;
+      --line: #E4E1DB;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+      --peach: #FFDCD1;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,95 +29,190 @@
     }
 
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f2f2f2;
-      color: #2b2b2b;
-      display: flex;
-      justify-content: center;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
       min-height: 100vh;
     }
 
     .app-container {
-      width: 100%;
-      background-color: #ffffff;
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      min-height: 100vh;
     }
 
-    /* Black Header Bar */
-    .top-bar {
-      padding: 16px 40px;
-      background-color: #2b2b2b;
-      color: #ffffff;
-      font-family: "Sora", sans-serif;
-      font-size: 20px;
+    /* ---------- Header: centered DEMMA title + word navigation ---------- */
+    .site-header {
+      padding: 32px 20px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .wordmark {
+      font-size: 32px;
       font-weight: 800;
+      letter-spacing: 0.12em;
+      padding-left: 0.12em; /* balances the letter spacing so it stays centered */
+      color: var(--ink);
+      text-decoration: none;
     }
 
-    /* Main Content (vertically centered so it fits one screen) */
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .nav-item {
+      padding: 12px 22px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* ---------- Main content: two halves ---------- */
     .content {
       flex: 1;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
       display: flex;
+      gap: 80px;
+      padding: 32px 40px 48px;
     }
 
-    /* Two half-screen containers; each centers its content */
     .left-side,
     .right-side {
       flex: 1;
       display: flex;
       justify-content: center;
+      align-items: flex-start;
+    }
+
+    /* Left half: banner + boxes centered up and down in their own column */
+    .left-side {
       align-items: center;
-      padding: 20px 40px 100px; /* bottom room for the nav */
     }
 
-    .right-side {
-      background-color: #f4f4f4;
-    }
-
-    /* Right column that holds the card sections */
-    .cards-column {
-      width: 100%;
-      max-width: 380px;
-    }
-
-    /* Welcome Banner */
-    .welcome-card {
-      text-align: center;
-      font-family: "Sora", sans-serif;
-      font-size: clamp(28px, 4vw, 56px);
-      font-weight: 700;
-      line-height: 1.2;
-      margin-bottom: 32px;
-    }
-
-    /* Left half: banner + reminder */
     .left-column {
       width: 100%;
       max-width: 520px;
     }
 
+    .cards-column {
+      width: 100%;
+      max-width: 440px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    /* Welcome Banner */
+    .welcome-card {
+      text-align: center;
+      font-size: clamp(30px, 4vw, 52px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      margin-bottom: 32px;
+    }
+
+    .welcome-card span {
+      color: var(--accent);
+    }
+
     /* Reminder Card */
     .reminder-card {
       display: flex;
-      align-items: flex-start;
-      gap: 14px;
-      max-width: 420px;
+      align-items: center;
+      gap: 16px;
+      max-width: 440px;
       margin: 0 auto;
-      padding: 20px 18px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
+      padding: 20px;
+      border-radius: 22px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .reminder-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background-color: var(--peach);
+      color: #A33A1F;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
     .reminder-card h3 {
-      font-family: "Nunito", sans-serif;
-      font-weight: 700;
       font-size: 16px;
-      margin-bottom: 4px;
+      font-weight: 700;
+      margin-bottom: 2px;
     }
 
     .reminder-card p {
       font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* Clickable Mentorship box (below the reminder) */
+    .mentorship-card {
+      margin-top: 16px;
+      text-decoration: none;
+      color: var(--ink);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mentorship-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 35, 40, 0.08);
+    }
+
+    .mentorship-card:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .mentorship-card > div {
+      flex: 1;
+    }
+
+    .mentorship-icon {
+      background-color: var(--mint);
+      color: var(--accent-dark);
     }
 
     /* Section Headers */
@@ -113,89 +224,11 @@
     }
 
     .section-title {
-      font-size: 17px;
-      font-weight: 700;
-    }
-
-    /* Action Cards */
-    .action-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .action-card {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 28px 18px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
-      text-decoration: none;
-      color: #2b2b2b;
-      font-size: 15px;
-      transition: background-color 0.15s ease;
-    }
-
-    .action-card:hover {
-      background-color: #fafafa;
-    }
-
-    /* Text on the plain action cards */
-    .card-text {
-      font-family: "Nunito", sans-serif;
-      font-weight: 700;
-    }
-
-    /* Bottom Navigation */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      width: calc(100% - 40px);
-      max-width: 480px;
-      /* Floats over the page so both halves reach the bottom edge */
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      z-index: 10;
-      border: 2px solid #2b2b2b;
-      border-radius: 999px;
-      overflow: hidden;
-      background-color: #ffffff;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 0 18px;
-      color: #2b2b2b;
-      text-decoration: none;
-      transition: background-color 0.15s ease;
-    }
-
-    .nav-item + .nav-item {
-      border-left: 1.5px solid #2b2b2b;
-    }
-
-    .nav-item:hover {
-      background-color: #f5f5f5;
-    }
-
-    /* Current page in the nav */
-    .nav-item[aria-current="page"] {
-      background-color: #2b2b2b;
-      color: #ffffff;
-    }
-
-    /* Mentor Post Card */
-    .section-title {
       display: flex;
       align-items: center;
       gap: 8px;
+      font-size: 18px;
+      font-weight: 800;
     }
 
     .title-icon {
@@ -203,21 +236,77 @@
       height: 20px;
     }
 
-    .post-card {
-      gap: 18px;
-      padding: 14px 18px;
+    .section-title .title-icon {
+      color: var(--accent);
     }
 
-    /* Profile + title group, centered in the card.
-       margin-left = arrow width (16px) + gap (18px) so the arrow
-       doesn't pull the group off-center. */
+    /* Action Cards */
+    .action-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .action-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 24px 20px;
+      border-radius: 22px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 15px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .action-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 35, 40, 0.08);
+    }
+
+    .action-card:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .card-text {
+      font-weight: 700;
+    }
+
+    /* Round chevron button on the right of each card */
+    .chevron-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background-color: var(--mint);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .chevron {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    /* Mentor Post Cards */
+    .post-card {
+      padding: 14px 16px;
+      background-color: var(--soft);
+      box-shadow: none;
+    }
+
     .post-body {
       flex: 1;
       display: flex;
-      justify-content: center;
-      align-items: flex-start;
+      align-items: center;
       gap: 14px;
-      margin-left: 34px;
     }
 
     .post-author {
@@ -226,30 +315,34 @@
       align-items: center;
       gap: 4px;
       font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .avatar {
-      width: 40px;
-      height: 40px;
-    }
-
-    .post-title {
-      min-height: 40px;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background-color: var(--mint);
+      color: var(--ink);
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      text-wrap: balance;
-      font-family: "Nunito", sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .post-title {
       font-size: 16px;
       font-weight: 700;
     }
 
     /* Boxed Section (Post from Your Mentor) */
     .section-box {
-      padding: 18px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
+      padding: 20px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
     }
 
     .section-box .action-list {
@@ -261,208 +354,190 @@
       justify-content: flex-end;
       align-items: center;
       gap: 6px;
-      color: #2b2b2b;
+      color: var(--accent);
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
     }
 
     .see-all:hover {
+      color: var(--accent-dark);
       text-decoration: underline;
     }
 
-    .chevron {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
-    }
-
     /* On phones, stack banner above cards (kept last so it wins) */
-    @media (max-width: 700px) {
+    @media (max-width: 760px) {
       .content {
         flex-direction: column;
-      }
-
-      .left-side,
-      .right-side {
-        padding: 24px 20px;
-      }
-
-      .right-side {
-        padding-bottom: 100px;
+        gap: 32px;
+        padding: 24px 20px 40px;
       }
 
       .left-column,
       .cards-column {
         max-width: none;
       }
+
+      .nav-item {
+        padding: 10px 14px;
+        font-size: 14px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <!-- Black Header Bar -->
-    <header class="top-bar">Demma</header>
+    <!-- Header: centered DEMMA title with word navigation underneath -->
+    <header class="site-header">
+      <a href="home_alumni.html" class="wordmark" aria-label="Demma home">DEMMA<span>.</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="home_alumni.html" class="nav-item" aria-current="page">Home</a>
+        <a href="#" class="nav-item">Coffee Chats</a>
+        <a href="post.html" class="nav-item">Opportunity Posts</a>
+        <a href="#" class="nav-item">Profile</a>
+      </nav>
+    </header>
 
     <!-- Main Body -->
     <main class="content">
       <!-- Left container: banner + reminder -->
       <div class="left-side">
-      <div class="left-column">
-        <div class="welcome-card">
-          Find your mentee today with a simple coffee chat!
-        </div>
-
-        <!-- Reminder Card -->
-        <div class="reminder-card">
-          <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path>
-            <path d="M10 20a2 2 0 0 0 4 0"></path>
-          </svg>
-          <div>
-            <h3>Reminder</h3>
-            <p>No coffee chats scheduled right now. Check back soon!</p>
+        <div class="left-column">
+          <div class="welcome-card">
+            Find your mentee today with a simple <span>coffee chat!</span>
           </div>
+
+          <!-- Reminder Card -->
+          <div class="reminder-card">
+            <span class="reminder-icon">
+              <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"></path>
+                <path d="M10 20a2 2 0 0 0 4 0"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>Reminder</h3>
+              <p>No coffee chats scheduled right now. Check back soon!</p>
+            </div>
+          </div>
+
+          <!-- Mentorship Card (clickable) -->
+          <a href="mentorship.html" class="reminder-card mentorship-card">
+            <span class="reminder-icon mentorship-icon">
+              <!-- Handshake / two people icon -->
+              <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="9.5" cy="8.5" r="3.5"></circle>
+                <path d="M3.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"></path>
+                <path d="M15.5 5.5a3.5 3.5 0 0 1 0 6.5"></path>
+                <path d="M17.5 14.5c2 .6 3.5 2.3 3.5 5"></path>
+              </svg>
+            </span>
+            <div>
+              <h3>My Mentorship</h3>
+              <p>See your mentee and schedule your next talk.</p>
+            </div>
+            <span class="chevron-wrap">
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
+              </svg>
+            </span>
+          </a>
         </div>
-      </div>
       </div>
 
       <!-- Right container: card sections -->
       <div class="right-side">
-      <div class="cards-column">
-      <!-- Find Your Future Mentee -->
-      <section>
-        <div class="section-header">
-          <h2 class="section-title">
-            Find Your Future Mentee
-            <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="9.5" cy="8.5" r="3.5"></circle>
-              <path d="M3.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"></path>
-              <path d="M15.5 5.5a3.5 3.5 0 0 1 0 6.5"></path>
-              <path d="M17.5 14.5c2 .6 3.5 2.3 3.5 5"></path>
-            </svg>
-          </h2>
-        </div>
+        <div class="cards-column">
+          <!-- Find Your Future Mentee -->
+          <section>
+            <div class="section-header">
+              <h2 class="section-title">
+                Find Your Future Mentee
+                <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="9.5" cy="8.5" r="3.5"></circle>
+                  <path d="M3.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"></path>
+                  <path d="M15.5 5.5a3.5 3.5 0 0 1 0 6.5"></path>
+                  <path d="M17.5 14.5c2 .6 3.5 2.3 3.5 5"></path>
+                </svg>
+              </h2>
+            </div>
 
-        <div class="action-list">
-          <a href="#" class="action-card">
-            <span class="card-text">Coffee Chat with a Future Mentee</span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
+            <div class="action-list">
+              <a href="#" class="action-card">
+                <span class="card-text">Coffee Chat with a Future Mentee</span>
+                <span class="chevron-wrap">
+                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </span>
+              </a>
 
-          <a href="match.html?role=mentor" class="action-card">
-            <span class="card-text">Ready to Establish an Official Mentorship</span>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
-        </div>
-      </section>
+              <a href="match.html?role=mentor" class="action-card">
+                <span class="card-text">Ready to Establish a NEW Mentorship</span>
+                <span class="chevron-wrap">
+                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+          </section>
 
-      <section class="section-box">
-        <div class="section-header">
-          <h2 class="section-title">
-            Post from Your Mentor
-            <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-              <line x1="8" y1="8" x2="16" y2="8"></line>
-              <line x1="8" y1="12" x2="16" y2="12"></line>
-              <line x1="8" y1="16" x2="13" y2="16"></line>
-            </svg>
-          </h2>
-        </div>
+          <section class="section-box">
+            <div class="section-header">
+              <h2 class="section-title">
+                Post from Your Mentor
+                <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="3" width="16" height="18" rx="2"></rect>
+                  <line x1="8" y1="8" x2="16" y2="8"></line>
+                  <line x1="8" y1="12" x2="16" y2="12"></line>
+                  <line x1="8" y1="16" x2="13" y2="16"></line>
+                </svg>
+              </h2>
+            </div>
 
-        <div class="action-list">
-          <a href="post.html#post-1" class="action-card post-card">
-            <div class="post-body">
-            <div class="post-author">
-              <svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9.5"></circle>
-                <circle cx="12" cy="9.5" r="2.8"></circle>
-                <path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path>
+            <div class="action-list">
+              <a href="post.html#post-1" class="action-card post-card">
+                <div class="post-body">
+                  <div class="post-author">
+                    <span class="avatar" aria-hidden="true">R</span>
+                    <span>Ricky</span>
+                  </div>
+                  <span class="post-title">Hackathon Opportunity</span>
+                </div>
+                <span class="chevron-wrap">
+                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </span>
+              </a>
+
+              <a href="post.html#post-2" class="action-card post-card">
+                <div class="post-body">
+                  <div class="post-author">
+                    <span class="avatar" aria-hidden="true">R</span>
+                    <span>Ricky</span>
+                  </div>
+                  <span class="post-title">Resume Review Workshop</span>
+                </div>
+                <span class="chevron-wrap">
+                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="9 18 15 12 9 6"></polyline>
+                  </svg>
+                </span>
+              </a>
+            </div>
+
+            <a href="post.html" class="see-all">
+              See all
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
-              <span>Ricky</span>
-            </div>
-            <span class="post-title">Hackathon Opportunity</span>
-            </div>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
-
-          <a href="post.html#post-2" class="action-card post-card">
-            <div class="post-body">
-            <div class="post-author">
-              <svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9.5"></circle>
-                <circle cx="12" cy="9.5" r="2.8"></circle>
-                <path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path>
-              </svg>
-              <span>Ricky</span>
-            </div>
-            <span class="post-title">Resume Review Workshop</span>
-            </div>
-            <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <polyline points="9 18 15 12 9 6"></polyline>
-            </svg>
-          </a>
+            </a>
+          </section>
         </div>
-
-        <a href="post.html" class="see-all">
-          See all
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="9 18 15 12 9 6"></polyline>
-          </svg>
-        </a>
-      </section>
-      </div>
       </div>
     </main>
-
-    <!-- Bottom Tab Navigation -->
-    <nav class="bottom-nav" aria-label="Primary Navigation">
-      <!-- Home -->
-      <a href="home_alumni.html" class="nav-item" aria-label="Home" aria-current="page">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path>
-          <path d="M10 20v-6h4v6"></path>
-        </svg>
-      </a>
-
-      <!-- Coffee Chat -->
-      <a href="#" class="nav-item" aria-label="Coffee Chats">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <!-- speech bubble -->
-          <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5.1A8.5 8.5 0 1 1 21 11.5z"></path>
-          <!-- coffee cup inside -->
-          <path d="M8.5 10.5h6v2.5a2.5 2.5 0 0 1-2.5 2.5h-1a2.5 2.5 0 0 1-2.5-2.5z"></path>
-          <path d="M14.5 11h.8a1.4 1.4 0 0 1 0 2.8h-.8"></path>
-          <line x1="10.3" y1="7.2" x2="10.3" y2="8.6"></line>
-          <line x1="12.7" y1="7.2" x2="12.7" y2="8.6"></line>
-        </svg>
-      </a>
-
-      <!-- Posts -->
-      <a href="post.html" class="nav-item" aria-label="Posts">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Post: pencil writing on a square -->
-          <path d="M11 4.5H6a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h11.5a2 2 0 0 0 2-2v-5"></path>
-          <path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L12 14.8l-3.8.9.9-3.8z"></path>
-        </svg>
-      </a>
-
-      <!-- Profile -->
-      <a href="#" class="nav-item" aria-label="Profile">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9.5"></circle>
-          <circle cx="12" cy="9.5" r="2.8"></circle>
-          <path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path>
-        </svg>
-      </a>
-    </nav>
   </div>
   <script>
     // Remember which side the user is on, so shared pages (like post.html)

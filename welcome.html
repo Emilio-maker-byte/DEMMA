@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Demma color scheme (same as the mockup) */
+    :root {
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --ink: #1F2328;
+      --text: #3A4048;
+      --muted: #4A5058;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+      --peach: #FFDCD1;
+      --sky: #D6E3FF;
+      --lavender: #E6DBFF;
+      --butter: #FFEAB8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .welcome {
+      min-height: 100vh;
+      padding: 64px 24px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Big DEMMA word, centered at the top */
+    .wordmark {
+      font-size: clamp(64px, 12vw, 148px);
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      padding-left: 0.12em; /* balances the letter spacing so it stays centered */
+      line-height: 1;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .tagline {
+      margin-top: 12px;
+      max-width: 560px;
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .start-btn {
+      margin-top: 32px;
+      display: inline-flex;
+      align-items: center;
+      height: 56px;
+      padding: 0 38px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(23, 128, 106, 0.25);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .start-btn:hover {
+      background-color: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .start-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* Overlapping mentor avatars */
+    .mentors {
+      margin-top: 40px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .faces {
+      display: flex;
+      padding-left: 12px;
+    }
+
+    .face {
+      width: 48px;
+      height: 48px;
+      margin-left: -12px;
+      border-radius: 50%;
+      border: 3px solid var(--bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .mentors-text {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* Feature cards */
+    .features {
+      width: 100%;
+      max-width: 980px;
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      text-align: left;
+    }
+
+    .feature {
+      padding: 22px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.05);
+    }
+
+    .feature-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .feature-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .feature h2 {
+      margin: 14px 0 4px;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    .feature p {
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <main class="welcome">
+    <h1 class="wordmark">DEMMA<span>.</span></h1>
+    <p class="tagline">Where students and alumni meet over coffee chats, mentorships and career advice.</p>
+
+    <a href="get_started.html" class="start-btn">Get started</a>
+
+    <div class="mentors">
+      <div class="faces" aria-hidden="true">
+        <span class="face" style="background-color: var(--mint)">R</span>
+        <span class="face" style="background-color: var(--peach)">MT</span>
+        <span class="face" style="background-color: var(--sky)">JP</span>
+        <span class="face" style="background-color: var(--lavender)">PS</span>
+        <span class="face" style="background-color: var(--butter)">ML</span>
+      </div>
+      <span class="mentors-text">Alumni mentors ready to chat</span>
+    </div>
+
+    <section class="features" aria-label="What you can do on Demma">
+      <div class="feature">
+        <span class="feature-icon" style="background-color: var(--mint); color: #0F6553">
+          <!-- Compass icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M15.5 8.5l-2 5-5 2 2-5z"></path>
+          </svg>
+        </span>
+        <h2>Swipe to match</h2>
+        <p>Browse mentors picked for your major, goals and hobbies.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon" style="background-color: var(--peach); color: #A33A1F">
+          <!-- Coffee cup icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 9h12v4.5A5.5 5.5 0 0 1 10.5 19h-1A5.5 5.5 0 0 1 4 13.5z"></path>
+            <path d="M16 10.5h1.5a2.5 2.5 0 0 1 0 5H16"></path>
+            <path d="M8 3.5c0 1 1 1.5 1 2.5M12 3.5c0 1 1 1.5 1 2.5"></path>
+          </svg>
+        </span>
+        <h2>Book coffee chats</h2>
+        <p>Send a request, pick a time and meet a mentor one on one.</p>
+      </div>
+      <div class="feature">
+        <span class="feature-icon" style="background-color: var(--sky); color: #1E4FB8">
+          <!-- Pencil / post icon -->
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 4.5H6a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h11.5a2 2 0 0 0 2-2v-5"></path>
+            <path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L12 14.8l-3.8.9.9-3.8z"></path>
+          </svg>
+        </span>
+        <h2>Follow alumni posts</h2>
+        <p>Catch hackathons, workshops and referrals as mentors share them.</p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

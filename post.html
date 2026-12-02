@@ -4,8 +4,26 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demma Alumni Post</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Demma color scheme (same as home_student.html and the other updated pages) */
+    :root {
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --text: #3A4048;
+      --muted: #4A5058;
+      --faint: #6B717A;
+      --line: #E4E1DB;
+      --divider: #EFEDE9;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+      --like: #E5604A;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,47 +31,108 @@
     }
 
     body {
-      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f2f2f2;
-      color: #2b2b2b;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
     }
 
     .app-container {
       width: 100%;
       height: 100vh;
-      background-color: #ffffff;
       display: flex;
       flex-direction: column;
     }
 
-    /* Black Header Bar (same as home) */
-    .top-bar {
-      padding: 16px 40px;
-      background-color: #2b2b2b;
-      color: #ffffff;
-      font-family: "Sora", sans-serif;
-      font-size: 20px;
-      font-weight: 800;
+    /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 40px 0;
     }
 
-    /* Two half-screen containers (same as home) */
+    .wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .wordmark:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .nav-item {
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* ---------- Two half-screen containers ---------- */
+    /* The two sides are spread evenly: the space on the left edge, between the
+       sides, and on the right edge is the same (at least 40px each). */
     .content {
       flex: 1;
       min-height: 0;
       display: flex;
+      justify-content: space-evenly;
+      padding: 0 40px;
+      column-gap: 40px;
     }
 
     .left-side,
     .right-side {
-      flex: 1;
       min-height: 0;
       display: flex;
-      justify-content: center;
-      padding: 28px 40px 100px; /* bottom room for the nav */
+      padding: 32px 0 40px;
+    }
+
+    .left-side {
+      flex: 0 1 440px;  /* post list width */
     }
 
     .right-side {
-      background-color: #f4f4f4;
+      flex: 0 1 540px;  /* selected post width */
     }
 
     /* ---------- Left: list of the mentor's posts ---------- */
@@ -65,29 +144,37 @@
       min-height: 0;
     }
 
-    /* Back link + section title */
+    /* Back button + section title */
     .page-title {
       display: flex;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 32px;
+      gap: 20px;
+      margin-bottom: 24px;
     }
 
     .back-btn {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       flex-shrink: 0;
+      margin-left: -5px; /* nudged 5px left */
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid #2b2b2b;
+      border: 1.5px solid var(--line);
       border-radius: 50%;
-      color: #2b2b2b;
-      transition: background-color 0.15s ease;
+      background-color: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      transition: border-color 0.15s ease;
     }
 
     .back-btn:hover {
-      background-color: #f1f1f1;
+      border-color: var(--accent);
+    }
+
+    .back-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
     }
 
     .back-btn svg {
@@ -96,9 +183,9 @@
     }
 
     h1 {
-      font-family: "Sora", sans-serif;
-      font-size: clamp(22px, 3vw, 28px);
+      font-size: clamp(24px, 3vw, 30px);
       font-weight: 800;
+      letter-spacing: -0.02em;
     }
 
     /* Scrolling list of post cards */
@@ -117,17 +204,17 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      padding: 16px 18px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
-      color: #2b2b2b;
+      padding: 18px 20px;
+      border-radius: 22px;
+      background-color: var(--surface);
+      color: var(--ink);
       text-decoration: none;
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
       transition: background-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .post-link:hover {
-      background-color: #fafafa;
+      box-shadow: 0 8px 20px rgba(31, 35, 40, 0.08);
     }
 
     .post-link-text {
@@ -144,34 +231,39 @@
 
     .post-link-snippet {
       font-size: 13px;
-      color: #555555;
-      line-height: 1.35;
+      color: var(--muted);
+      line-height: 1.4;
     }
 
     .post-link-date {
       font-size: 12px;
-      font-weight: 700;
-      color: #8a8a8a;
+      font-weight: 600;
+      color: var(--faint);
     }
 
+    /* Round mint arrow on each post card */
     .chevron {
-      width: 16px;
-      height: 16px;
+      width: 30px;
+      height: 30px;
+      padding: 7px;
       flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--mint);
+      color: var(--accent-dark);
     }
 
-    /* Selection indicator: thicker border + gray fill on the selected card */
+    /* Selected post: green ring + light green fill */
     .content:has(#post-1:target, #post-1 :target) .post-link[href="#post-1"],
     .content:has(#post-2:target, #post-2 :target) .post-link[href="#post-2"],
     .content:has(#post-3:target, #post-3 :target) .post-link[href="#post-3"],
     .content:has(#post-4:target, #post-4 :target) .post-link[href="#post-4"],
     .content:not(:has(:target)) .post-link[href="#post-1"]
     {
-      background-color: #f1f1f1;
-      box-shadow: 0 0 0 2px #2b2b2b;
+      background-color: #F3FAF8;
+      box-shadow: 0 0 0 2.5px var(--accent);
     }
 
-    /* Scroll cues (same as mentee list) */
+    /* Scroll cues */
     .post-list::-webkit-scrollbar,
     .comment-list::-webkit-scrollbar {
       width: 8px;
@@ -184,7 +276,7 @@
 
     .post-list::-webkit-scrollbar-thumb,
     .comment-list::-webkit-scrollbar-thumb {
-      background-color: #b5b5b5;
+      background-color: #CFCBC4;
       border-radius: 999px;
     }
 
@@ -192,10 +284,11 @@
       .post-list,
       .comment-list {
         scrollbar-width: thin;
-        scrollbar-color: #b5b5b5 transparent;
+        scrollbar-color: #CFCBC4 transparent;
       }
     }
 
+    /* Fade at the bottom of the post list (matches the page background) */
     .post-list::after {
       content: "";
       position: sticky;
@@ -203,7 +296,7 @@
       flex-shrink: 0;
       height: 40px;
       margin-top: -12px;
-      background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+      background: linear-gradient(to bottom, rgba(244, 242, 238, 0), var(--bg));
       pointer-events: none;
     }
 
@@ -212,8 +305,8 @@
     .post-detail {
       display: none;
       width: 100%;
-      max-width: 520px;
-      max-height: 85%; /* comments panel stops a bit short of the bottom */
+      max-width: 540px;
+      max-height: 100%;
       flex-direction: column;
       gap: 14px;
     }
@@ -227,23 +320,27 @@
     /* Post card */
     .post-card {
       flex-shrink: 0;
-      padding: 20px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
     }
 
     .author-row {
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
+    /* Mint circle avatar */
     .avatar {
-      width: 44px;
-      height: 44px;
+      width: 48px;
+      height: 48px;
       flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--mint);
+      color: var(--accent-dark);
     }
 
     .author-info {
@@ -254,24 +351,26 @@
 
     .author-name {
       font-size: 16px;
-      font-weight: 700;
+      font-weight: 800;
     }
 
     .author-role {
       font-size: 13px;
-      color: #555555;
+      color: var(--muted);
     }
 
     .post-title {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
     }
 
     .post-body {
-      font-size: 16px;
-      line-height: 1.45;
-      margin-bottom: 16px;
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text);
+      margin-bottom: 18px;
     }
 
     /* Like + Bookmark (checkboxes, no JavaScript) */
@@ -280,7 +379,7 @@
       align-items: center;
       justify-content: space-between;
       padding-top: 12px;
-      border-top: 1.5px solid #e0e0e0;
+      border-top: 1px solid var(--divider);
     }
 
     .like-group {
@@ -289,23 +388,24 @@
       gap: 8px;
       font-size: 14px;
       font-weight: 700;
+      color: var(--muted);
     }
 
     .icon-btn {
       position: relative;
-      width: 40px;
-      height: 40px;
+      width: 42px;
+      height: 42px;
       display: flex;
       align-items: center;
       justify-content: center;
       border-radius: 50%;
-      color: #2b2b2b;
+      color: var(--muted);
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .icon-btn:hover {
-      background-color: #f1f1f1;
+      background-color: var(--soft);
     }
 
     .icon-btn svg {
@@ -323,13 +423,22 @@
       cursor: pointer;
     }
 
+    /* Liked = coral heart, bookmarked = green bookmark */
     .icon-btn:has(input:checked) svg {
-      fill: #2b2b2b;
+      fill: currentColor;
+    }
+
+    .like-group .icon-btn:has(input:checked) {
+      color: var(--like);
+    }
+
+    .action-row > .icon-btn:has(input:checked) {
+      color: var(--accent);
     }
 
     .icon-btn:has(input:focus-visible),
     .post-link:focus-visible {
-      outline: 3px solid #8a8a8a;
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 
@@ -339,24 +448,25 @@
       min-height: 0;
       display: flex;
       flex-direction: column;
-      padding: 18px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
+      padding: 22px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
     }
 
     .comments-heading {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
     }
 
     .comments-heading svg {
       width: 20px;
       height: 20px;
+      color: var(--accent);
     }
 
     .comment-list {
@@ -365,8 +475,8 @@
       overflow-y: auto;
       display: flex;
       flex-direction: column;
-      gap: 12px;
-      margin-bottom: 14px;
+      gap: 14px;
+      margin-bottom: 16px;
     }
 
     .comment-item {
@@ -377,27 +487,36 @@
     }
 
     .comment-avatar {
-      width: 32px;
-      height: 32px;
+      width: 34px;
+      height: 34px;
       flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--soft);
+      color: var(--muted);
     }
 
+    /* Each comment in a soft bubble */
     .comment-text {
       display: flex;
       flex-direction: column;
       gap: 2px;
+      padding: 10px 14px;
+      border-radius: 4px 16px 16px 16px;
+      background-color: var(--soft);
       font-size: 14px;
-      line-height: 1.4;
+      line-height: 1.45;
+      color: var(--text);
     }
 
     .comment-name {
       font-size: 13px;
       font-weight: 700;
+      color: var(--ink);
     }
 
     .no-comments {
       font-size: 14px;
-      color: #8a8a8a;
+      color: var(--faint);
     }
 
     /* Simulated "after posting": your comment shows up */
@@ -409,13 +528,17 @@
       display: flex;
     }
 
+    .new-comment .comment-text {
+      background-color: var(--mint);
+    }
+
     .post-detail:has(.new-comment:target) .no-comments {
       display: none;
     }
 
     .just-now {
-      font-weight: 400;
-      color: #8a8a8a;
+      font-weight: 500;
+      color: var(--muted);
     }
 
     /* Comment box + Post button (plain form, no JavaScript) */
@@ -427,25 +550,33 @@
     .composer input {
       flex: 1;
       min-width: 0;
-      padding: 12px 18px;
-      border: 1.5px solid #2b2b2b;
+      padding: 13px 18px;
+      border: 1.5px solid var(--line);
       border-radius: 999px;
+      background-color: var(--soft);
       font-family: inherit;
       font-size: 14px;
-      color: #2b2b2b;
+      color: var(--ink);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .composer input::placeholder {
+      color: var(--faint);
     }
 
     .composer input:focus {
-      outline: 3px solid #8a8a8a;
-      outline-offset: 2px;
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 3px rgba(23, 128, 106, 0.18);
     }
 
     .pill-btn {
-      padding: 0 22px;
+      padding: 0 24px;
       border: none;
       border-radius: 999px;
-      background-color: #2b2b2b;
-      color: #ffffff;
+      background-color: var(--accent);
+      color: #FFFFFF;
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
@@ -454,48 +585,12 @@
     }
 
     .pill-btn:hover {
-      background-color: #3b3b3b;
+      background-color: var(--accent-dark);
     }
 
-    /* Bottom Navigation (same floating pill as home) */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      width: calc(100% - 40px);
-      max-width: 480px;
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      z-index: 10;
-      border: 2px solid #2b2b2b;
-      border-radius: 999px;
-      overflow: hidden;
-      background-color: #ffffff;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 0 18px;
-      color: #2b2b2b;
-      text-decoration: none;
-      transition: background-color 0.15s ease;
-    }
-
-    .nav-item + .nav-item {
-      border-left: 1.5px solid #2b2b2b;
-    }
-
-    .nav-item:hover {
-      background-color: #f5f5f5;
-    }
-
-    /* Current page in the nav */
-    .nav-item[aria-current="page"] {
-      background-color: #2b2b2b;
-      color: #ffffff;
+    .pill-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
     }
 
     /* On phones: selected post on top, list below, page scrolls normally */
@@ -507,16 +602,12 @@
 
       .content {
         flex-direction: column-reverse;
+        padding: 0;
       }
 
       .left-side,
       .right-side {
         flex: none;
-      }
-
-      .top-bar,
-      .left-side,
-      .right-side {
         padding-left: 20px;
         padding-right: 20px;
       }
@@ -536,13 +627,37 @@
       .comment-list {
         max-height: 240px;
       }
+
+      /* Phones: DEMMA on top, nav centered underneath */
+      .top-header {
+        flex-direction: column;
+        padding: 20px 20px 0;
+      }
+
+      .main-nav {
+        justify-content: center;
+      }
+
+      .nav-item {
+        padding: 10px 14px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <!-- Black Header Bar -->
-    <header class="top-bar">Demma</header>
+    <!-- Header: small DEMMA on the left, navigation on the right.
+         Links start on the alumni side; the script below switches them for students. -->
+    <header class="top-header">
+      <a href="home_alumni.html" class="wordmark" id="logo-home" aria-label="Demma home">DEMMA<span>.</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="home_alumni.html" class="nav-item" id="nav-home">Home</a>
+        <a href="coffee_filtered_page.html" class="nav-item" id="nav-find" hidden>Find Mentor</a>
+        <a href="#" class="nav-item" id="nav-coffee">Coffee Chats</a>
+        <a href="post.html" class="nav-item" aria-current="page">Opportunity Posts</a>
+        <a href="#" class="nav-item">Profile</a>
+      </nav>
+    </header>
 
     <main class="content">
       <!-- Left container: all posts from this mentor (scrolls) -->
@@ -827,48 +942,6 @@
       </div>
     </main>
 
-    <!-- Bottom Tab Navigation (same as home) -->
-    <nav class="bottom-nav" aria-label="Primary Navigation">
-      <!-- Home -->
-      <a href="home_alumni.html" class="nav-item" id="nav-home" aria-label="Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path>
-          <path d="M10 20v-6h4v6"></path>
-        </svg>
-      </a>
-
-      <!-- Coffee Chat -->
-      <a href="#" class="nav-item" id="nav-coffee" aria-label="Coffee Chats">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <!-- speech bubble -->
-          <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5.1A8.5 8.5 0 1 1 21 11.5z"></path>
-          <!-- coffee cup inside -->
-          <path d="M8.5 10.5h6v2.5a2.5 2.5 0 0 1-2.5 2.5h-1a2.5 2.5 0 0 1-2.5-2.5z"></path>
-          <path d="M14.5 11h.8a1.4 1.4 0 0 1 0 2.8h-.8"></path>
-          <line x1="10.3" y1="7.2" x2="10.3" y2="8.6"></line>
-          <line x1="12.7" y1="7.2" x2="12.7" y2="8.6"></line>
-        </svg>
-      </a>
-
-      <!-- Posts -->
-      <a href="post.html" class="nav-item" aria-label="Posts" aria-current="page">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Post: pencil writing on a square -->
-          <path d="M11 4.5H6a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h11.5a2 2 0 0 0 2-2v-5"></path>
-          <path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L12 14.8l-3.8.9.9-3.8z"></path>
-        </svg>
-      </a>
-
-      <!-- Profile -->
-      <a href="#" class="nav-item" aria-label="Profile">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9.5"></circle>
-          <circle cx="12" cy="9.5" r="2.8"></circle>
-          <path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path>
-        </svg>
-      </a>
-    </nav>
   </div>
   <script>
     // post.html is shared by students and alumni. The home page they came from
@@ -877,8 +950,10 @@
     try { role = localStorage.getItem("demma-role") || "mentor"; } catch (e) {}
     if (role === "student") {
       document.getElementById("back-home").href = "home_student.html";
+      document.getElementById("logo-home").href = "home_student.html";
       document.getElementById("nav-home").href = "home_student.html";
       document.getElementById("nav-coffee").href = "coffee_chat_list.html";
+      document.getElementById("nav-find").hidden = false; // Find Mentor is a student page
     }
   </script>
 </body>

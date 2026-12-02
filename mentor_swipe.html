@@ -4,8 +4,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demma Mentor Matches</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Demma color scheme (same as home_student.html and the filter pages) */
+    :root {
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --text: #3A4048;
+      --muted: #4A5058;
+      --faint: #6B717A;
+      --line: #E4E1DB;
+      --divider: #EFEDE9;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+      --peach: #FFDCD1;
+      --coral-text: #A33A1F;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,30 +32,84 @@
     }
 
     body {
-      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f2f2f2;
-      color: #2b2b2b;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
     }
 
     .app-container {
       width: 100%;
       min-height: 100vh; /* grows with the content so the whole page scrolls */
-      background-color: #ffffff;
       display: flex;
       flex-direction: column;
     }
 
-    /* Black Header Bar (same as home) */
-    .top-bar {
-      padding: 16px 40px;
-      background-color: #2b2b2b;
-      color: #ffffff;
-      font-family: "Sora", sans-serif;
-      font-size: 20px;
-      font-weight: 800;
+    /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 40px 0;
     }
 
-    /* Title on top, gray band below (same as mentorship pages) */
+    .wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .wordmark:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .nav-item {
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* Title on top, deck + list below */
     .content {
       flex: 1;
       display: flex;
@@ -46,13 +119,12 @@
     .left-side {
       display: flex;
       justify-content: center;
-      padding: 32px 40px 24px;
+      padding: 34px 40px 20px;
     }
 
     .right-side {
       flex: 1;
-      padding: 28px 40px 110px; /* bottom room for the nav */
-      background-color: #f4f4f4;
+      padding: 12px 40px 56px;
     }
 
     .intro {
@@ -61,30 +133,30 @@
     }
 
     h1 {
-      font-family: "Sora", sans-serif;
-      font-size: clamp(26px, 4vw, 40px);
+      font-size: clamp(28px, 4vw, 40px);
       font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.2;
       margin-bottom: 12px;
     }
 
     .subtitle {
       font-size: 16px;
-      color: #555555;
+      color: var(--muted);
     }
 
     .subtitle a {
-      color: #2b2b2b;
+      color: var(--accent);
       font-weight: 700;
     }
 
     /* Deck on the left, coffee chat list on the right */
     .layout {
       width: 100%;
-      max-width: 1000px;
+      max-width: 1120px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: minmax(0, 1fr) 320px;
+      grid-template-columns: minmax(0, 1fr) 370px;
       gap: 24px;
       align-items: start;
     }
@@ -98,14 +170,13 @@
 
     .notice {
       width: 100%;
-      max-width: 420px;
-      padding: 10px 14px;
-      border-radius: 12px;
-      background-color: #ffffff;
-      border: 1.5px dashed #8a8a8a;
+      max-width: 480px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background-color: var(--mint);
       font-size: 13px;
       text-align: center;
-      color: #555555;
+      color: var(--muted);
     }
 
     .notice[hidden] {
@@ -113,67 +184,63 @@
     }
 
     .notice a {
-      color: #2b2b2b;
+      color: var(--accent-dark);
       font-weight: 700;
-    }
-
-    /* ----- Edit filters button (left side of the screen) ----- */
-    .filter-bar {
-      width: 100%;
-      display: flex;
-      justify-content: flex-start;
-      margin-top: -12px;
-      margin-bottom: 18px;
-    }
-
-    .filter-bar .pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 16px;
-      font-size: 13px;
-    }
-
-    .filter-bar svg {
-      width: 16px;
-      height: 16px;
-      flex-shrink: 0;
     }
 
     /* ----- Match count + how many are left ----- */
     .progress {
       width: 100%;
-      max-width: 420px;
+      max-width: 480px;
     }
 
     .progress[hidden] {
       display: none;
     }
 
+    /* Match count on the left, Edit filters button on the right */
     .progress-row {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       gap: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      font-size: 13px;
+      flex-shrink: 0;
+    }
+
+    .filter-btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      color: var(--accent);
     }
 
     .match-count {
-      font-family: "Sora", sans-serif;
       font-size: 16px;
       font-weight: 800;
     }
 
+    /* "5 of 8 left to view" under the bar */
     .left-count {
-      font-size: 14px;
-      font-weight: 700;
-      color: #555555;
+      display: block;
+      margin-top: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
     }
 
     .progress-track {
       height: 8px;
       border-radius: 999px;
-      background-color: #dddddd;
+      background-color: var(--line);
       overflow: hidden;
     }
 
@@ -181,7 +248,7 @@
       height: 100%;
       width: 0;
       border-radius: 999px;
-      background-color: #2b2b2b;
+      background-color: var(--accent);
       transition: width 0.3s ease;
     }
 
@@ -189,7 +256,7 @@
     .deck {
       position: relative;
       width: 100%;
-      max-width: 420px;
+      max-width: 480px;
       height: 540px;
     }
 
@@ -198,10 +265,10 @@
       inset: 0;
       display: flex;
       flex-direction: column;
-      padding: 22px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 28px;
+      background-color: var(--surface);
+      box-shadow: 0 10px 30px rgba(31, 35, 40, 0.08);
       overflow: hidden;
       user-select: none;
       touch-action: pan-y; /* lets the page still scroll up/down on phones */
@@ -225,7 +292,7 @@
     }
 
     .profile-card:focus-visible {
-      outline: 3px solid #8a8a8a;
+      outline: 3px solid var(--ink);
       outline-offset: 4px;
     }
 
@@ -234,10 +301,10 @@
       position: absolute;
       top: 22px;
       padding: 6px 12px;
-      border: 2.5px solid #2b2b2b;
-      border-radius: 10px;
-      background-color: #ffffff;
-      font-family: "Sora", sans-serif;
+      border: 2.5px solid var(--faint);
+      border-radius: 12px;
+      background-color: var(--surface);
+      color: var(--muted);
       font-size: 16px;
       font-weight: 800;
       letter-spacing: 0.04em;
@@ -248,8 +315,9 @@
     .stamp.yes {
       left: 22px;
       transform: rotate(-12deg);
-      background-color: #2b2b2b;
-      color: #ffffff;
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
     }
 
     .stamp.no {
@@ -268,10 +336,12 @@
       width: 64px;
       height: 64px;
       flex-shrink: 0;
+      border-radius: 50%;
+      background-color: var(--mint);
+      color: var(--accent-dark);
     }
 
     .card-name {
-      font-family: "Sora", sans-serif;
       font-size: 22px;
       font-weight: 800;
       line-height: 1.2;
@@ -279,7 +349,7 @@
 
     .card-role {
       font-size: 14px;
-      color: #555555;
+      color: var(--muted);
     }
 
     /* Company + years worked there */
@@ -303,8 +373,8 @@
       margin-top: 6px;
       padding: 4px 10px;
       border-radius: 999px;
-      background-color: #2b2b2b;
-      color: #ffffff;
+      background-color: var(--peach);
+      color: var(--coral-text);
       font-size: 12px;
       font-weight: 700;
     }
@@ -330,7 +400,7 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
-      color: #8a8a8a;
+      color: var(--faint);
     }
 
     .facts {
@@ -344,7 +414,7 @@
       font-weight: 700;
     }
 
-    /* Tags: dark when it matches your filters */
+    /* Tags: mint when it matches your filters */
     .tag-row {
       display: flex;
       flex-wrap: wrap;
@@ -354,15 +424,17 @@
     .tag {
       display: inline-block;
       padding: 5px 11px;
-      border: 1.5px solid #2b2b2b;
+      border: 1.5px solid var(--line);
+      color: var(--text);
       border-radius: 999px;
       font-size: 12px;
       font-weight: 700;
     }
 
     .tag.match {
-      background-color: #2b2b2b;
-      color: #ffffff;
+      border-color: var(--mint);
+      background-color: var(--mint);
+      color: var(--ink);
     }
 
     .tag.match::before {
@@ -379,21 +451,20 @@
       justify-content: center;
       gap: 10px;
       padding: 24px;
-      border: 1.5px dashed #8a8a8a;
-      border-radius: 18px;
-      background-color: #ffffff;
+      border: 2px dashed var(--line);
+      border-radius: 28px;
+      background-color: var(--surface);
       text-align: center;
     }
 
     .deck-empty h2 {
-      font-family: "Sora", sans-serif;
       font-size: 20px;
       font-weight: 800;
     }
 
     .deck-empty p {
       font-size: 14px;
-      color: #555555;
+      color: var(--muted);
     }
 
     /* ----- X / Undo / Check buttons ----- */
@@ -409,25 +480,34 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid #2b2b2b;
+      border: 1.5px solid var(--line);
       border-radius: 50%;
-      background-color: #ffffff;
-      color: #2b2b2b;
+      background-color: var(--surface);
+      color: var(--muted);
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      box-shadow: 0 2px 6px rgba(31, 35, 40, 0.06);
+      transition: background-color 0.15s ease, transform 0.15s ease;
     }
 
     .round-btn:hover {
-      background-color: #f1f1f1;
+      background-color: var(--soft);
     }
 
     .round-btn.yes {
-      background-color: #2b2b2b;
-      color: #ffffff;
+      width: 72px;
+      height: 72px;
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(23, 128, 106, 0.25);
     }
 
     .round-btn.yes:hover {
-      background-color: #3b3b3b;
+      background-color: var(--accent-dark);
+    }
+
+    .round-btn:not(:disabled):hover {
+      transform: translateY(-2px);
     }
 
     .round-btn.small {
@@ -453,22 +533,22 @@
     .round-btn:focus-visible,
     .pill-btn:focus-visible,
     .remove-btn:focus-visible {
-      outline: 3px solid #8a8a8a;
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 
     .hint {
       font-size: 13px;
-      color: #8a8a8a;
+      color: var(--faint);
       text-align: center;
     }
 
     /* ----- Coffee chat list panel ----- */
     .panel {
-      padding: 18px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
+      padding: 22px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
     }
 
     .panel-title {
@@ -483,12 +563,13 @@
     .panel-title .icon {
       width: 20px;
       height: 20px;
+      color: var(--accent);
     }
 
     .panel-note {
       margin-bottom: 12px;
       font-size: 13px;
-      color: #555555;
+      color: var(--muted);
     }
 
     .chat-list {
@@ -500,7 +581,7 @@
       align-items: center;
       gap: 10px;
       padding: 10px 0;
-      border-top: 1.5px solid #e0e0e0;
+      border-top: 1px solid var(--divider);
     }
 
     .chat-item .avatar {
@@ -521,7 +602,43 @@
 
     .chat-role {
       font-size: 12px;
-      color: #555555;
+      color: var(--muted);
+    }
+
+    /* Chat + remove buttons on each list item */
+    .chat-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    /* Go straight to a coffee chat with this mentor */
+    .chat-btn {
+      width: 34px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--mint);
+      color: var(--accent-dark);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .chat-btn:hover {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .chat-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .chat-btn svg {
+      width: 18px;
+      height: 18px;
     }
 
     .remove-btn {
@@ -530,15 +647,15 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      border: 1.5px solid #2b2b2b;
+      border: 1.5px solid var(--line);
       border-radius: 50%;
-      background-color: #ffffff;
-      color: #2b2b2b;
+      background-color: var(--surface);
+      color: var(--muted);
       cursor: pointer;
     }
 
     .remove-btn:hover {
-      background-color: #f1f1f1;
+      background-color: var(--soft);
     }
 
     .remove-btn svg {
@@ -548,9 +665,9 @@
 
     .chat-empty {
       padding: 10px 0 4px;
-      border-top: 1.5px solid #e0e0e0;
+      border-top: 1px solid var(--divider);
       font-size: 13px;
-      color: #8a8a8a;
+      color: var(--faint);
     }
 
     .panel-actions {
@@ -565,8 +682,8 @@
       padding: 10px 20px;
       border: none;
       border-radius: 999px;
-      background-color: #2b2b2b;
-      color: #ffffff;
+      background-color: var(--accent);
+      color: #FFFFFF;
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
@@ -576,17 +693,17 @@
     }
 
     .pill-btn:hover {
-      background-color: #3b3b3b;
+      background-color: var(--accent-dark);
     }
 
     .pill-btn.outline {
-      border: 1.5px solid #2b2b2b;
-      background-color: #ffffff;
-      color: #2b2b2b;
+      border: 1.5px solid var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
     }
 
     .pill-btn.outline:hover {
-      background-color: #f1f1f1;
+      background-color: var(--soft);
     }
 
     /* ----- Slide-out filter panel (opens from the left) ----- */
@@ -594,7 +711,7 @@
       position: fixed;
       inset: 0;
       z-index: 20;
-      background-color: rgba(0, 0, 0, 0.35);
+      background-color: rgba(31, 35, 40, 0.35);
       opacity: 0;
       visibility: hidden;
       transition: opacity 0.25s ease, visibility 0s linear 0.25s;
@@ -615,9 +732,9 @@
       width: min(400px, 100vw);
       display: flex;
       flex-direction: column;
-      background-color: #ffffff;
-      border-right: 2px solid #2b2b2b;
-      box-shadow: 8px 0 24px rgba(0, 0, 0, 0.12);
+      background-color: var(--surface);
+      border-radius: 0 28px 28px 0;
+      box-shadow: 8px 0 32px rgba(31, 35, 40, 0.14);
       transform: translateX(-100%);
       visibility: hidden;
       transition: transform 0.25s ease, visibility 0s linear 0.25s;
@@ -641,7 +758,6 @@
     }
 
     .fp-head h2 {
-      font-family: "Sora", sans-serif;
       font-size: 20px;
       font-weight: 800;
     }
@@ -651,15 +767,15 @@
       place-items: center;
       width: 36px;
       height: 36px;
-      border: 1.5px solid #2b2b2b;
+      border: none;
       border-radius: 50%;
-      background-color: #ffffff;
-      color: #2b2b2b;
+      background-color: var(--soft);
+      color: var(--ink);
       cursor: pointer;
     }
 
     .fp-close:hover {
-      background-color: #f1f1f1;
+      background-color: var(--soft);
     }
 
     .fp-close svg {
@@ -669,10 +785,10 @@
 
     .fp-count {
       padding: 0 20px 14px;
-      border-bottom: 1.5px solid #e2e2e2;
+      border-bottom: 1px solid var(--divider);
       font-size: 14px;
       font-weight: 700;
-      color: #555555;
+      color: var(--muted);
     }
 
     .fp-body {
@@ -692,7 +808,6 @@
     }
 
     .fp-label {
-      font-family: "Sora", sans-serif;
       font-size: 15px;
       font-weight: 800;
     }
@@ -703,32 +818,32 @@
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
-      color: #555555;
+      color: var(--muted);
       text-decoration: underline;
       cursor: pointer;
     }
 
     .fp-note {
       font-size: 13px;
-      color: #555555;
+      color: var(--muted);
     }
 
     .fp-field {
       width: 100%;
-      padding: 11px 14px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 12px;
+      padding: 12px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
       font-family: inherit;
       font-size: 14px;
-      color: #2b2b2b;
-      background-color: #ffffff;
+      color: var(--ink);
+      background-color: var(--soft);
     }
 
     select.fp-field {
       appearance: none;
       cursor: pointer;
       padding-right: 40px;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232b2b2b' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2317806A' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
       background-repeat: no-repeat;
       background-position: right 14px center;
       background-size: 16px;
@@ -755,9 +870,9 @@
       align-items: center;
       gap: 6px;
       padding: 7px 12px;
-      border: 1.5px solid #2b2b2b;
+      border: 1.5px solid var(--line);
       border-radius: 999px;
-      background-color: #ffffff;
+      background-color: var(--surface);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
@@ -765,7 +880,7 @@
     }
 
     .fp-chip > span:hover {
-      background-color: #f1f1f1;
+      background-color: var(--soft);
     }
 
     .fp-chip > span::before {
@@ -775,8 +890,9 @@
     }
 
     .fp-chip input:checked + span {
-      background-color: #2b2b2b;
-      color: #ffffff;
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
     }
 
     .fp-chip input:checked + span::before {
@@ -784,7 +900,7 @@
     }
 
     .fp-chip input:focus-visible + span {
-      outline: 3px solid #8a8a8a;
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 
@@ -793,14 +909,15 @@
       min-width: 20px;
       padding: 1px 6px;
       border-radius: 999px;
-      background-color: #e8e8e8;
-      color: #2b2b2b;
+      background-color: var(--soft);
+      color: var(--ink);
       font-size: 11px;
       text-align: center;
     }
 
     .fp-chip input:checked + span .fp-num {
-      background-color: #ffffff;
+      background-color: #FFFFFF;
+      color: var(--accent-dark);
     }
 
     .fp-add {
@@ -813,12 +930,12 @@
       margin-top: 14px;
       font-size: 13px;
       font-weight: 700;
-      color: #2b2b2b;
+      color: var(--accent);
     }
 
     .fp-foot {
       padding: 14px 20px 20px;
-      border-top: 1.5px solid #e2e2e2;
+      border-top: 1px solid var(--divider);
     }
 
     .fp-foot .pill-btn {
@@ -829,17 +946,23 @@
 
     .fp-close:focus-visible,
     .fp-link:focus-visible,
-    .fp-field:focus,
     .fp-more:focus-visible {
-      outline: 3px solid #8a8a8a;
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
+    }
+
+    .fp-field:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 3px rgba(23, 128, 106, 0.18);
     }
 
     /* ----- "Filters applied" message (shows for a few seconds after the panel closes) ----- */
     .toast {
       position: fixed;
       left: 50%;
-      bottom: 104px; /* just above the bottom nav */
+      bottom: 32px;
       z-index: 15;
       display: flex;
       align-items: center;
@@ -847,11 +970,11 @@
       max-width: calc(100% - 40px);
       padding: 12px 20px;
       border-radius: 999px;
-      background-color: #2b2b2b;
-      color: #ffffff;
+      background-color: var(--ink);
+      color: #FFFFFF;
       font-size: 14px;
       font-weight: 700;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+      box-shadow: 0 10px 24px rgba(31, 35, 40, 0.22);
       opacity: 0;
       visibility: hidden;
       transform: translate(-50%, 12px);
@@ -869,47 +992,9 @@
       width: 18px;
       height: 18px;
       flex-shrink: 0;
+      color: #5FE0B8;
     }
 
-    /* Bottom Navigation (same floating pill as home) */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      width: calc(100% - 40px);
-      max-width: 480px;
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      z-index: 10;
-      border: 2px solid #2b2b2b;
-      border-radius: 999px;
-      overflow: hidden;
-      background-color: #ffffff;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 0 18px;
-      color: #2b2b2b;
-      text-decoration: none;
-      transition: background-color 0.15s ease;
-    }
-
-    .nav-item + .nav-item {
-      border-left: 1.5px solid #2b2b2b;
-    }
-
-    .nav-item:hover {
-      background-color: #f5f5f5;
-    }
-
-    .nav-item[aria-current="page"] {
-      background-color: #2b2b2b;
-      color: #ffffff;
-    }
 
     /* Tablets and phones: list goes under the deck */
     @media (max-width: 860px) {
@@ -918,14 +1003,13 @@
       }
 
       .panel {
-        max-width: 420px;
+        max-width: 480px;
         width: 100%;
         margin: 0 auto;
       }
     }
 
     @media (max-width: 700px) {
-      .top-bar,
       .left-side,
       .right-side {
         padding-left: 20px;
@@ -935,13 +1019,36 @@
       .deck {
         height: 500px;
       }
+
+      /* Phones: DEMMA on top, nav centered underneath */
+      .top-header {
+        flex-direction: column;
+        padding: 20px 20px 0;
+      }
+
+      .main-nav {
+        justify-content: center;
+      }
+
+      .nav-item {
+        padding: 10px 14px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <!-- Black Header Bar -->
-    <header class="top-bar">Demma</header>
+    <!-- Header: small DEMMA on the left, navigation on the right -->
+    <header class="top-header">
+      <a href="home_student.html" class="wordmark" aria-label="Demma home">DEMMA<span>.</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="home_student.html" class="nav-item">Home</a>
+        <a href="coffee_filtered_page.html" class="nav-item" aria-current="page">Find Mentor</a>
+        <a href="coffee_chat_list.html" class="nav-item">Coffee Chats</a>
+        <a href="post.html" class="nav-item">Opportunity Posts</a>
+        <a href="#" class="nav-item">Profile</a>
+      </nav>
+    </header>
 
     <main class="content">
       <!-- Top: title -->
@@ -954,31 +1061,27 @@
 
       <!-- Bottom: deck + coffee chat list -->
       <div class="right-side">
-        <!-- Left side of the page, above the deck + list. Opens the filter panel. -->
-        <div class="filter-bar">
-          <button type="button" class="pill-btn outline" id="open-filters" aria-controls="filter-panel" aria-expanded="false">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="4" y1="6" x2="20" y2="6"></line>
-              <line x1="7" y1="12" x2="17" y2="12"></line>
-              <line x1="10" y1="18" x2="14" y2="18"></line>
-            </svg>
-            Edit Your Filters
-          </button>
-        </div>
-
         <div class="layout">
           <section class="deck-area" aria-label="Mentor cards">
             <p class="notice" id="notice" hidden></p>
 
-            <!-- How many mentors matched the filters, and how many are left to view -->
+            <!-- Match count + Edit filters button, progress bar, how many are left -->
             <div class="progress" id="progress" hidden>
               <div class="progress-row">
                 <span class="match-count" id="match-count"></span>
-                <span class="left-count" id="left-count" aria-live="polite"></span>
+                <button type="button" class="pill-btn outline filter-btn" id="open-filters" aria-controls="filter-panel" aria-expanded="false">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="7" y1="12" x2="17" y2="12"></line>
+                    <line x1="10" y1="18" x2="14" y2="18"></line>
+                  </svg>
+                  Edit filters
+                </button>
               </div>
               <div class="progress-track" aria-hidden="true">
                 <div class="progress-fill" id="progress-fill"></div>
               </div>
+              <span class="left-count" id="left-count" aria-live="polite"></span>
             </div>
 
             <div class="deck" id="deck"></div>
@@ -1028,46 +1131,6 @@
       </div>
     </main>
 
-    <!-- Bottom Tab Navigation -->
-    <nav class="bottom-nav" aria-label="Primary Navigation">
-      <!-- Home -->
-      <a href="home_student.html" class="nav-item" aria-label="Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path>
-          <path d="M10 20v-6h4v6"></path>
-        </svg>
-      </a>
-
-      <!-- Coffee Chat (this section) -->
-      <a href="coffee_chat_list.html" class="nav-item" aria-label="Coffee Chats" aria-current="page">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5.1A8.5 8.5 0 1 1 21 11.5z"></path>
-          <path d="M8.5 10.5h6v2.5a2.5 2.5 0 0 1-2.5 2.5h-1a2.5 2.5 0 0 1-2.5-2.5z"></path>
-          <path d="M14.5 11h.8a1.4 1.4 0 0 1 0 2.8h-.8"></path>
-          <line x1="10.3" y1="7.2" x2="10.3" y2="8.6"></line>
-          <line x1="12.7" y1="7.2" x2="12.7" y2="8.6"></line>
-        </svg>
-      </a>
-
-      <!-- Posts -->
-      <a href="post.html" class="nav-item" aria-label="Posts">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Post: pencil writing on a square -->
-          <path d="M11 4.5H6a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h11.5a2 2 0 0 0 2-2v-5"></path>
-          <path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L12 14.8l-3.8.9.9-3.8z"></path>
-        </svg>
-      </a>
-
-      <!-- Profile -->
-      <a href="#" class="nav-item" aria-label="Profile">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9.5"></circle>
-          <circle cx="12" cy="9.5" r="2.8"></circle>
-          <path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path>
-        </svg>
-      </a>
-    </nav>
   </div>
 
   <!-- "Filters applied" message -->
@@ -1216,6 +1279,11 @@
     // ----- Icons -----
     const AVATAR = '<svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>';
     const BUILDING = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="1.5"></rect><line x1="9" y1="7" x2="9" y2="7.01"></line><line x1="15" y1="7" x2="15" y2="7.01"></line><line x1="9" y1="11" x2="9" y2="11.01"></line><line x1="15" y1="11" x2="15" y2="11.01"></line><path d="M10 21v-4h4v4"></path></svg>';
+    // Chat button on each list item. There is no one-on-one chat page yet, so it opens the
+    // coffee chat list and jumps to that mentor's card.
+    // TODO: point this at the mentor chat page once it exists (e.g. "coffee_chat_mentor.html?id=").
+    const CHAT_LINK = id => `coffee_chat_list.html#mentor-${encodeURIComponent(id)}`;
+    const CHAT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5.1A8.5 8.5 0 1 1 21 11.5z"></path><path d="M8.5 10.5h6v2.5a2.5 2.5 0 0 1-2.5 2.5h-1a2.5 2.5 0 0 1-2.5-2.5z"></path><path d="M14.5 11h.8a1.4 1.4 0 0 1 0 2.8h-.8"></path></svg>';
     const X_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>';
 
     // Safe text for building HTML
@@ -1351,7 +1419,10 @@
             <span class="chat-name">${esc(m.name)}</span>
             <span class="chat-role">${esc(m.role)} at ${esc(m.company)}</span>
           </span>
-          <button type="button" class="remove-btn" data-remove="${m.id}" aria-label="Remove ${esc(m.name)} from your list">${X_ICON}</button>
+          <span class="chat-actions">
+            <button type="button" class="remove-btn" data-remove="${m.id}" aria-label="Remove ${esc(m.name)} from your list">${X_ICON}</button>
+            <a href="${CHAT_LINK(m.id)}" class="chat-btn" aria-label="Coffee chat with ${esc(m.name)}" title="Coffee chat">${CHAT_ICON}</a>
+          </span>
         </li>`).join("");
     }
 

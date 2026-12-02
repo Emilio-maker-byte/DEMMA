@@ -4,8 +4,25 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demma Mentorship</title>
-  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
+    /* Demma color scheme (same as home_student.html and the other updated pages) */
+    :root {
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --text: #3A4048;
+      --muted: #4A5058;
+      --faint: #6B717A;
+      --line: #E4E1DB;
+      --divider: #EFEDE9;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
@@ -13,31 +30,84 @@
     }
 
     body {
-      font-family: "Nunito", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background-color: #f2f2f2;
-      color: #2b2b2b;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
     }
 
     .app-container {
       width: 100%;
       min-height: 100vh; /* grows with the cards so the whole page scrolls */
-      background-color: #ffffff;
       display: flex;
       flex-direction: column;
     }
 
-    /* Black Header Bar (same as home) */
-    .top-bar {
-      padding: 16px 40px;
-      background-color: #2b2b2b;
-      color: #ffffff;
-      font-family: "Sora", sans-serif;
-      font-size: 20px;
-      font-weight: 800;
+    /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 40px 0;
     }
 
-    /* Two half-screen containers (same as home) */
-    /* Title on top, cards spread out in a row below */
+    .wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .wordmark:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .nav-item {
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* ---------- Title on top, cards spread out in a row below ---------- */
     .content {
       flex: 1;
       min-height: 0;
@@ -49,38 +119,50 @@
     .left-side {
       display: flex;
       justify-content: center;
-      padding: 32px 40px 24px;
+      padding: 40px 40px 28px;
     }
 
-    /* Bottom: gray band holding the cards (page scrolls, not this box) */
+    /* Bottom: the cards (page scrolls, not this box) */
     .right-side {
       flex: 1;
-      padding: 28px 40px 100px; /* bottom room for the nav */
-      background-color: #f4f4f4;
+      padding: 0 40px 56px;
     }
 
     .intro {
       max-width: 760px;
       text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
     }
 
+    /* Person icon in a mint circle */
     .intro-avatar {
-      width: 56px;
-      height: 56px;
-      margin-bottom: 12px;
+      width: 72px;
+      height: 72px;
+      margin-bottom: 16px;
+      padding: 12px;
+      border-radius: 50%;
+      background-color: var(--mint);
+      color: var(--accent-dark);
     }
 
     h1 {
-      font-family: "Sora", sans-serif;
-      font-size: clamp(26px, 4vw, 40px);
+      font-size: clamp(28px, 4vw, 40px);
       font-weight: 800;
+      letter-spacing: -0.02em;
       line-height: 1.2;
       margin-bottom: 12px;
     }
 
+    /* Partner's name in green */
+    h1 [data-name] {
+      color: var(--accent);
+    }
+
     .subtitle {
-      font-size: 16px;
-      color: #555555;
+      font-size: 17px;
+      color: var(--muted);
     }
 
     /* Cards side by side; wraps to fewer columns on smaller screens */
@@ -90,7 +172,7 @@
       margin: 0 auto;
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
+      gap: 20px;
       align-items: start;
     }
 
@@ -103,7 +185,7 @@
     .link-stack {
       display: flex;
       flex-direction: column;
-      gap: 16px;
+      gap: 20px;
     }
 
     /* Link cards (same look as home action cards) */
@@ -111,18 +193,24 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      min-height: 100px;
-      padding: 22px 18px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
-      color: #2b2b2b;
+      min-height: 96px;
+      padding: 22px 20px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      color: var(--ink);
       text-decoration: none;
-      transition: background-color 0.15s ease;
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
     .link-card:hover {
-      background-color: #fafafa;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 35, 40, 0.08);
+    }
+
+    .link-card:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
     }
 
     .link-card .card-text {
@@ -137,55 +225,83 @@
       flex-shrink: 0;
     }
 
+    /* Icon on the link cards sits in a mint square */
+    .link-card > .icon {
+      width: 46px;
+      height: 46px;
+      padding: 11px;
+      border-radius: 14px;
+      background-color: var(--mint);
+      color: var(--accent-dark);
+    }
+
     .chevron {
       width: 16px;
       height: 16px;
       flex-shrink: 0;
     }
 
-    /* Panel cards (posts + questions) */
+    /* Round mint arrow on the link cards */
+    .link-card > .chevron {
+      width: 34px;
+      height: 34px;
+      padding: 9px;
+      border-radius: 50%;
+      background-color: var(--mint);
+      color: var(--accent-dark);
+    }
+
+    /* Panel cards (calendar, post, questions) */
     .panel {
-      padding: 18px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 18px;
-      background-color: #ffffff;
+      padding: 24px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
     }
 
     .panel-title {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 12px;
+      font-size: 17px;
+      font-weight: 800;
+      margin-bottom: 14px;
     }
 
     .panel-title .icon {
       width: 20px;
       height: 20px;
+      color: var(--accent);
     }
 
     /* Form fields */
     .field {
       width: 100%;
-      padding: 12px 14px;
+      padding: 13px 14px;
       margin-bottom: 10px;
-      border: 1.5px solid #2b2b2b;
-      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
       font-family: inherit;
       font-size: 14px;
-      color: #2b2b2b;
-      background-color: #ffffff;
+      color: var(--ink);
+      background-color: var(--soft);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .field::placeholder {
+      color: var(--faint);
     }
 
     textarea.field {
-      min-height: 70px;
+      min-height: 80px;
       resize: vertical;
     }
 
     .field:focus {
-      outline: 3px solid #8a8a8a;
-      outline-offset: 2px;
+      outline: none;
+      border-color: var(--accent);
+      background-color: var(--surface);
+      box-shadow: 0 0 0 3px rgba(23, 128, 106, 0.18);
     }
 
     /* Image attachment */
@@ -202,41 +318,41 @@
       margin-bottom: 14px;
       font-family: inherit;
       font-size: 13px;
-      color: #555555;
+      color: var(--muted);
     }
 
     /* Style the browser's "Choose File" button as an outlined pill */
     .file-field::file-selector-button {
       margin-right: 10px;
       padding: 8px 16px;
-      border: 1.5px solid #2b2b2b;
+      border: 1.5px solid var(--line);
       border-radius: 999px;
-      background-color: #ffffff;
-      color: #2b2b2b;
+      background-color: var(--surface);
+      color: var(--ink);
       font-family: inherit;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      transition: border-color 0.15s ease;
     }
 
     .file-field::file-selector-button:hover {
-      background-color: #f1f1f1;
+      border-color: var(--accent);
     }
 
     .file-field:focus-visible {
-      outline: 3px solid #8a8a8a;
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 
     /* Small pill button */
     .pill-btn {
       display: inline-block;
-      padding: 10px 20px;
+      padding: 11px 22px;
       border: none;
       border-radius: 999px;
-      background-color: #2b2b2b;
-      color: #ffffff;
+      background-color: var(--accent);
+      color: #FFFFFF;
       font-family: inherit;
       font-size: 14px;
       font-weight: 700;
@@ -245,25 +361,36 @@
     }
 
     .pill-btn:hover {
-      background-color: #3b3b3b;
+      background-color: var(--accent-dark);
+    }
+
+    .pill-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
     }
 
     /* Quick questions: each one opens to an answer box (no JavaScript) */
     .question {
-      border-top: 1.5px solid #e0e0e0;
+      border-top: 1px solid var(--divider);
     }
 
     .question summary {
       display: flex;
       align-items: flex-start;
       gap: 10px;
-      padding: 12px 0;
+      padding: 14px 0;
       list-style: none;
       cursor: pointer;
     }
 
     .question summary::-webkit-details-marker {
       display: none;
+    }
+
+    .question summary:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+      border-radius: 8px;
     }
 
     .question-text {
@@ -276,15 +403,17 @@
     .asker {
       font-size: 12px;
       font-weight: 700;
-      color: #555555;
+      color: var(--accent-dark);
     }
 
     .question-body {
       font-size: 14px;
+      color: var(--text);
     }
 
     .question .chevron {
       margin-top: 4px;
+      color: var(--accent);
       transition: transform 0.15s ease;
     }
 
@@ -301,8 +430,9 @@
       display: none;
       margin-bottom: 12px;
       padding: 10px 14px;
-      border-radius: 12px;
-      background-color: #f1f1f1;
+      border-radius: 14px;
+      background-color: var(--mint);
+      color: var(--accent-dark);
       font-size: 14px;
       font-weight: 700;
     }
@@ -317,8 +447,8 @@
       align-self: center;
       padding: 4px 10px;
       border-radius: 999px;
-      background-color: #2b2b2b;
-      color: #ffffff;
+      background-color: var(--mint);
+      color: var(--accent-dark);
       font-size: 12px;
       font-weight: 700;
       white-space: nowrap;
@@ -354,7 +484,7 @@
     .cal-dow {
       font-size: 11px;
       font-weight: 700;
-      color: #8a8a8a;
+      color: var(--faint);
       padding-bottom: 2px;
     }
 
@@ -374,38 +504,43 @@
       align-items: center;
       justify-content: center;
       aspect-ratio: 1;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 13px;
-      color: #b5b5b5;
+      color: #A9A49C;
     }
 
     /* Days the mentor is free */
     .cal-day.open span {
-      border: 1.5px solid #2b2b2b;
-      color: #2b2b2b;
+      background-color: var(--mint);
+      color: var(--ink);
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.15s ease, color 0.15s ease;
     }
 
     .cal-day.open span:hover {
-      background-color: #f1f1f1;
+      background-color: #B5E2D3;
     }
 
     .cal-day.today span {
+      color: var(--ink);
+      font-weight: 700;
       text-decoration: underline;
+      text-decoration-color: var(--accent);
+      text-decoration-thickness: 2px;
       text-underline-offset: 3px;
     }
 
     .cal-day input:checked + span,
     .slot input:checked + span {
-      background-color: #2b2b2b;
-      color: #ffffff;
+      border-color: var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
     }
 
     .cal-day input:focus-visible + span,
     .slot input:focus-visible + span {
-      outline: 3px solid #8a8a8a;
+      outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 
@@ -423,16 +558,17 @@
     .slot span {
       display: inline-block;
       padding: 8px 14px;
-      border: 1.5px solid #2b2b2b;
+      border: 1.5px solid var(--line);
       border-radius: 999px;
+      background-color: var(--surface);
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
-      transition: background-color 0.15s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
     .slot span:hover {
-      background-color: #f1f1f1;
+      background-color: var(--soft);
     }
 
     .cal-legend {
@@ -441,64 +577,22 @@
       gap: 6px;
       margin-bottom: 14px;
       font-size: 12px;
-      color: #555555;
+      color: var(--muted);
     }
 
     .cal-legend i {
       width: 12px;
       height: 12px;
-      border: 1.5px solid #2b2b2b;
       border-radius: 4px;
+      background-color: var(--mint);
     }
 
     #scheduled:target .scheduled-msg {
       display: block;
     }
 
-    /* Bottom Navigation (same floating pill as home) */
-    .bottom-nav {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      width: calc(100% - 40px);
-      max-width: 480px;
-      position: fixed;
-      left: 50%;
-      bottom: 20px;
-      transform: translateX(-50%);
-      z-index: 10;
-      border: 2px solid #2b2b2b;
-      border-radius: 999px;
-      overflow: hidden;
-      background-color: #ffffff;
-    }
-
-    .nav-item {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px 0 18px;
-      color: #2b2b2b;
-      text-decoration: none;
-      transition: background-color 0.15s ease;
-    }
-
-    .nav-item + .nav-item {
-      border-left: 1.5px solid #2b2b2b;
-    }
-
-    .nav-item:hover {
-      background-color: #f5f5f5;
-    }
-
-    /* Current page in the nav */
-    .nav-item[aria-current="page"] {
-      background-color: #2b2b2b;
-      color: #ffffff;
-    }
-
     /* On phones: one column of cards, page scrolls normally */
     @media (max-width: 700px) {
-      .top-bar,
       .left-side,
       .right-side {
         padding-left: 20px;
@@ -508,13 +602,35 @@
       .cards-column {
         grid-template-columns: 1fr;
       }
+
+      /* Phones: DEMMA on top, nav centered underneath */
+      .top-header {
+        flex-direction: column;
+        padding: 20px 20px 0;
+      }
+
+      .main-nav {
+        justify-content: center;
+      }
+
+      .nav-item {
+        padding: 10px 14px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app-container">
-    <!-- Black Header Bar -->
-    <header class="top-bar">Demma</header>
+    <!-- Header: small DEMMA on the left, navigation on the right -->
+    <header class="top-header">
+      <a href="home_alumni.html" class="wordmark" aria-label="Demma home">DEMMA<span>.</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="home_alumni.html" class="nav-item">Home</a>
+        <a href="#" class="nav-item">Coffee Chats</a>
+        <a href="post.html" class="nav-item">Opportunity Posts</a>
+        <a href="#" class="nav-item">Profile</a>
+      </nav>
+    </header>
 
     <main class="content">
       <!-- Left container: announcement -->
@@ -715,48 +831,6 @@
       </div>
     </main>
 
-    <!-- Bottom Tab Navigation -->
-    <nav class="bottom-nav" aria-label="Primary Navigation">
-      <!-- Home -->
-      <a href="home_alumni.html" class="nav-item" aria-label="Home">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M3 10.5L12 3l9 7.5"></path>
-          <path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"></path>
-          <path d="M10 20v-6h4v6"></path>
-        </svg>
-      </a>
-
-      <!-- Coffee Chat -->
-      <a href="#" class="nav-item" aria-label="Coffee Chats">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <!-- speech bubble -->
-          <path d="M21 11.5a8.5 8.5 0 0 1-12.3 7.6L3 20.5l1.4-5.1A8.5 8.5 0 1 1 21 11.5z"></path>
-          <!-- coffee cup inside -->
-          <path d="M8.5 10.5h6v2.5a2.5 2.5 0 0 1-2.5 2.5h-1a2.5 2.5 0 0 1-2.5-2.5z"></path>
-          <path d="M14.5 11h.8a1.4 1.4 0 0 1 0 2.8h-.8"></path>
-          <line x1="10.3" y1="7.2" x2="10.3" y2="8.6"></line>
-          <line x1="12.7" y1="7.2" x2="12.7" y2="8.6"></line>
-        </svg>
-      </a>
-
-      <!-- Posts -->
-      <a href="post.html" class="nav-item" aria-label="Posts">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Post: pencil writing on a square -->
-          <path d="M11 4.5H6a2 2 0 0 0-2 2V18a2 2 0 0 0 2 2h11.5a2 2 0 0 0 2-2v-5"></path>
-          <path d="M17.6 3.4a2 2 0 0 1 2.9 2.9L12 14.8l-3.8.9.9-3.8z"></path>
-        </svg>
-      </a>
-
-      <!-- Profile -->
-      <a href="#" class="nav-item" aria-label="Profile">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="12" r="9.5"></circle>
-          <circle cx="12" cy="9.5" r="2.8"></circle>
-          <path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path>
-        </svg>
-      </a>
-    </nav>
   </div>
   <script src="person_name.js"></script>
 </body>

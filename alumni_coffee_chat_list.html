@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demma Coffee Chat Requests</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Demma color scheme (same as home_student.html and the other updated pages) */
+    :root {
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --text: #3A4048;
+      --muted: #4A5058;
+      --faint: #6B717A;
+      --line: #E4E1DB;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+      --peach: #FFDCD1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    .app-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 40px 0;
+    }
+
+    .wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .wordmark:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .nav-item {
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* ---------- Title on top, list below ---------- */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .left-side {
+      display: flex;
+      justify-content: center;
+      padding: 40px 40px 24px;
+    }
+
+    .right-side {
+      flex: 1;
+      padding: 12px 40px 56px;
+    }
+
+    .intro {
+      max-width: 760px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Icon in a rounded mint square */
+    .intro-icon-box {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 14px;
+      border-radius: 20px;
+      background-color: var(--mint);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    /* ----- Count + filter tabs ----- */
+    .list-bar {
+      max-width: 760px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .list-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .tab {
+      padding: 7px 14px;
+      border: none;
+      border-radius: 999px;
+      background: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .tab:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .tab[aria-pressed="true"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .tab:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* ----- List of request cards ----- */
+    .request-list {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .request-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 22px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
+    }
+
+    .request-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 35, 40, 0.08);
+    }
+
+    /* Passed students fade back */
+    .request-card[data-status="pass"] {
+      opacity: 0.6;
+    }
+
+    /* Round avatar with the student's initials */
+    .avatar {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .request-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .name-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .student-name {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .student-detail {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .sent {
+      margin-left: auto;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+    }
+
+    /* Status badge */
+    .badge {
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .badge.new {
+      background-color: var(--peach);
+      color: #A33A1F;
+    }
+
+    .badge.chat {
+      background-color: var(--mint);
+      color: var(--accent-dark);
+    }
+
+    .badge.pass {
+      background-color: var(--line);
+      color: var(--muted);
+    }
+
+    /* Glance at their message: speech bubble, two lines max */
+    .blurb {
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 4px 16px 16px 16px;
+      background-color: var(--soft);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    /* Text area inside the bubble: exactly two lines tall. The script trims
+       whole words and adds "..." so no word is ever cut in half. */
+    .blurb-text {
+      display: block;
+      max-height: 3em; /* 2 lines x 1.5 line height */
+      overflow: hidden;
+    }
+
+    /* Round "view profile" button */
+    .profile-btn {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      align-self: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(23, 128, 106, 0.22);
+      transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .profile-btn:hover {
+      background-color: var(--accent-dark);
+      transform: scale(1.06);
+    }
+
+    .profile-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .profile-btn svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    /* Nothing in this tab */
+    .empty {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .reset-link {
+      display: block;
+      margin: 24px auto 0;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--faint);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .reset-link:hover {
+      color: var(--accent);
+    }
+
+    .reset-link:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Phones */
+    @media (max-width: 700px) {
+      .left-side,
+      .right-side {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .top-header {
+        flex-direction: column;
+        padding: 20px 20px 0;
+      }
+
+      .main-nav {
+        justify-content: center;
+      }
+
+      .nav-item {
+        padding: 10px 14px;
+      }
+
+      .request-card {
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .avatar {
+        width: 46px;
+        height: 46px;
+        font-size: 15px;
+      }
+
+      .sent {
+        margin-left: 0;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header: small DEMMA on the left, navigation on the right -->
+    <header class="top-header">
+      <a href="home_alumni.html" class="wordmark" aria-label="Demma home">DEMMA<span>.</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="home_alumni.html" class="nav-item">Home</a>
+        <a href="alumni_coffee_chat_list.html" class="nav-item" aria-current="page">Coffee Chats</a>
+        <a href="post.html" class="nav-item">Opportunity Posts</a>
+        <a href="#" class="nav-item">Profile</a>
+      </nav>
+    </header>
+
+    <main class="content">
+      <div class="left-side">
+        <div class="intro">
+          <div class="intro-icon-box">
+            <svg class="intro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 10h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-4z"></path>
+              <path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"></path>
+              <path d="M8 3.5c0 1.2-1 1.3-1 2.5M12 3.5c0 1.2-1 1.3-1 2.5"></path>
+            </svg>
+          </div>
+          <h1>Coffee Chat Requests</h1>
+          <p class="subtitle">Students who'd like to chat with you. Open a profile to read more before you respond.</p>
+        </div>
+      </div>
+
+      <div class="right-side">
+        <div class="list-bar">
+          <p class="list-count" id="list-count"></p>
+          <div class="tabs" role="group" aria-label="Show requests">
+            <button type="button" class="tab" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="tab" data-filter="new" aria-pressed="false">New</button>
+            <button type="button" class="tab" data-filter="chat" aria-pressed="false">Chatting</button>
+            <button type="button" class="tab" data-filter="pass" aria-pressed="false">Passed</button>
+          </div>
+        </div>
+
+        <ul class="request-list" id="request-list"></ul>
+        <button type="button" class="reset-link" id="reset">Reset demo</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="students_data.js"></script>
+  <script>
+    const PROFILE_LINK = id => `alumni_student_profile.html?id=${encodeURIComponent(id)}`;
+    const BADGE = { new: "New", chat: "Chatting", pass: "Passed" };
+
+    const esc = str => String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+    const list = document.getElementById("request-list");
+    const countEl = document.getElementById("list-count");
+    let filter = "all";
+
+    function render() {
+      const choices = loadRequestChoices();
+      const status = s => choices[s.id] || "new";
+      const shown = STUDENTS.filter(s => filter === "all" || status(s) === filter);
+      const newCount = STUDENTS.filter(s => status(s) === "new").length;
+
+      countEl.textContent = `${STUDENTS.length} request${STUDENTS.length === 1 ? "" : "s"} · ${newCount} new`;
+
+      if (!shown.length) {
+        list.innerHTML = `<li class="empty">No ${BADGE[filter].toLowerCase()} requests right now.</li>`;
+        return;
+      }
+
+      list.innerHTML = shown.map(s => {
+        const st = status(s);
+        return `
+          <li class="request-card" data-status="${st}">
+            <span class="avatar" style="background-color:${esc(s.tint)}" aria-hidden="true">${esc(s.initials)}</span>
+            <div class="request-info">
+              <div class="name-row">
+                <span class="student-name">${esc(s.name)}</span>
+                <span class="badge ${st}">${BADGE[st]}</span>
+                <span class="sent">${esc(s.sent)}</span>
+              </div>
+              <span class="student-detail">${esc(s.major)} · ${esc(s.year)}</span>
+              <p class="blurb"><span class="blurb-text" data-full="${esc(s.message)}">${esc(s.message)}</span></p>
+            </div>
+            <a class="profile-btn" href="${PROFILE_LINK(s.id)}" aria-label="View ${esc(s.name)}'s profile" title="View profile">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5"></circle>
+                <path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"></path>
+              </svg>
+            </a>
+          </li>`;
+      }).join("");
+      fitBlurbs();
+    }
+
+    // Shorten each preview to whole words + "..." until it fits in two lines
+    function fitBlurbs() {
+      list.querySelectorAll(".blurb-text").forEach(el => {
+        const words = el.dataset.full.split(" ");
+        el.textContent = el.dataset.full;
+        let n = words.length;
+        while (n > 1 && el.scrollHeight > el.clientHeight + 1) {
+          n--;
+          el.textContent = words.slice(0, n).join(" ").replace(/[\s,.;:!?-]+$/, "") + "...";
+        }
+      });
+    }
+
+    // Re-fit when the window size changes the line length
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(fitBlurbs, 100);
+    });
+    document.fonts && document.fonts.ready.then(fitBlurbs); // re-fit once the web font loads
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        filter = tab.dataset.filter;
+        document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", t === tab));
+        render();
+      });
+    });
+
+    document.getElementById("reset").addEventListener("click", () => {
+      saveRequestChoices({});
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

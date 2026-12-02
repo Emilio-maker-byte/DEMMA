@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demma Student Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Demma color scheme (same as home_student.html and the other updated pages) */
+    :root {
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --text: #3A4048;
+      --muted: #4A5058;
+      --faint: #6B717A;
+      --line: #E4E1DB;
+      --divider: #EFEDE9;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+      --peach: #FFDCD1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    .app-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 40px 0;
+    }
+
+    .wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .wordmark:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .nav-item {
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* ---------- Back pill (same as filter page 2) ---------- */
+    .back-row {
+      padding: 20px 40px 0;
+    }
+
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px 9px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .back-link:hover {
+      border-color: var(--accent);
+    }
+
+    .back-link:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .back-link svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    /* ---------- Main column ---------- */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 40px 56px;
+    }
+
+    .column {
+      width: 100%;
+      max-width: 560px;
+    }
+
+    /* Strip of everyone who reached out: tap a face to jump to them */
+    .people-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .people {
+      display: flex;
+      gap: 8px;
+    }
+
+    .person-dot {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 50%;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      opacity: 0.55;
+      transition: opacity 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .person-dot:hover {
+      opacity: 1;
+    }
+
+    .person-dot[aria-current="true"] {
+      opacity: 1;
+      transform: scale(1.1);
+      box-shadow: 0 0 0 3px var(--bg), 0 0 0 5.5px var(--accent);
+    }
+
+    .person-dot:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* Small mark in the corner once you've answered */
+    .person-dot[data-status="chat"]::after,
+    .person-dot[data-status="pass"]::after {
+      content: "";
+      position: absolute;
+      right: -2px;
+      bottom: -2px;
+      width: 14px;
+      height: 14px;
+      border: 2px solid var(--bg);
+      border-radius: 50%;
+    }
+
+    .person-dot[data-status="chat"]::after {
+      background-color: var(--accent);
+    }
+
+    .person-dot[data-status="pass"]::after {
+      background-color: var(--faint);
+    }
+
+    .position {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    /* ---------- Profile card with arrows on each side ---------- */
+    .card-wrap {
+      position: relative;
+    }
+
+    .profile-card {
+      padding: 28px;
+      border-radius: 28px;
+      background-color: var(--surface);
+      box-shadow: 0 10px 30px rgba(31, 35, 40, 0.08);
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    /* Slide out / in when moving between students */
+    .profile-card.out-left {
+      transform: translateX(-40px);
+      opacity: 0;
+    }
+
+    .profile-card.out-right {
+      transform: translateX(40px);
+      opacity: 0;
+    }
+
+    .arrow-btn {
+      position: absolute;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1.5px solid var(--line);
+      border-radius: 50%;
+      background-color: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      transform: translateY(-50%);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .arrow-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .arrow-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .arrow-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .arrow-btn.prev {
+      left: -66px;
+    }
+
+    .arrow-btn.next {
+      right: -66px;
+    }
+
+    /* Head: avatar, name, major */
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 72px;
+      height: 72px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--ink);
+      font-size: 24px;
+      font-weight: 800;
+      box-shadow: 0 0 0 3px rgba(23, 128, 106, 0.18);
+    }
+
+    .student-name {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .student-detail {
+      margin-top: 2px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .sent {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--faint);
+    }
+
+    /* Status note once you've answered */
+    .status-note {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 18px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .status-note[hidden] {
+      display: none;
+    }
+
+    .status-note.chat {
+      background-color: var(--mint);
+      color: var(--accent-dark);
+    }
+
+    .status-note.pass {
+      background-color: var(--soft);
+      color: var(--muted);
+    }
+
+    .undo-btn {
+      border: none;
+      background: none;
+      color: inherit;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .undo-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Sections */
+    .section + .section {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .section-label {
+      margin-bottom: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+    }
+
+    /* Their message in a speech bubble */
+    .message {
+      padding: 14px 16px;
+      border-radius: 4px 18px 18px 18px;
+      background-color: var(--mint);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .bio {
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background-color: var(--soft);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .tag.goal {
+      background-color: var(--peach);
+      color: #A33A1F;
+    }
+
+    /* ---------- Pass / Chat buttons ---------- */
+    .actions {
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: 40px;
+      margin-top: 24px;
+    }
+
+    .action {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .action .circle {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: transform 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action:hover .circle {
+      transform: scale(1.06);
+    }
+
+    .action:focus-visible {
+      outline: none;
+    }
+
+    .action:focus-visible .circle {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .action.pass .circle {
+      width: 60px;
+      height: 60px;
+      border: 1.5px solid var(--line);
+      background-color: var(--surface);
+      color: var(--muted);
+    }
+
+    .action.pass:hover .circle {
+      border-color: var(--muted);
+    }
+
+    .action.chat {
+      color: var(--accent-dark);
+    }
+
+    .action.chat .circle {
+      width: 72px;
+      height: 72px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(23, 128, 106, 0.28);
+    }
+
+    .action.chat:hover .circle {
+      background-color: var(--accent-dark);
+    }
+
+    .action svg {
+      width: 26px;
+      height: 26px;
+    }
+
+    .action.chat svg {
+      width: 30px;
+      height: 30px;
+    }
+
+    .hint {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--faint);
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 32px;
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100% - 40px);
+      padding: 12px 20px;
+      border-radius: 999px;
+      background-color: var(--ink);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(31, 35, 40, 0.22);
+      opacity: 0;
+      visibility: hidden;
+      transform: translate(-50%, 12px);
+      transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+    }
+
+    .toast.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translate(-50%, 0);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .toast svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      color: #5FE0B8;
+    }
+
+    /* Arrows move under the card when there isn't room beside it */
+    @media (max-width: 760px) {
+      .card-wrap {
+        padding-bottom: 60px;
+      }
+
+      .arrow-btn {
+        top: auto;
+        bottom: 0;
+        transform: none;
+      }
+
+      .arrow-btn.prev {
+        left: calc(50% - 54px);
+      }
+
+      .arrow-btn.next {
+        right: calc(50% - 54px);
+      }
+    }
+
+    /* Phones */
+    @media (max-width: 700px) {
+      .top-header {
+        flex-direction: column;
+        padding: 20px 20px 0;
+      }
+
+      .main-nav {
+        justify-content: center;
+      }
+
+      .nav-item {
+        padding: 10px 14px;
+      }
+
+      .back-row {
+        padding: 20px 20px 0;
+      }
+
+      .content {
+        padding: 20px 20px 48px;
+      }
+
+      .profile-card {
+        padding: 22px;
+      }
+
+      .people-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header: small DEMMA on the left, navigation on the right -->
+    <header class="top-header">
+      <a href="home_alumni.html" class="wordmark" aria-label="Demma home">DEMMA<span>.</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="home_alumni.html" class="nav-item">Home</a>
+        <a href="alumni_coffee_chat_list.html" class="nav-item" aria-current="page">Coffee Chats</a>
+        <a href="post.html" class="nav-item">Opportunity Posts</a>
+        <a href="#" class="nav-item">Profile</a>
+      </nav>
+    </header>
+
+    <div class="back-row">
+      <a href="alumni_coffee_chat_list.html" class="back-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+        All requests
+      </a>
+    </div>
+
+    <main class="content">
+      <div class="column">
+        <!-- Everyone who reached out (filled in by the script) -->
+        <div class="people-row">
+          <div class="people" id="people" role="group" aria-label="Students who reached out"></div>
+          <span class="position" id="position"></span>
+        </div>
+
+        <div class="card-wrap">
+          <button type="button" class="arrow-btn prev" id="prev" aria-label="Previous student">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+
+          <article class="profile-card" id="card" aria-live="polite">
+            <div class="card-head">
+              <span class="avatar" id="avatar" aria-hidden="true"></span>
+              <div>
+                <h1 class="student-name" id="name"></h1>
+                <p class="student-detail" id="detail"></p>
+                <p class="sent" id="sent"></p>
+              </div>
+            </div>
+
+            <p class="status-note" id="status-note" hidden>
+              <span id="status-text"></span>
+              <button type="button" class="undo-btn" id="undo">Undo</button>
+            </p>
+
+            <section class="section">
+              <h2 class="section-label">Their message</h2>
+              <p class="message" id="message"></p>
+            </section>
+
+            <section class="section">
+              <h2 class="section-label">About</h2>
+              <p class="bio" id="bio"></p>
+            </section>
+
+            <section class="section">
+              <h2 class="section-label">Looking for help with</h2>
+              <div class="tag-row" id="goals"></div>
+            </section>
+
+            <section class="section">
+              <h2 class="section-label">Interests</h2>
+              <div class="tag-row" id="interests"></div>
+            </section>
+          </article>
+
+          <button type="button" class="arrow-btn next" id="next" aria-label="Next student">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+
+        <div class="actions">
+          <button type="button" class="action pass" id="pass-btn">
+            <span class="circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>
+            </span>
+            Pass
+          </button>
+          <button type="button" class="action chat" id="chat-btn">
+            <span class="circle">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"></path></svg>
+            </span>
+            Chat
+          </button>
+        </div>
+        <p class="hint">Tip: use the ← → keys to look through everyone who reached out.</p>
+      </div>
+    </main>
+  </div>
+
+  <div class="toast" id="toast" role="status">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>
+    <span id="toast-text"></span>
+  </div>
+
+  <script src="students_data.js"></script>
+  <script>
+    // TODO: point this at the mentor's chat page once it exists
+    const CHAT_LINK = id => "#";
+
+    const $ = id => document.getElementById(id);
+    const firstName = s => s.name.split(" ")[0];
+
+    // Which student? alumni_student_profile.html?id=emma (defaults to the first one)
+    let index = Math.max(0, STUDENTS.findIndex(s => s.id === new URLSearchParams(location.search).get("id")));
+    let choices = loadRequestChoices();
+
+    function tags(el, items, cls) {
+      el.innerHTML = "";
+      items.forEach(text => {
+        const t = document.createElement("span");
+        t.className = "tag" + (cls ? " " + cls : "");
+        t.textContent = text;
+        el.appendChild(t);
+      });
+    }
+
+    function renderPeople() {
+      const wrap = $("people");
+      wrap.innerHTML = "";
+      STUDENTS.forEach((s, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "person-dot";
+        b.style.backgroundColor = s.tint;
+        b.textContent = s.initials;
+        b.setAttribute("aria-label", s.name);
+        b.title = s.name;
+        b.dataset.status = choices[s.id] || "new";
+        b.setAttribute("aria-current", i === index);
+        b.addEventListener("click", () => go(i));
+        wrap.appendChild(b);
+      });
+      $("position").textContent = `${index + 1} of ${STUDENTS.length}`;
+    }
+
+    function render() {
+      const s = STUDENTS[index];
+      document.title = `Demma · ${s.name}`;
+      $("avatar").textContent = s.initials;
+      $("avatar").style.backgroundColor = s.tint;
+      $("name").textContent = s.name;
+      $("detail").textContent = `${s.major} · ${s.year}`;
+      $("sent").textContent = `Reached out ${s.sent.toLowerCase()}`;
+      $("message").textContent = s.message;
+      $("bio").textContent = s.bio;
+      tags($("goals"), s.goals, "goal");
+      tags($("interests"), s.interests);
+
+      const st = choices[s.id];
+      const note = $("status-note");
+      note.hidden = !st;
+      note.className = "status-note " + (st || "");
+      $("status-text").textContent = st === "chat"
+        ? `✓ You're chatting with ${firstName(s)}`
+        : `You passed on ${firstName(s)}`;
+
+      renderPeople();
+      history.replaceState(null, "", `?id=${encodeURIComponent(s.id)}`);
+    }
+
+    // Move to another student with a little slide
+    function go(newIndex) {
+      if (newIndex === index) return;
+      const n = STUDENTS.length;
+      newIndex = (newIndex + n) % n;
+      const forward = newIndex > index;
+      const card = $("card");
+      card.classList.add(forward ? "out-left" : "out-right");
+      setTimeout(() => {
+        index = newIndex;
+        render();
+        card.classList.remove("out-left", "out-right");
+      }, 200);
+    }
+
+    // Next student you haven't answered yet (or just the next one)
+    function nextUnanswered() {
+      for (let step = 1; step < STUDENTS.length; step++) {
+        const i = (index + step) % STUDENTS.length;
+        if (!choices[STUDENTS[i].id]) return i;
+      }
+      return -1;
+    }
+
+    let toastTimer;
+    function toast(text) {
+      $("toast-text").textContent = text;
+      $("toast").classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => $("toast").classList.remove("show"), 2600);
+    }
+
+    function decide(choice) {
+      const s = STUDENTS[index];
+      choices[s.id] = choice;
+      saveRequestChoices(choices);
+      render();
+      toast(choice === "chat" ? `Coffee chat started with ${firstName(s)}` : `Passed on ${firstName(s)}`);
+
+      // Then move on to the next student still waiting for an answer
+      const next = nextUnanswered();
+      if (next !== -1) setTimeout(() => go(next), 700);
+    }
+
+    $("pass-btn").addEventListener("click", () => decide("pass"));
+    $("chat-btn").addEventListener("click", () => {
+      decide("chat");
+      const link = CHAT_LINK(STUDENTS[index].id);
+      if (link !== "#") location.href = link;
+    });
+    $("undo").addEventListener("click", () => {
+      delete choices[STUDENTS[index].id];
+      saveRequestChoices(choices);
+      render();
+    });
+    $("prev").addEventListener("click", () => go(index - 1));
+    $("next").addEventListener("click", () => go(index + 1));
+
+    document.addEventListener("keydown", e => {
+      if (e.target.closest("input, textarea")) return;
+      if (e.key === "ArrowLeft") go(index - 1);
+      if (e.key === "ArrowRight") go(index + 1);
+    });
+
+    render();
+  </script>
+</body>
+</html>

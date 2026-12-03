@@ -714,8 +714,7 @@
 
   <script src="students_data.js"></script>
   <script>
-    // TODO: point this at the mentor's chat page once it exists
-    const CHAT_LINK = id => "#";
+    const CHAT_LINK = id => `messages.html?id=${encodeURIComponent(id)}`;
 
     const $ = id => document.getElementById(id);
     const firstName = s => s.name.split(" ")[0];

@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Demma · Coffee Chats</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="messages.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="top-header">
+        <a
+          href="home_alumni.html"
+          class="wordmark"
+          id="logo-home"
+          aria-label="Demma home"
+          >DEMMA<span>.</span></a
+        >
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="home_alumni.html" class="nav-item" id="nav-home">Home</a>
+          <a
+            href="coffee_filtered_page.html"
+            class="nav-item"
+            id="nav-find"
+            hidden
+            >Find Mentor</a
+          >
+          <a
+            href="alumni_coffee_chat_list.html"
+            class="nav-item"
+            id="nav-coffee"
+            aria-current="page"
+            >Coffee Chats</a
+          >
+          <a href="post.html" class="nav-item">Opportunity Posts</a>
+          <a href="#" class="nav-item">Profile</a>
+        </nav>
+      </header>
+
+      <main>
+        <div class="page-heading">
+          <h1>Messages</h1>
+          <p>Your coffee chats, all in one place.</p>
+        </div>
+        <p class="storage-notice" id="storage-notice" role="status" hidden></p>
+        <section class="messenger" aria-label="Coffee chat messages">
+          <aside class="conversation-list" aria-label="Conversations">
+            <div class="list-heading">
+              <h2>Conversations</h2>
+              <p id="conversation-count">Your coffee chats</p>
+            </div>
+            <ul class="conversation-items" id="conversation-items"></ul>
+            <p class="empty-list" id="empty-list" hidden>
+              No conversations yet. Start a coffee chat to see it here.
+            </p>
+          </aside>
+
+          <section class="chat-panel" aria-label="Open conversation">
+            <div class="chat-header" id="chat-header" hidden>
+              <button
+                type="button"
+                class="back-button"
+                id="back-button"
+                aria-label="Back to conversations"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="15 18 9 12 15 6"></polyline>
+                </svg>
+              </button>
+              <span class="avatar" id="chat-avatar" aria-hidden="true"></span>
+              <div class="chat-header-copy">
+                <h2 id="chat-name"></h2>
+                <p id="chat-role"></p>
+              </div>
+            </div>
+            <div class="chat-empty" id="chat-empty">
+              <strong>Pick up where you left off</strong>
+              <p>
+                Select a conversation to catch up, or start a coffee chat from a
+                mentor or student profile.
+              </p>
+            </div>
+            <div
+              class="message-list"
+              id="message-list"
+              aria-live="polite"
+              hidden
+            ></div>
+            <div class="composer-wrap" id="composer-wrap" hidden>
+              <form class="composer" id="composer">
+                <textarea
+                  id="message-input"
+                  rows="1"
+                  aria-label="Write a message"
+                  placeholder="Write a message..."
+                ></textarea>
+                <button class="send-button" type="submit">Send</button>
+              </form>
+              <p class="composer-hint">
+                Enter to send · Shift + Enter for a new line
+              </p>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    <script src="students_data.js"></script>
+    <script src="mentors_data.js"></script>
+    <script>
+      const MESSAGE_KEY = "demma-messages-v1";
+      const REQUEST_CHOICES_KEY = "demma-mentor-requests";
+      const SWIPE_CHOICES_KEY = "demma-coffee-chat-swipes";
+      const $ = (id) => document.getElementById(id);
+      const notice = $("storage-notice");
+      const params = new URLSearchParams(location.search);
+      const requestedId = params.get("id");
+      let activeId = null;
+      let threads = {};
+
+      function showStorageError(action) {
+        notice.textContent = `Your browser couldn't ${action} messages. This chat may not be saved on this device.`;
+        notice.hidden = false;
+      }
+
+      const localStore = {
+        read(key, fallback) {
+          try {
+            const value = localStorage.getItem(key);
+            return value === null ? fallback : JSON.parse(value);
+          } catch (error) {
+            showStorageError("load");
+            return fallback;
+          }
+        },
+        write(key, value) {
+          try {
+            localStorage.setItem(key, JSON.stringify(value));
+            return true;
+          } catch (error) {
+            showStorageError("save");
+            return false;
+          }
+        },
+      };
+
+      const conversationStore = {
+        load() {
+          const saved = localStore.read(MESSAGE_KEY, {});
+          return saved && typeof saved === "object" && !Array.isArray(saved)
+            ? saved
+            : {};
+        },
+        save(value) {
+          return localStore.write(MESSAGE_KEY, value);
+        },
+      };
+
+      let role = "mentor";
+      try {
+        role = localStorage.getItem("demma-role") || "mentor";
+      } catch (error) {
+        showStorageError("load");
+      }
+      role = role === "student" ? "student" : "mentor";
+
+      if (role === "student") {
+        $("logo-home").href = "home_student.html";
+        $("nav-home").href = "home_student.html";
+        $("nav-coffee").href = "coffee_chat_list.html";
+        $("nav-find").hidden = false;
+      }
+
+      const isStudent = role === "student";
+      const initialRequestTime = (sent) => {
+        const current = Date.now();
+        const hours = sent.match(/(\d+)\s+hours?\s+ago/i);
+        const days = sent.match(/(\d+)\s+days?\s+ago/i);
+        const weeks = sent.match(/(\d+)\s+weeks?\s+ago/i);
+        if (hours)
+          return new Date(current - Number(hours[1]) * 3600000).toISOString();
+        if (/yesterday/i.test(sent))
+          return new Date(current - 86400000).toISOString();
+        if (days)
+          return new Date(current - Number(days[1]) * 86400000).toISOString();
+        if (weeks)
+          return new Date(current - Number(weeks[1]) * 604800000).toISOString();
+        return new Date(current).toISOString();
+      };
+
+      function initials(name) {
+        return String(name)
+          .trim()
+          .split(/\s+/)
+          .slice(0, 2)
+          .map((part) => part[0] || "")
+          .join("")
+          .toUpperCase();
+      }
+
+      function conversationKey(peer) {
+        return `${role}:${peer.id}`;
+      }
+
+      function createRequest(peer) {
+        if (!isStudent && peer.message) {
+          return {
+            id: `request-${peer.id}`,
+            sender: "student",
+            text: peer.message,
+            createdAt: initialRequestTime(peer.sent || ""),
+          };
+        }
+        const firstName = peer.name.split(" ")[0];
+        return {
+          id: `request-${peer.id}`,
+          sender: "student",
+          text: `Hi ${firstName}! I'd love to hear more about your experience as a ${peer.role.toLowerCase()} and any advice you'd share with someone exploring this path.`,
+          createdAt: new Date().toISOString(),
+        };
+      }
+
+      function createAlumniReply(peer) {
+        const focus = (peer.role || peer.major || "your career").toLowerCase();
+        return {
+          id: `reply-${peer.id}`,
+          sender: "mentor",
+          text: `Thanks for reaching out! I'd be happy to chat more about ${focus}. What would be most helpful for you?`,
+          createdAt: new Date().toISOString(),
+        };
+      }
+
+      function makeThread(peer) {
+        const request = createRequest(peer);
+        const seeded =
+          !isStudent && (peer.id === "emma" || peer.id === "kaiden");
+        return {
+          peerId: peer.id,
+          messages: [request, createAlumniReply(peer)],
+          unread: seeded && peer.id === "kaiden",
+        };
+      }
+
+      threads = conversationStore.load();
+      const requestedPeer = isStudent
+        ? MENTORS.find((mentor) => mentor.id === requestedId)
+        : STUDENTS.find((student) => student.id === requestedId);
+      const requestChoices = localStore.read(REQUEST_CHOICES_KEY, {});
+      const swipeChoices = localStore.read(SWIPE_CHOICES_KEY, {});
+      let peers = isStudent
+        ? MENTORS.filter(
+            (mentor) => swipeChoices && swipeChoices[mentor.id] === "chat",
+          )
+        : STUDENTS.filter(
+            (student) =>
+              requestChoices && requestChoices[student.id] === "chat",
+          );
+
+      if (!isStudent) {
+        ["emma", "kaiden"].forEach((id) => {
+          const seeded = STUDENTS.find((student) => student.id === id);
+          if (seeded && !peers.some((peer) => peer.id === id))
+            peers.unshift(seeded);
+        });
+      }
+      if (requestedPeer && !peers.some((peer) => peer.id === requestedPeer.id))
+        peers.unshift(requestedPeer);
+
+      peers.forEach((peer) => {
+        const key = conversationKey(peer);
+        if (
+          !threads[key] ||
+          !Array.isArray(threads[key].messages) ||
+          !threads[key].messages.length
+        ) {
+          threads[key] = makeThread(peer);
+        } else if (
+          threads[key].messages.length === 1 &&
+          threads[key].messages[0].id === `request-${peer.id}`
+        ) {
+          threads[key].messages.push(createAlumniReply(peer));
+        }
+      });
+      conversationStore.save(threads);
+
+      function findPeer(id) {
+        return peers.find((peer) => peer.id === id);
+      }
+
+      function latestMessage(thread) {
+        return thread.messages[thread.messages.length - 1] || null;
+      }
+
+      function parseDate(value) {
+        const date = new Date(value);
+        return Number.isNaN(date.getTime()) ? new Date() : date;
+      }
+
+      function listTime(value) {
+        if (!value) return "";
+        const date = parseDate(value);
+        const age = Date.now() - date.getTime();
+        if (age < 60000) return "now";
+        if (age < 3600000) return `${Math.floor(age / 60000)}m`;
+        if (
+          age < 86400000 &&
+          date.toDateString() === new Date().toDateString()
+        ) {
+          return date.toLocaleTimeString([], {
+            hour: "numeric",
+            minute: "2-digit",
+          });
+        }
+        if (age < 172800000) return "Yesterday";
+        return date.toLocaleDateString([], { month: "short", day: "numeric" });
+      }
+
+      function messageTime(value) {
+        const date = parseDate(value);
+        const datePart =
+          date.toDateString() === new Date().toDateString()
+            ? ""
+            : `${date.toLocaleDateString([], { month: "short", day: "numeric" })} · `;
+        return `${datePart}${date.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" })}`;
+      }
+
+      function renderConversations() {
+        const list = $("conversation-items");
+        list.replaceChildren();
+        const orderedPeers = peers.slice().sort((a, b) => {
+          const aLast = latestMessage(threads[conversationKey(a)]);
+          const bLast = latestMessage(threads[conversationKey(b)]);
+          return (
+            new Date((bLast && bLast.createdAt) || 0) -
+            new Date((aLast && aLast.createdAt) || 0)
+          );
+        });
+        $("conversation-count").textContent =
+          `${orderedPeers.length} ${orderedPeers.length === 1 ? "chat" : "chats"}`;
+        $("empty-list").hidden = orderedPeers.length > 0;
+
+        orderedPeers.forEach((peer) => {
+          const thread = threads[conversationKey(peer)];
+          const last = latestMessage(thread);
+          const item = document.createElement("li");
+          const button = document.createElement("button");
+          button.type = "button";
+          button.className = "conversation-button";
+          button.setAttribute(
+            "aria-current",
+            peer.id === activeId ? "true" : "false",
+          );
+          button.setAttribute(
+            "aria-label",
+            `Open conversation with ${peer.name}`,
+          );
+          button.addEventListener("click", () =>
+            openConversation(peer.id, true),
+          );
+
+          const avatar = document.createElement("span");
+          avatar.className = "avatar";
+          avatar.style.backgroundColor = peer.tint || "#C9EBDF";
+          avatar.setAttribute("aria-hidden", "true");
+          avatar.textContent = peer.initials || initials(peer.name);
+          const copy = document.createElement("span");
+          copy.className = "conversation-copy";
+          const topline = document.createElement("span");
+          topline.className = "conversation-topline";
+          const name = document.createElement("span");
+          name.className = "conversation-name";
+          name.textContent = peer.name;
+          const time = document.createElement("span");
+          time.className = "conversation-time";
+          time.textContent = listTime(last && last.createdAt);
+          const descriptor = document.createElement("span");
+          descriptor.className = "conversation-role";
+          descriptor.textContent = isStudent ? peer.role : peer.major;
+          const preview = document.createElement("span");
+          preview.className = "conversation-preview";
+          preview.textContent = last ? last.text : "";
+          const dot = document.createElement("span");
+          dot.className = "unread-dot";
+          dot.hidden = !thread.unread;
+          dot.setAttribute("aria-label", thread.unread ? "Unread message" : "");
+
+          topline.append(name, time);
+          copy.append(topline, descriptor, preview);
+          button.append(avatar, copy, dot);
+          item.append(button);
+          list.append(item);
+        });
+      }
+
+      function renderMessages(peer) {
+        const list = $("message-list");
+        list.replaceChildren();
+        const thread = threads[conversationKey(peer)];
+        thread.messages.forEach((message) => {
+          const row = document.createElement("div");
+          const mine = message.sender === role;
+          row.className = `message-row${mine ? " mine" : ""}`;
+          const bubble = document.createElement("p");
+          bubble.className = "message-bubble";
+          bubble.textContent = message.text;
+          const time = document.createElement("time");
+          time.className = "message-time";
+          time.dateTime = message.createdAt;
+          time.textContent = messageTime(message.createdAt);
+          row.append(bubble, time);
+          list.append(row);
+        });
+        list.scrollTop = list.scrollHeight;
+      }
+
+      function openConversation(id, fromList) {
+        const peer = findPeer(id);
+        if (!peer) return;
+        activeId = id;
+        const thread = threads[conversationKey(peer)];
+        thread.unread = false;
+        conversationStore.save(threads);
+        $("chat-avatar").textContent = peer.initials || initials(peer.name);
+        $("chat-avatar").style.backgroundColor = peer.tint || "#C9EBDF";
+        $("chat-name").textContent = peer.name;
+        $("chat-role").textContent = isStudent
+          ? `${peer.role} · ${peer.company}`
+          : `${peer.major} · ${peer.year}`;
+        $("chat-header").hidden = false;
+        $("chat-empty").hidden = true;
+        $("message-list").hidden = false;
+        $("composer-wrap").hidden = false;
+        renderMessages(peer);
+        renderConversations();
+        if (fromList && window.matchMedia("(max-width: 760px)").matches) {
+          document.body.classList.add("mobile-chat-active");
+        } else if (
+          requestedId &&
+          window.matchMedia("(max-width: 760px)").matches
+        ) {
+          document.body.classList.add("mobile-chat-active");
+        }
+      }
+
+      function addMessage(peer, sender, text) {
+        const thread = threads[conversationKey(peer)];
+        thread.messages.push({
+          id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+          sender,
+          text,
+          createdAt: new Date().toISOString(),
+        });
+        thread.unread = activeId !== peer.id;
+        conversationStore.save(threads);
+      }
+
+      function autoReply(peer) {
+        const focus = (peer.role || peer.major || "your career").toLowerCase();
+        const replies = [
+          `Thanks for reaching out! I'd be happy to chat more about ${focus}. What would be most helpful for you?`,
+          "That sounds like a great question. I can share what worked for me and a few things I wish I'd known earlier.",
+          "Absolutely! Let's find a time to talk. In the meantime, feel free to send over anything you'd like me to take a look at.",
+        ];
+        const sentCount = threads[conversationKey(peer)].messages.filter(
+          (message) => message.sender === role,
+        ).length;
+        const reply = replies[(sentCount - 1) % replies.length];
+        addMessage(peer, isStudent ? "mentor" : "student", reply);
+        renderConversations();
+        if (activeId === peer.id) renderMessages(peer);
+      }
+
+      $("composer").addEventListener("submit", (event) => {
+        event.preventDefault();
+        const text = $("message-input").value.trim();
+        const peer = findPeer(activeId);
+        if (!text || !peer) return;
+        addMessage(peer, role, text);
+        $("message-input").value = "";
+        renderMessages(peer);
+        renderConversations();
+        window.setTimeout(() => autoReply(peer), 2000);
+      });
+
+      $("message-input").addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+          event.preventDefault();
+          $("composer").requestSubmit();
+        }
+      });
+
+      $("back-button").addEventListener("click", () => {
+        document.body.classList.remove("mobile-chat-active");
+      });
+
+      renderConversations();
+      if (requestedPeer) {
+        openConversation(requestedPeer.id, false);
+      } else if (peers.length) {
+        openConversation(peers[0].id, false);
+      }
+    </script>
+  </body>
+</html>

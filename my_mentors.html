@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demma My Mentors</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* Demma color scheme (same as home_student.html and the other updated pages) */
+    :root {
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --text: #3A4048;
+      --muted: #4A5058;
+      --faint: #6B717A;
+      --line: #E4E1DB;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+      --peach: #FFDCD1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+    }
+
+    .app-container {
+      width: 100%;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
+    .top-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 40px 0;
+    }
+
+    .wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ink);
+      text-decoration: none;
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .wordmark:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .nav-item {
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    /* ---------- Title on top, list below ---------- */
+    .content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .left-side {
+      display: flex;
+      justify-content: center;
+      padding: 40px 40px 24px;
+    }
+
+    .right-side {
+      flex: 1;
+      padding: 12px 40px 56px;
+    }
+
+    .intro {
+      max-width: 760px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Icon in a rounded mint square */
+    .intro-icon-box {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 14px;
+      border-radius: 20px;
+      background-color: var(--mint);
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .intro-icon {
+      width: 34px;
+      height: 34px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .subtitle {
+      font-size: 17px;
+      color: var(--muted);
+    }
+
+    /* ----- Count + link to pending requests ----- */
+    .list-bar {
+      max-width: 760px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .list-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .pending-link {
+      padding: 6px 14px;
+      border-radius: 999px;
+      background-color: var(--peach);
+      color: #A33A1F;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .pending-link[hidden] {
+      display: none;
+    }
+
+    .pending-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ----- Mentor cards: each whole card is a button to the mentorship page ----- */
+    .mentee-list {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      list-style: none;
+    }
+
+    .mentee-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 22px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      color: var(--ink);
+      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .mentee-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(31, 35, 40, 0.08);
+    }
+
+    .mentee-card:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    /* Round avatar with the mentor's initials */
+    .avatar {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--ink);
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .mentee-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .mentee-name {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .mentee-detail {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    /* "Focus: ..." pill */
+    .focus-pill {
+      align-self: flex-start;
+      margin-top: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background-color: var(--mint);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Round green arrow */
+    .go-btn {
+      width: 46px;
+      height: 46px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(23, 128, 106, 0.22);
+      transition: background-color 0.15s ease;
+    }
+
+    .mentee-card:hover .go-btn {
+      background-color: var(--accent-dark);
+    }
+
+    .go-btn svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    /* No mentors yet */
+    .empty {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      border-radius: 24px;
+      background-color: var(--surface);
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .empty a {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    /* Phones */
+    @media (max-width: 700px) {
+      .left-side,
+      .right-side {
+        padding-left: 20px;
+        padding-right: 20px;
+      }
+
+      .top-header {
+        flex-direction: column;
+        padding: 20px 20px 0;
+      }
+
+      .main-nav {
+        justify-content: center;
+      }
+
+      .nav-item {
+        padding: 10px 14px;
+      }
+
+      .mentee-card {
+        padding: 18px;
+        gap: 12px;
+      }
+
+      .avatar {
+        width: 46px;
+        height: 46px;
+        font-size: 15px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header: small DEMMA on the left, navigation on the right -->
+    <header class="top-header">
+      <a href="home_student.html" class="wordmark" aria-label="Demma home">DEMMA<span>.</span></a>
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <!-- These pages are reached from Home, so Home is highlighted -->
+        <a href="home_student.html" class="nav-item" aria-current="page">Home</a>
+        <a href="coffee_filtered_page.html" class="nav-item">Find Mentor</a>
+        <a href="coffee_chat_list.html" class="nav-item">Coffee Chats</a>
+        <a href="post.html" class="nav-item">Opportunity Posts</a>
+        <a href="profile_page.html" class="nav-item">Profile</a>
+      </nav>
+    </header>
+
+    <main class="content">
+      <div class="left-side">
+        <div class="intro">
+          <div class="intro-icon-box">
+            <svg class="intro-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="9.5" cy="8.5" r="3.5"></circle>
+              <path d="M3.5 19.5c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"></path>
+              <path d="M15.5 5.5a3.5 3.5 0 0 1 0 6.5"></path>
+              <path d="M17.5 14.5c2 .6 3.5 2.3 3.5 5"></path>
+            </svg>
+          </div>
+          <h1>My Mentors</h1>
+          <p class="subtitle">Your official mentors. Pick one to open your mentorship together.</p>
+        </div>
+      </div>
+
+      <div class="right-side">
+        <div class="list-bar">
+          <p class="list-count" id="list-count"></p>
+          <a href="match.html?role=student" class="pending-link" id="pending-link" hidden></a>
+        </div>
+
+        <ul class="mentee-list" id="mentee-list"></ul>
+      </div>
+    </main>
+  </div>
+
+  <script src="students_data.js"></script>
+  <script src="mentors_data.js"></script>
+  <script src="mentorship_requests.js"></script>
+  <script>
+    // Official mentors = mentors who accepted Emma's request (and the
+    // mentorship hasn't ended). Each card opens
+    // student_mentorship.html?with=Name, which fills in that mentor's name.
+    const esc = str => String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const initialsOf = name => name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    const TINTS = ["#C9EBDF", "#FFDCD1", "#D6E3FF", "#E6DBFF", "#FFEAB8"];
+
+    const states = loadMentorship("student");
+    const mentors = MENTORS.filter(m => states[m.id] === "accepted");
+    const pending = MENTORS.filter(m => states[m.id] === "sent").length;
+
+    document.getElementById("list-count").textContent =
+      `${mentors.length} mentor${mentors.length === 1 ? "" : "s"}`;
+
+    const pendingLink = document.getElementById("pending-link");
+    pendingLink.hidden = !pending;
+    pendingLink.textContent = `${pending} request${pending === 1 ? "" : "s"} pending`;
+
+    const list = document.getElementById("mentee-list");
+    list.innerHTML = mentors.length
+      ? mentors.map((m, i) => `
+          <li>
+            <a class="mentee-card" href="${MENTORSHIP_PAGE.student(m.name)}" aria-label="Open your mentorship with ${esc(m.name)}">
+              <span class="avatar" style="background-color:${TINTS[i % TINTS.length]}" aria-hidden="true">${esc(initialsOf(m.name))}</span>
+              <span class="mentee-info">
+                <span class="mentee-name">${esc(m.name)}</span>
+                <span class="mentee-detail">${esc(m.role)} · ${esc(m.company)}</span>
+                <span class="focus-pill">Meets ${esc(String(m.frequency || "Monthly").toLowerCase())}</span>
+              </span>
+              <span class="go-btn" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
+              </span>
+            </a>
+          </li>`).join("")
+      : `<li class="empty">No official mentors yet. After a coffee chat, ask them on
+           <a href="match.html?role=student">Make Your Mentorship Official</a>.</li>`;
+  </script>
+</body>
+</html>

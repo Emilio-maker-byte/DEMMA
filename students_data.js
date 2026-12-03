@@ -1,4 +1,4 @@
-// Shared student list: used by alumni_coffee_chat_list.html and alumni_student_profile.html
+// Shared student list: used by alumni_coffee_chat_list.html and student_profile.html
 // =====================================================================
 // STUDENTS who asked this mentor for a coffee chat (placeholder info:
 // fill in real requests here). Names match the students on match.html.

@@ -4,9 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Demma Student Profile</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Demma color scheme (same as the other pages) */
@@ -14,7 +13,9 @@
       --surface: #FFFFFF;
       --soft: #F7F6F3;
       --ink: #1F2328;
+      --text: #3A4048;
       --muted: #4A5058;
+      --faint: #6B717A;
       --line: #E4E1DB;
       --accent: #17806A;
       --accent-dark: #0F6553;
@@ -47,7 +48,6 @@
       color: var(--text-dark);
       min-height: 100vh;
       padding: 0 0 64px;
-      -webkit-font-smoothing: antialiased;
     }
 
     /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
@@ -135,8 +135,8 @@
     /* Cards */
     .card {
       background: var(--bg-card);
-      border-radius: 22px;
-      padding: 28px;
+      border-radius: 24px;
+      padding: 24px;
       box-shadow: var(--shadow-soft);
     }
 
@@ -155,9 +155,9 @@
       height: 88px;
       border-radius: 50%;
       background-color: var(--mint-tint);
-      color: var(--primary-green);
-      font-size: 32px;
-      font-weight: 700;
+      color: var(--ink);
+      font-size: 30px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -170,9 +170,9 @@
       align-items: center;
       gap: 6px;
       background-color: var(--mint-tint);
-      color: var(--primary-green);
+      color: var(--accent-dark);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
       margin-bottom: 12px;
@@ -186,13 +186,14 @@
     }
 
     .profile-name {
-      font-size: 22px;
-      font-weight: 700;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
       margin-bottom: 4px;
     }
 
     .profile-role {
-      font-size: 14px;
+      font-size: 15px;
       color: var(--text-muted);
       line-height: 1.4;
     }
@@ -210,15 +211,16 @@
       align-items: center;
       gap: 12px;
       font-size: 14px;
-      color: var(--text-dark);
+      font-weight: 500;
+      color: var(--text);
     }
 
     .meta-icon {
       width: 34px;
       height: 34px;
-      border-radius: 10px;
-      background-color: var(--bg-subcard);
-      color: var(--primary-green);
+      border-radius: 12px;
+      background-color: var(--mint);
+      color: var(--accent-dark);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -232,16 +234,23 @@
       color: #ffffff;
       border: none;
       border-radius: 999px;
-      padding: 13px 20px;
+      padding: 12px 22px;
       font-family: inherit;
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: background-color 0.2s ease;
     }
 
     .btn-primary:hover {
       background-color: var(--primary-green-hover);
+    }
+
+    .btn-primary:focus-visible,
+    .edit-link:focus-visible,
+    .subcard-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
     }
 
     /* Right Column Sections */
@@ -259,8 +268,8 @@
     }
 
     .section-title {
-      font-size: 16px;
-      font-weight: 700;
+      font-size: 18px;
+      font-weight: 800;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -268,8 +277,8 @@
 
     .edit-link {
       font-size: 13px;
-      font-weight: 600;
-      color: var(--primary-green);
+      font-weight: 700;
+      color: var(--accent-dark);
       text-decoration: none;
       cursor: pointer;
       background: none;
@@ -282,32 +291,35 @@
     }
 
     .bio-text {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: var(--text-muted);
+      font-size: 15px;
+      line-height: 1.55;
+      color: var(--text);
     }
 
     /* Pill Tags */
     .tag-group {
       display: flex;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
       margin-top: 16px;
     }
 
+    /* Same pills as the other pages: goals in mint, interests in soft gray */
     .tag {
       background-color: var(--bg-subcard);
-      color: var(--text-dark);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
       font-size: 13px;
-      font-weight: 500;
-      padding: 8px 16px;
+      font-weight: 600;
+      padding: 6px 13px;
       border-radius: 999px;
     }
 
     .tag.highlight {
       background-color: var(--mint-tint);
-      color: var(--primary-green);
-      font-weight: 600;
+      border-color: var(--mint-tint);
+      color: var(--accent-dark);
+      font-weight: 700;
     }
 
     /* Subcards matching dashboard list items */
@@ -319,8 +331,8 @@
 
     .subcard-item {
       background-color: var(--bg-subcard);
-      border-radius: 16px;
-      padding: 16px 20px;
+      border-radius: 18px;
+      padding: 16px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -347,14 +359,14 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 15px;
       flex-shrink: 0;
     }
 
     .icon-box.mint {
       background-color: var(--mint-tint);
-      color: var(--mint-icon);
+      color: var(--ink);
     }
 
     .icon-box.peach {
@@ -363,22 +375,22 @@
     }
 
     .subcard-title {
-      font-size: 14.5px;
-      font-weight: 700;
+      font-size: 15px;
+      font-weight: 800;
       margin-bottom: 2px;
     }
 
     .subcard-desc {
-      font-size: 13px;
+      font-size: 14px;
       color: var(--text-muted);
     }
 
     .circle-arrow {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       background-color: var(--mint-tint);
-      color: var(--primary-green);
+      color: var(--accent-dark);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -394,8 +406,8 @@
       color: #fff;
       padding: 12px 20px;
       border-radius: 999px;
-      font-size: 13.5px;
-      font-weight: 500;
+      font-size: 14px;
+      font-weight: 600;
       opacity: 0;
       pointer-events: none;
       transform: translateY(10px);
@@ -405,6 +417,181 @@
     .toast.show {
       opacity: 1;
       transform: translateY(0);
+    }
+
+    /* Below the profile card: go back to the Get Started page (pick student or alumni again) */
+    /* Left column: profile card with the button right below it */
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .start-over {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .start-over-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .start-over-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .start-over-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .start-over-btn svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    .start-over p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* ---------- Editing (see profile_edit.js) ---------- */
+    .edit-input {
+      display: block;
+      width: 100%;
+      margin: 0 0 10px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background-color: var(--soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .edit-input.big {
+      min-height: 130px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .edit-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #FFFFFF;
+    }
+
+    .edit-input[data-invalid] {
+      border-color: #A33A1F;
+      background-color: #FFF6F2;
+    }
+
+    .edit-bar {
+      margin-top: 14px;
+    }
+
+    .edit-error {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #A33A1F;
+      text-align: left;
+    }
+
+    .edit-error[hidden] {
+      display: none;
+    }
+
+    .edit-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .edit-save {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .edit-save:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .edit-cancel,
+    .row-delete {
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .row-delete:hover {
+      color: #A33A1F;
+    }
+
+    .edit-save:focus-visible,
+    .edit-cancel:focus-visible,
+    .row-delete:focus-visible,
+    .row-open:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* "+ Add" form at the top of the list */
+    .add-form {
+      padding: 16px;
+      border-radius: 18px;
+      background-color: var(--soft);
+    }
+
+    .add-form .edit-input {
+      background-color: #FFFFFF;
+    }
+
+    /* Links you added: Open + Delete instead of an arrow */
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .row-open {
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
     }
 
     /* Phones: DEMMA on top, nav centered underneath */
@@ -432,11 +619,11 @@
     // This is the student profile. If the saved account is the other kind,
     // show that profile instead (e.g. arriving from a shared page).
     try {
-      if (localStorage.getItem("demma-role") === "mentor") location.replace("alumni_profile_page.html");
+      if (localStorage.getItem("demma-role") === "mentor") location.replace("mentor_profile_page.html");
     } catch (e) {}
   </script>
 </head>
-<body>
+<body data-profile="student">
 
   <!-- Header: small DEMMA on the left, navigation on the right -->
   <header class="top-header">
@@ -454,6 +641,7 @@
   <main class="container">
 
     <!-- Left Column: Student Identity Card -->
+    <div class="left-column">
     <aside class="card">
       <div class="profile-header">
         <div class="avatar-circle">EK</div>
@@ -461,8 +649,8 @@
           <span class="status-dot"></span>
           Open to Coffee Chats
         </span>
-        <h1 class="profile-name">Emma K.</h1>
-        <p class="profile-role">B.S. Computer Science • Junior</p>
+        <h1 class="profile-name" data-edit="name" data-section="card" data-label="Name">Emma K.</h1>
+        <p class="profile-role" data-edit="role" data-section="card" data-label="Major and year">B.S. Computer Science • Junior</p>
       </div>
 
       <div class="profile-meta">
@@ -472,7 +660,7 @@
               <path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>
             </svg>
           </div>
-          <span>University of California</span>
+          <span data-edit="school" data-section="card" data-label="School">University of California</span>
         </div>
 
         <div class="meta-row">
@@ -481,7 +669,7 @@
               <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
             </svg>
           </div>
-          <span>San Francisco Bay Area, CA</span>
+          <span data-edit="location" data-section="card" data-label="Location">San Francisco Bay Area, CA</span>
         </div>
 
         <div class="meta-row">
@@ -490,12 +678,22 @@
               <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
             </svg>
           </div>
-          <span>Seeking Summer 2027 SWE Internships</span>
+          <span data-edit="seeking" data-section="card" data-label="What you're looking for">Seeking Summer 2027 SWE Internships</span>
         </div>
       </div>
 
-      <button class="btn-primary" onclick="showToast('Edit Profile modal opened')">Edit Profile</button>
+      <button type="button" class="btn-primary" data-edit-btn="card">Edit Profile</button>
     </aside>
+
+      <!-- Back to Get Started: lets you switch between the student and alumni views -->
+      <div class="start-over">
+        <a href="get_started.html" class="start-over-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back to Get Started
+        </a>
+        <p>Choose student or alumni again.</p>
+      </div>
+    </div>
 
     <!-- Right Column: Bio, Mentorship Goals & Links -->
     <div class="right-column">
@@ -504,9 +702,9 @@
       <section class="card">
         <div class="section-header">
           <h2 class="section-title">About & Mentorship Goals</h2>
-          <button class="edit-link" onclick="showToast('Editing bio & interests')">Edit</button>
+          <button type="button" class="edit-link" data-edit-btn="about">Edit</button>
         </div>
-        <p class="bio-text">
+        <p class="bio-text" data-edit="bio" data-section="about" data-multiline data-label="About me">
           Junior studying computer science. I build small web apps for fun and I'm part of the campus coding club. I'd love to learn from mentors about landing a software engineering internship, improving my resume, and preparing for technical interviews.
         </p>
 
@@ -526,13 +724,15 @@
           <h2 class="section-title">My Mentorship</h2>
         </div>
 
-        <div class="subcard-list">
-          <a href="student_mentorship.html?with=Ricky" class="subcard-item">
+        <div class="subcard-list" id="my-mentors">
+          <!-- Filled in by the script below: every mentor who accepted Emma
+               (same list as my_mentors.html) -->
+          <a href="student_mentorship.html?with=Jordan%20P." class="subcard-item" id="mentor-row-template">
             <div class="subcard-left">
-              <div class="icon-box mint">R</div>
+              <div class="icon-box mint">JP</div>
               <div>
-                <div class="subcard-title">Ricky</div>
-                <div class="subcard-desc">Current Mentor • Software Engineer at Brightline Software</div>
+                <div class="subcard-title">Jordan P.</div>
+                <div class="subcard-desc">Current Mentor • Data Analyst at Summit Analytics</div>
               </div>
             </div>
             <div class="circle-arrow">
@@ -548,10 +748,10 @@
       <section class="card">
         <div class="section-header">
           <h2 class="section-title">Documents & Links</h2>
-          <button class="edit-link" onclick="showToast('Add new link or resume')">+ Add</button>
+          <button type="button" class="edit-link" data-add-btn="links">+ Add</button>
         </div>
 
-        <div class="subcard-list">
+        <div class="subcard-list" data-add-list="links">
           <a href="#" class="subcard-item">
             <div class="subcard-left">
               <div class="icon-box peach">
@@ -595,15 +795,50 @@
     </div>
   </main>
 
+
   <div id="toast" class="toast"></div>
 
+  <!-- A link added with "+ Add" (filled in by profile_edit.js) -->
+  <template id="links-row">
+    <div class="subcard-item">
+      <div class="subcard-left">
+        <div class="icon-box mint"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <div>
+          <div class="subcard-title" data-field="title"></div>
+          <div class="subcard-desc" data-field="sub"></div>
+        </div>
+      </div>
+      <div class="row-actions">
+        <a class="row-open" data-field="open">Open</a>
+        <button type="button" class="row-delete" data-field="delete">Delete</button>
+      </div>
+    </div>
+  </template>
+  <script src="profile_edit.js"></script>
+  <script src="mentorship_requests.js"></script>
+  <script src="mentors_data.js"></script>
   <script>
-    function showToast(message) {
-      const toast = document.getElementById('toast');
-      toast.textContent = message;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2400);
-    }
+    // My Mentorship: one row per mentor who accepted (from mentorship_requests.js)
+    (function () {
+      const box = document.getElementById("my-mentors");
+      const template = document.getElementById("mentor-row-template");
+      const states = loadMentorship("student");
+      const mentors = MENTORS.filter(m => states[m.id] === "accepted");
+      template.remove();
+      template.removeAttribute("id");
+      if (!mentors.length) {
+        box.insertAdjacentHTML("beforeend", '<p class="subcard-desc">No official mentors yet.</p>');
+        return;
+      }
+      mentors.forEach(m => {
+        const row = template.cloneNode(true);
+        row.href = MENTORSHIP_PAGE.student(m.name);
+        row.querySelector(".icon-box").textContent = m.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+        row.querySelector(".subcard-title").textContent = m.name;
+        row.querySelector(".subcard-desc").textContent = `Current Mentor • ${m.role} at ${m.company}`;
+        box.append(row);
+      });
+    })();
   </script>
 </body>
 </html>

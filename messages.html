@@ -38,19 +38,17 @@
             >Coffee Chats</a
           >
           <a href="post.html" class="nav-item">Opportunity Posts</a>
-          <a href="alumni_profile_page.html" class="nav-item" id="nav-profile">Profile</a>
+          <a href="mentor_profile_page.html" class="nav-item" id="nav-profile">Profile</a>
         </nav>
       </header>
 
       <main>
         <div class="page-heading">
           <!-- Goes back to whichever page opened Messages (set by the script) -->
-          <a href="home_alumni.html" class="page-back" id="page-back">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-            Back
+          <a href="home_alumni.html" class="page-back" id="page-back" aria-label="Back" title="Back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
           </a>
           <h1>Messages</h1>
-          <p>Your coffee chats, all in one place.</p>
         </div>
         <p class="storage-notice" id="storage-notice" role="status" hidden></p>
         <section class="messenger" aria-label="Coffee chat messages">
@@ -90,6 +88,10 @@
                 <h2 id="chat-name"></h2>
                 <p id="chat-role"></p>
               </div>
+              <!-- After a coffee chat: ask to make it official (label set by the script) -->
+              <button type="button" class="mentorship-btn" id="mentorship-btn" data-state="none">
+                Request mentorship
+              </button>
             </div>
             <div class="chat-empty" id="chat-empty">
               <strong>Pick up where you left off</strong>
@@ -125,6 +127,7 @@
 
     <script src="students_data.js"></script>
     <script src="mentors_data.js"></script>
+    <script src="mentorship_requests.js"></script>
     <script>
       const MESSAGE_KEY = "demma-messages-v3"; // v3: friendly first messages and replies
       const REQUEST_CHOICES_KEY = "demma-mentor-requests";
@@ -336,8 +339,15 @@
               requestChoices && requestChoices[student.id] === "chat",
           );
 
+      if (isStudent) {
+        // Demo: the student is already chatting with Ricky and Jordan
+        ["jordan", "ricky"].forEach((id) => {
+          const seeded = MENTORS.find((mentor) => mentor.id === id);
+          if (seeded && !peers.some((peer) => peer.id === id)) peers.unshift(seeded);
+        });
+      }
       if (!isStudent) {
-        ["emma", "kaiden"].forEach((id) => {
+        ["sam", "kaiden", "emma"].forEach((id) => {
           const seeded = STUDENTS.find((student) => student.id === id);
           if (seeded && !peers.some((peer) => peer.id === id))
             peers.unshift(seeded);
@@ -478,7 +488,9 @@
         const list = $("message-list");
         list.replaceChildren();
         const thread = threads[conversationKey(peer)];
-        thread.messages.forEach((message) => {
+        // Your latest message gets a status: "Sent", or "Seen" once they reply
+        const lastMine = thread.messages.map((m) => m.sender === role).lastIndexOf(true);
+        thread.messages.forEach((message, index) => {
           const row = document.createElement("div");
           const mine = message.sender === role;
           row.className = `message-row${mine ? " mine" : ""}`;
@@ -489,6 +501,12 @@
           time.className = "message-time";
           time.dateTime = message.createdAt;
           time.textContent = messageTime(message.createdAt);
+          if (index === lastMine) {
+            const status = document.createElement("span");
+            status.className = "message-status";
+            status.textContent = index === thread.messages.length - 1 ? "✓ Sent" : "✓ Seen";
+            time.append(" · ", status);
+          }
           row.append(bubble, time);
           list.append(row);
         });
@@ -509,6 +527,7 @@
           ? `${peer.role} · ${peer.company}`
           : `${peer.major} · ${peer.year}`;
         $("chat-header").hidden = false;
+        updateMentorshipButton(peer);
         $("chat-empty").hidden = true;
         $("message-list").hidden = false;
         $("composer-wrap").hidden = false;
@@ -559,6 +578,49 @@
         renderConversations();
         if (activeId === peer.id) renderMessages(peer);
       }
+
+      // ----- Request mentorship (after a coffee chat) -----
+      // Shares its saved requests with match.html (see mentorship_requests.js)
+      const MENTORSHIP_LABELS = {
+        none: "Request mentorship",
+        sent: "Request sent",
+        incoming: "Respond to request",
+        accepted: "View mentorship",
+        declined: "Request declined",
+        ended: "Mentorship ended",
+      };
+
+      function updateMentorshipButton(peer) {
+        const state = loadMentorship(role)[peer.id] || "none";
+        const btn = $("mentorship-btn");
+        btn.dataset.state = state;
+        btn.textContent = MENTORSHIP_LABELS[state];
+        // Mentors don't send requests: only show the button once a student has asked
+        btn.hidden = !isStudent && state === "none";
+      }
+
+      $("mentorship-btn").addEventListener("click", () => {
+        const peer = findPeer(activeId);
+        if (!peer) return;
+        const states = loadMentorship(role);
+        const state = states[peer.id] || "none";
+        if (state === "accepted" || state === "ended") {
+          location.href = MENTORSHIP_PAGE[role](peer.name);
+        } else if (state !== "none") {
+          location.href = `match.html?role=${role}`; // see or answer the request there
+        } else {
+          states[peer.id] = "sent";
+          saveMentorship(role, states);
+          addMessage(
+            peer,
+            role,
+            `I've really enjoyed getting to know you, ${peer.name.split(" ")[0]}! I just sent a request to make our mentorship official.`,
+          );
+          renderMessages(peer);
+          renderConversations();
+          updateMentorshipButton(peer);
+        }
+      });
 
       $("composer").addEventListener("submit", (event) => {
         event.preventDefault();

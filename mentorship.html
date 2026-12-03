@@ -119,7 +119,7 @@
     .left-side {
       display: flex;
       justify-content: center;
-      padding: 40px 40px 28px;
+      padding: 16px 40px 28px;
     }
 
     /* Bottom: the cards (page scrolls, not this box) */
@@ -437,8 +437,15 @@
       font-weight: 700;
     }
 
-    #posted:target .posted-msg {
+    #posted.done .posted-msg {
       display: block;
+    }
+
+    #posted.done .field,
+    #posted.done .file-label,
+    #posted.done .file-field,
+    #posted.done > .pill-btn {
+      display: none;
     }
 
     /* Answered question: badge in the row, form swapped for a message */
@@ -454,12 +461,12 @@
       white-space: nowrap;
     }
 
-    .question:target .answered-badge,
-    .question:target .confirm-msg {
+    .question.done .answered-badge,
+    .question.done .confirm-msg {
       display: inline-block;
     }
 
-    .question:target form {
+    .question.done form {
       display: none;
     }
 
@@ -587,8 +594,325 @@
       background-color: var(--mint);
     }
 
-    #scheduled:target .scheduled-msg {
+    #scheduled.done .scheduled-msg {
       display: block;
+    }
+
+
+    /* ---------- "‹ My Mentees" back pill ---------- */
+    .back-row {
+      padding: 24px 40px 0;
+    }
+
+    .page-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 16px 8px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--surface);
+      color: var(--accent-dark);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      transition: border-color 0.15s ease;
+    }
+
+    .page-back:hover {
+      border-color: var(--accent);
+    }
+
+    .page-back:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .page-back svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ---------- End mentorship (under the title) ---------- */
+    .end-area {
+      width: 100%;
+      margin-top: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .end-link {
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .end-link:hover {
+      color: #A33A1F;
+    }
+
+    /* "Are you sure?" box */
+    .end-confirm {
+      padding: 16px 18px;
+      border-radius: 18px;
+      background-color: #FFF6F2;
+      box-shadow: 0 0 0 2px var(--peach);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .end-confirm strong {
+      color: var(--ink);
+    }
+
+    .end-actions {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .end-yes {
+      padding: 9px 18px;
+      border: none;
+      border-radius: 999px;
+      background-color: #A33A1F;
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .end-yes:hover {
+      background-color: #85301A;
+    }
+
+    .end-link:focus-visible,
+    .end-yes:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .end-area [hidden] {
+      display: none;
+    }
+
+    /* Reason box inside "Are you sure?" */
+    .end-confirm {
+      width: min(600px, 100%);
+      text-align: left;
+    }
+
+    .end-label {
+      display: block;
+      margin: 10px 0 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .end-reason {
+      min-height: 80px;
+      background-color: var(--surface);
+    }
+
+    .end-confirm .form-error {
+      margin-top: -2px;
+    }
+
+    /* After ending: the reason, in a soft box */
+    .end-summary {
+      max-width: 600px;
+      padding: 12px 16px;
+      border-radius: 16px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .end-summary-label {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--faint);
+    }
+
+    /* After ending: hide the mentorship cards */
+    body.ended .right-side {
+      display: none;
+    }
+
+    /* ---------- Saved questions, answers and posts (mentorship_saved.js) ---------- */
+    .question .answered-badge.on {
+      display: inline-block;
+    }
+
+    .q-time {
+      font-weight: 500;
+      color: var(--muted);
+    }
+
+    .question.mine .asker {
+      color: var(--ink);
+    }
+
+    .q-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      margin: -4px 0 14px;
+    }
+
+    .answer-form .q-actions {
+      margin: 0;
+    }
+
+    .answer-form {
+      padding-bottom: 14px;
+    }
+
+    .text-link {
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .text-link.danger {
+      color: var(--muted);
+    }
+
+    .text-link.danger:hover {
+      color: #A33A1F;
+    }
+
+    .text-link:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Answer under a question, in a mint bubble */
+    .answer {
+      margin: 0 0 14px;
+      padding: 10px 14px;
+      border-radius: 4px 16px 16px 16px;
+      background-color: var(--mint);
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+
+    .answer .asker {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Your opportunity posts, under the form */
+    .posted-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+      list-style: none;
+    }
+
+    .posted-list[hidden] {
+      display: none;
+    }
+
+    .posted-item {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background-color: var(--soft);
+    }
+
+    .posted-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .posted-details {
+      font-size: 14px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+
+    .posted-meta {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* ---------- Form checks (see mentorship_forms.js) ---------- */
+    /* Short message when something is missing */
+    .form-error {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #A33A1F;
+    }
+
+    .form-error[hidden] {
+      display: none;
+    }
+
+    /* Empty box: coral outline */
+    .field[aria-invalid="true"] {
+      border-color: #A33A1F;
+      background-color: #FFF6F2;
+    }
+
+    /* No day / time picked: coral outline around the row */
+    [role="radiogroup"][data-invalid] {
+      border-radius: 14px;
+      box-shadow: 0 0 0 2px #A33A1F;
+    }
+
+    /* Small underlined "Undo" in the green messages */
+    .undo-btn {
+      margin-left: 6px;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .undo-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
     }
 
     /* On phones: one column of cards, page scrolls normally */
@@ -597,6 +921,10 @@
       .right-side {
         padding-left: 20px;
         padding-right: 20px;
+      }
+
+      .back-row {
+        padding: 20px 20px 0;
       }
 
       .cards-column {
@@ -625,14 +953,23 @@
     <header class="top-header">
       <a href="home_alumni.html" class="wordmark" aria-label="Demma home">DEMMA<span>.</span></a>
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="home_alumni.html" class="nav-item">Home</a>
+        <!-- These pages are reached from Home, so Home is highlighted -->
+        <a href="home_alumni.html" class="nav-item" aria-current="page">Home</a>
         <a href="alumni_coffee_chat_list.html" class="nav-item">Coffee Chats</a>
         <a href="post.html" class="nav-item">Opportunity Posts</a>
-        <a href="alumni_profile_page.html" class="nav-item">Profile</a>
+        <a href="mentor_profile_page.html" class="nav-item">Profile</a>
       </nav>
     </header>
 
     <main class="content">
+      <!-- Back to the list of mentees -->
+      <div class="back-row">
+        <a href="my_mentees.html" class="page-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          My Mentees
+        </a>
+      </div>
+
       <!-- Left container: announcement -->
       <div class="left-side">
         <div class="intro">
@@ -642,7 +979,25 @@
             <path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path>
           </svg>
           <h1>You've officially started a mentorship with <span data-name="full">your mentee</span>!</h1>
-          <p class="subtitle">Here's everything you need to get going together.</p>
+          <p class="subtitle" id="intro-sub">Here's everything you need to get going together.</p>
+
+          <!-- End mentorship: asks why, then Cancel / End; can be undone
+               (see mentorship_end.js). Both people get a notice on Home. -->
+          <div class="end-area" id="end-area" data-side="mentor">
+            <p class="end-summary" id="end-summary" hidden></p>
+            <button type="button" class="end-link" id="end-btn">End mentorship</button>
+            <div class="end-confirm" id="end-confirm" role="group" aria-labelledby="end-question" hidden>
+              <p id="end-question"><strong>End your mentorship with <span data-name="first">your mentee</span>?</strong></p>
+              <label class="end-label" for="end-reason">Why are you ending it? <span data-name="first">Your mentee</span> will see this.</label>
+              <textarea class="field end-reason" id="end-reason" placeholder="e.g. My schedule changed and I can't give this the time it deserves."></textarea>
+              <p class="form-error" id="end-error" hidden>Add a short reason so <span data-name="first">your mentee</span> knows why.</p>
+              <div class="end-actions">
+                <button type="button" class="end-link" id="end-cancel">Cancel</button>
+                <button type="button" class="end-yes" id="end-yes">End mentorship</button>
+              </div>
+            </div>
+            <button type="button" class="end-link" id="end-undo" hidden>Undo</button>
+          </div>
         </div>
       </div>
 
@@ -677,7 +1032,7 @@
             </a>
 
             <!-- 3. Schedule a talk with the mentee (calendar, plain form) -->
-            <form class="panel" id="scheduled" action="#scheduled" method="get">
+            <form class="panel" id="scheduled" action="#scheduled" method="get" data-error="Pick a day and a time first.">
               <h2 class="panel-title">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <rect x="3.5" y="5" width="17" height="15.5" rx="2"></rect>
@@ -714,7 +1069,7 @@
                 <span class="cal-day"><span>17</span></span>
                 <span class="cal-day"><span>18</span></span>
                 <span class="cal-day today"><span>19</span></span>
-                <label class="cal-day open"><input type="radio" name="day" value="2026-11-20" aria-label="Friday, November 20" /><span>20</span></label>
+                <label class="cal-day open"><input type="radio" name="day" required value="2026-11-20" aria-label="Friday, November 20" /><span>20</span></label>
                 <span class="cal-day"><span>21</span></span>
                 <span class="cal-day"><span>22</span></span>
                 <label class="cal-day open"><input type="radio" name="day" value="2026-11-23" aria-label="Monday, November 23" /><span>23</span></label>
@@ -730,7 +1085,7 @@
               <p class="cal-legend"><i></i> Days you're available</p>
 
               <div class="slot-row" role="radiogroup" aria-label="Pick a time">
-                <label class="slot"><input type="radio" name="time" value="10:00" /><span>10:00 AM</span></label>
+                <label class="slot"><input type="radio" name="time" required value="10:00" /><span>10:00 AM</span></label>
                 <label class="slot"><input type="radio" name="time" value="13:30" /><span>1:30 PM</span></label>
                 <label class="slot"><input type="radio" name="time" value="16:00" /><span>4:00 PM</span></label>
               </div>
@@ -742,7 +1097,7 @@
           </div>
 
           <!-- 4. Post an opportunity to mentees (plain form, no JavaScript) -->
-          <form class="panel" id="posted" action="#posted" method="get">
+          <form class="panel" id="posted" novalidate>
             <h2 class="panel-title">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="4" y="3" width="16" height="18" rx="2"></rect>
@@ -752,17 +1107,17 @@
               </svg>
               Post an Opportunity for Your Mentees
             </h2>
-            <input class="field" type="text" name="title" placeholder="Title (e.g. Summer Internship at...)" aria-label="Opportunity title" />
-            <textarea class="field" name="details" placeholder="Details or a link..." aria-label="Opportunity details"></textarea>
+            <input class="field" type="text" name="title" placeholder="Title (e.g. Summer Internship at...)" aria-label="Opportunity title" required />
+            <textarea class="field" name="details" placeholder="Details or a link..." aria-label="Opportunity details" required></textarea>
             <!-- Attach an image (built-in file picker, no JavaScript) -->
             <label class="file-label" for="post-image">Attach an image (optional)</label>
             <input class="file-field" id="post-image" type="file" name="image" accept="image/*" />
-            <!-- Simulated: shows after pressing Post to Mentees -->
-            <p class="confirm-msg posted-msg">&#10003; Posted! Your opportunity was sent to your mentees.</p>
             <button type="submit" class="pill-btn">Post to Mentees</button>
+            <!-- Your saved posts (mentorship_saved.js) -->
+            <ul class="posted-list" id="posted-list" aria-label="Your posts to mentees" hidden></ul>
           </form>
 
-          <!-- 5. Quick questions from mentees (edit or add <details> blocks) -->
+          <!-- 5. Quick questions from mentees (saved in mentorship_saved.js) -->
           <div class="panel">
             <h2 class="panel-title">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -773,59 +1128,8 @@
               Quick Questions from Mentees
             </h2>
 
-            <details class="question" id="q-1">
-              <summary>
-                <span class="question-text">
-                  <span class="asker">Lorelai G.</span>
-                  <span class="question-body">How did you prepare for your first technical interview?</span>
-                </span>
-                <span class="answered-badge">&#10003; Answered</span>
-                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </summary>
-              <form action="#q-1" method="get">
-                <textarea class="field" name="answer" placeholder="Type a quick answer..." aria-label="Answer Lorelai G."></textarea>
-                <button type="submit" class="pill-btn">Send Answer</button>
-              </form>
-              <p class="confirm-msg">&#10003; Answer sent!</p>
-            </details>
-
-            <details class="question" id="q-2">
-              <summary>
-                <span class="question-text">
-                  <span class="asker">Ryan G.</span>
-                  <span class="question-body">Is it worth doing an internship sophomore year?</span>
-                </span>
-                <span class="answered-badge">&#10003; Answered</span>
-                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </summary>
-              <form action="#q-2" method="get">
-                <textarea class="field" name="answer" placeholder="Type a quick answer..." aria-label="Answer Ryan G."></textarea>
-                <button type="submit" class="pill-btn">Send Answer</button>
-              </form>
-              <p class="confirm-msg">&#10003; Answer sent!</p>
-            </details>
-
-            <details class="question" id="q-3">
-              <summary>
-                <span class="question-text">
-                  <span class="asker">Sam C.</span>
-                  <span class="question-body">What's one class you'd recommend taking before graduating?</span>
-                </span>
-                <span class="answered-badge">&#10003; Answered</span>
-                <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </summary>
-              <form action="#q-3" method="get">
-                <textarea class="field" name="answer" placeholder="Type a quick answer..." aria-label="Answer Sam C."></textarea>
-                <button type="submit" class="pill-btn">Send Answer</button>
-              </form>
-              <p class="confirm-msg">&#10003; Answer sent!</p>
-            </details>
+            <!-- Questions from your mentees, with your answers (mentorship_saved.js) -->
+            <div id="question-list" data-side="mentor"></div>
           </div>
         </div>
       </div>
@@ -833,5 +1137,11 @@
 
   </div>
   <script src="person_name.js"></script>
+  <script src="mentorship_forms.js"></script>
+  <script src="students_data.js"></script>
+  <script src="mentorship_requests.js"></script>
+  <script src="mentors_data.js"></script>
+  <script src="mentorship_end.js"></script>
+  <script src="mentorship_saved.js"></script>
 </body>
 </html>

@@ -165,9 +165,18 @@ function markRequestSeen(id) {
   catch (e) { /* storage blocked */ }
 }
 
+// Has the mentor written to this student? (demo chats count)
+function mentorMessaged(id) {
+  if (COFFEE_CHAT_SEED.mentor.includes(id)) return true;
+  let threads = {};
+  try { threads = JSON.parse(localStorage.getItem("demma-messages-v3")) || {}; } catch (e) {}
+  const thread = threads["mentor:" + id];
+  return !!(thread && Array.isArray(thread.messages) && thread.messages.some(m => m.sender === "mentor"));
+}
+
 // Ids of students whose request the mentor hasn't looked at yet
 function newRequestIds() {
   const seen = loadSeenRequests();
-  const talked = new Set(coffeeChatPeople("mentor").map(p => p.id));
+  const talked = new Set(STUDENTS.filter(s => mentorMessaged(s.id)).map(s => s.id));
   return STUDENTS.filter(s => !seen[s.id] && !talked.has(s.id)).map(s => s.id);
 }

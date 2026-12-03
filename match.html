@@ -784,6 +784,22 @@
       document.getElementById("nav-profile").href = "profile_page.html";
     }
 
+    // ----- Emma and Ricky are both played in this demo -----
+    // When one of them acts on the other, update the other person's side too,
+    // e.g. Ricky accepts Emma -> Emma sees Ricky as her mentor (and his posts).
+    function mirrorToOtherSide(id, action) {
+      const other = isStudent ? "mentor" : "student";
+      if (id !== DEMO_USER[other].id) return; // not the other demo person
+      const me = DEMO_USER[side].id;
+      const theirNext = isStudent
+        ? { request: "incoming", check: "accepted" }[action]   // Emma asks / Ricky said yes
+        : { confirm: "accepted", unaccept: "sent" }[action];   // Ricky accepts / undoes it
+      if (!theirNext) return;
+      const theirs = loadMentorship(other);
+      theirs[me] = theirNext;
+      saveMentorship(other, theirs);
+    }
+
     // ----- Button clicks -----
     // Request -> sent, Check status -> accepted (simulated: they said yes),
     // Accept -> "Are you sure?" -> Confirm -> accepted (Undo right after),
@@ -818,6 +834,7 @@
       if (next === undefined) delete states[id];
       else states[id] = next;
       saveMentorship(side, states);
+      mirrorToOtherSide(id, action);
       render();
     });
 

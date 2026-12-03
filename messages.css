@@ -81,6 +81,27 @@
     }
 
     .page-heading { margin-bottom: 20px; }
+
+    /* Pill "Back" button (same as "All requests" on the student profile page) */
+    .page-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 14px;
+      padding: 9px 16px 9px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      transition: border-color 0.15s ease;
+    }
+
+    .page-back:hover { border-color: var(--accent); }
+    .page-back:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+    .page-back svg { width: 16px; height: 16px; color: var(--accent); }
     .page-heading h1 { font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em; }
     .page-heading p { margin-top: 5px; color: var(--muted); font-size: 14px; }
 

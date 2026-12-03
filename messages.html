@@ -44,6 +44,11 @@
 
       <main>
         <div class="page-heading">
+          <!-- Goes back to whichever page opened Messages (set by the script) -->
+          <a href="home_alumni.html" class="page-back" id="page-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            Back
+          </a>
           <h1>Messages</h1>
           <p>Your coffee chats, all in one place.</p>
         </div>
@@ -121,7 +126,7 @@
     <script src="students_data.js"></script>
     <script src="mentors_data.js"></script>
     <script>
-      const MESSAGE_KEY = "demma-messages-v1";
+      const MESSAGE_KEY = "demma-messages-v3"; // v3: friendly first messages and replies
       const REQUEST_CHOICES_KEY = "demma-mentor-requests";
       const SWIPE_CHOICES_KEY = "demma-coffee-chat-swipes";
       const $ = (id) => document.getElementById(id);
@@ -169,9 +174,14 @@
         },
       };
 
+      // Which side are you on? The link that opened this page says so
+      // (?role=mentor or ?role=student). Without it, use the role saved by the
+      // last home page you visited.
+      const roleFromLink = params.get("role");
       let role = "mentor";
       try {
-        role = localStorage.getItem("demma-role") || "mentor";
+        role = roleFromLink || localStorage.getItem("demma-role") || "mentor";
+        if (roleFromLink) localStorage.setItem("demma-role", roleFromLink === "student" ? "student" : "mentor");
       } catch (error) {
         showStorageError("load");
       }
@@ -185,6 +195,60 @@
       }
 
       const isStudent = role === "student";
+
+      // ----- Back button: return to the page that opened Messages -----
+      // Students arrive from their pages and alumni from theirs, so going back
+      // in history works for both. With no previous page (opened directly or
+      // in a new tab), fall back to that role's home page.
+      const roleHome = isStudent ? "home_student.html" : "home_alumni.html";
+      $("page-back").href = roleHome;
+      $("page-back").addEventListener("click", (event) => {
+        const cameFromDemma =
+          document.referrer && new URL(document.referrer).origin === location.origin;
+        if (cameFromDemma || (!document.referrer && history.length > 1)) {
+          event.preventDefault();
+          history.back();
+        }
+      });
+
+      // ----- Mentor replies based on what the student wrote -----
+      // The first rule whose keywords appear in the message is used.
+      // Add or edit rules here; {name} becomes the student's first name.
+      const MENTOR_REPLY_TEMPLATES = [
+        {
+          keywords: ["cloud", "devops", "aws"],
+          reply: "Great to meet you{name}! I actually fell into cloud work by volunteering to fix our team's deployments, and I've loved it ever since. My favorite part is building systems that keep running smoothly behind the scenes. I'd love to hear more about the cloud work you're doing for your research!",
+        },
+        {
+          keywords: ["front-end", "frontend", "design and code", "design student"],
+          reply: "So nice to meet you{name}! Design and code overlap more than people think. I work closely with our designers every week, and engineers with a good eye are rare. What kinds of things have you been building so far?",
+        },
+        {
+          keywords: ["typical day", "day look like", "day-to-day"],
+          reply: "Happy to share{name}! A typical day for me starts with a quick team stand-up, then a few hours of focused coding, code reviews, and a meeting or two to plan new features. I got into the field because I loved solving puzzles. What do you enjoy most about your programming classes?",
+        },
+        {
+          keywords: ["other backgrounds", "without a cs", "cs degree", "business major", "switch"],
+          reply: "Thanks for reaching out{name}! At Brightline I build web apps with a small team, and several of my coworkers came from business, design, and even music. Curiosity and building things matter most. I'd love to hear what got you interested in web development!",
+        },
+        {
+          keywords: ["internship", "interview", "interviews"],
+          reply: "Thanks for reaching out{name}! I got into software engineering through a campus coding club, and my first internship was a small web team where I learned a ton. For interviews, I practiced problems out loud with friends. I'd love to hear what you're most excited about in computer science!",
+        },
+      ];
+      const DEFAULT_MENTOR_REPLY = "Thanks for reaching out{name}! I'd be happy to chat more about {focus}. What would be most helpful for you?";
+
+      // Pick a reply for the student's message. Returns "" when nothing matches
+      // and allowDefault is false.
+      function mentorReplyFor(text, studentName, focus, allowDefault = true) {
+        const message = String(text).toLowerCase();
+        const rule = MENTOR_REPLY_TEMPLATES.find((r) =>
+          r.keywords.some((word) => message.includes(word)),
+        );
+        const template = rule ? rule.reply : allowDefault ? DEFAULT_MENTOR_REPLY : "";
+        const name = studentName ? ", " + studentName.split(" ")[0] : "";
+        return template.replace("{name}", name).replace("{focus}", focus);
+      }
       const initialRequestTime = (sent) => {
         const current = Date.now();
         const hours = sent.match(/(\d+)\s+hours?\s+ago/i);
@@ -233,12 +297,14 @@
         };
       }
 
-      function createAlumniReply(peer) {
+      // The mentor's first reply answers the student's opening message
+      function createAlumniReply(peer, requestText) {
         const focus = (peer.role || peer.major || "your career").toLowerCase();
+        const studentName = isStudent ? "" : peer.name;
         return {
           id: `reply-${peer.id}`,
           sender: "mentor",
-          text: `Thanks for reaching out! I'd be happy to chat more about ${focus}. What would be most helpful for you?`,
+          text: mentorReplyFor(requestText, studentName, focus),
           createdAt: new Date().toISOString(),
         };
       }
@@ -249,7 +315,7 @@
           !isStudent && (peer.id === "emma" || peer.id === "kaiden");
         return {
           peerId: peer.id,
-          messages: [request, createAlumniReply(peer)],
+          messages: [request, createAlumniReply(peer, request.text)],
           unread: seeded && peer.id === "kaiden",
         };
       }
@@ -291,7 +357,9 @@
           threads[key].messages.length === 1 &&
           threads[key].messages[0].id === `request-${peer.id}`
         ) {
-          threads[key].messages.push(createAlumniReply(peer));
+          threads[key].messages.push(
+            createAlumniReply(peer, threads[key].messages[0].text),
+          );
         }
       });
       conversationStore.save(threads);
@@ -467,8 +535,16 @@
         conversationStore.save(threads);
       }
 
-      function autoReply(peer) {
+      function autoReply(peer, sentText) {
         const focus = (peer.role || peer.major || "your career").toLowerCase();
+        // Student account: if the message matches a template, the mentor answers it
+        const matched = isStudent ? mentorReplyFor(sentText, "", focus, false) : "";
+        if (matched) {
+          addMessage(peer, "mentor", matched);
+          renderConversations();
+          if (activeId === peer.id) renderMessages(peer);
+          return;
+        }
         const replies = [
           `Thanks for reaching out! I'd be happy to chat more about ${focus}. What would be most helpful for you?`,
           "That sounds like a great question. I can share what worked for me and a few things I wish I'd known earlier.",
@@ -492,7 +568,7 @@
         $("message-input").value = "";
         renderMessages(peer);
         renderConversations();
-        window.setTimeout(() => autoReply(peer), 2000);
+        window.setTimeout(() => autoReply(peer, text), 2000);
       });
 
       $("message-input").addEventListener("keydown", (event) => {

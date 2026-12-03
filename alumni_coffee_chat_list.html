@@ -164,7 +164,7 @@
       color: var(--muted);
     }
 
-    /* ----- Count + filter tabs ----- */
+    /* ----- Request count ----- */
     .list-bar {
       max-width: 760px;
       margin: 0 auto 14px;
@@ -181,42 +181,6 @@
       color: var(--muted);
     }
 
-    .tabs {
-      display: flex;
-      gap: 4px;
-      padding: 4px;
-      border-radius: 999px;
-      background-color: var(--surface);
-      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
-    }
-
-    .tab {
-      padding: 7px 14px;
-      border: none;
-      border-radius: 999px;
-      background: none;
-      color: var(--muted);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background-color 0.15s ease, color 0.15s ease;
-    }
-
-    .tab:hover {
-      background-color: var(--soft);
-      color: var(--ink);
-    }
-
-    .tab[aria-pressed="true"] {
-      background-color: var(--accent);
-      color: #FFFFFF;
-    }
-
-    .tab:focus-visible {
-      outline: 3px solid var(--ink);
-      outline-offset: 2px;
-    }
 
     /* ----- List of request cards ----- */
     .request-list {
@@ -245,10 +209,6 @@
       box-shadow: 0 10px 24px rgba(31, 35, 40, 0.08);
     }
 
-    /* Passed students fade back */
-    .request-card[data-status="pass"] {
-      opacity: 0.6;
-    }
 
     /* Round avatar with the student's initials */
     .avatar {
@@ -381,27 +341,6 @@
       font-size: 15px;
     }
 
-    .reset-link {
-      display: block;
-      margin: 24px auto 0;
-      border: none;
-      background: none;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--faint);
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .reset-link:hover {
-      color: var(--accent);
-    }
-
-    .reset-link:focus-visible {
-      outline: 3px solid var(--ink);
-      outline-offset: 2px;
-    }
 
     /* Phones */
     @media (max-width: 700px) {
@@ -473,16 +412,9 @@
       <div class="right-side">
         <div class="list-bar">
           <p class="list-count" id="list-count"></p>
-          <div class="tabs" role="group" aria-label="Show requests">
-            <button type="button" class="tab" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="tab" data-filter="new" aria-pressed="false">New</button>
-            <button type="button" class="tab" data-filter="chat" aria-pressed="false">Chatting</button>
-            <button type="button" class="tab" data-filter="pass" aria-pressed="false">Passed</button>
-          </div>
         </div>
 
         <ul class="request-list" id="request-list"></ul>
-        <button type="button" class="reset-link" id="reset">Reset demo</button>
       </div>
     </main>
   </div>
@@ -490,36 +422,26 @@
   <script src="students_data.js"></script>
   <script>
     const PROFILE_LINK = id => `alumni_student_profile.html?id=${encodeURIComponent(id)}`;
-    const BADGE = { new: "New", chat: "Chatting", pass: "Passed" };
 
     const esc = str => String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     const list = document.getElementById("request-list");
     const countEl = document.getElementById("list-count");
-    let filter = "all";
-
     function render() {
-      const choices = loadRequestChoices();
-      const status = s => choices[s.id] || "new";
-      const shown = STUDENTS.filter(s => filter === "all" || status(s) === filter);
-      const newCount = STUDENTS.filter(s => status(s) === "new").length;
+      countEl.textContent = `${STUDENTS.length} request${STUDENTS.length === 1 ? "" : "s"}`;
 
-      countEl.textContent = `${STUDENTS.length} request${STUDENTS.length === 1 ? "" : "s"} · ${newCount} new`;
-
-      if (!shown.length) {
-        list.innerHTML = `<li class="empty">No ${BADGE[filter].toLowerCase()} requests right now.</li>`;
+      if (!STUDENTS.length) {
+        list.innerHTML = `<li class="empty">No coffee chat requests right now.</li>`;
         return;
       }
 
-      list.innerHTML = shown.map(s => {
-        const st = status(s);
+      list.innerHTML = STUDENTS.map(s => {
         return `
-          <li class="request-card" data-status="${st}">
+          <li class="request-card">
             <span class="avatar" style="background-color:${esc(s.tint)}" aria-hidden="true">${esc(s.initials)}</span>
             <div class="request-info">
               <div class="name-row">
                 <span class="student-name">${esc(s.name)}</span>
-                <span class="badge ${st}">${BADGE[st]}</span>
                 <span class="sent">${esc(s.sent)}</span>
               </div>
               <span class="student-detail">${esc(s.major)} · ${esc(s.year)}</span>
@@ -557,18 +479,6 @@
     });
     document.fonts && document.fonts.ready.then(fitBlurbs); // re-fit once the web font loads
 
-    document.querySelectorAll(".tab").forEach(tab => {
-      tab.addEventListener("click", () => {
-        filter = tab.dataset.filter;
-        document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-pressed", t === tab));
-        render();
-      });
-    });
-
-    document.getElementById("reset").addEventListener("click", () => {
-      saveRequestChoices({});
-      render();
-    });
 
     render();
   </script>

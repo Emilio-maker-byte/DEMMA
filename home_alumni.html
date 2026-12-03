@@ -770,6 +770,7 @@
     </main>
   </div>
   <script src="students_data.js"></script>
+  <script src="posts_data.js"></script>
   <script src="post_comments.js"></script>
   <script>
     // ----- Replies to Your Posts: the most recent student comment -----
@@ -803,7 +804,7 @@
         </li>`;
 
       // Badge: comments on any of your posts that you haven't answered yet
-      const waiting = allPostComments().filter(x => !(answers[x.id] || []).length).length;
+      const waiting = commentsForMentor("ricky").filter(x => !(answers[x.id] || []).length).length;
       const badge = document.getElementById("new-count");
       badge.hidden = !waiting;
       badge.textContent = `${waiting} new`;

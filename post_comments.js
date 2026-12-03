@@ -1,4 +1,5 @@
 // Shared post comments: used by post.html and home_alumni.html
+// (needs posts_data.js and students_data.js)
 // =====================================================================
 // One list of student comments on Ricky's posts, so the post page and the
 // mentor's home always show the same thing.
@@ -7,22 +8,20 @@
 //   hoursAgo  -> used to find the most recent comment
 //   sent      -> how the time is shown
 // =====================================================================
-const POST_TITLES = {
-  "post-1": "BroncoHacks Hackathon",
-  "post-2": "Resume Review Workshop",
-  "post-3": "Summer Internship Referrals",
-  "post-4": "Mock Interview Night",
-  "post-5": "LinkedIn Profile Tips",
-  "post-6": "Career Fair Prep Q&A"
-};
+// Post titles by id (from posts_data.js)
+const POST_TITLES = Object.fromEntries(POSTS.map(p => [p.id, p.title]));
 
+// Only a mentor's official mentees see their posts, so these are all from
+// Ricky's mentees (Kaiden and Sam).
 const POST_COMMENTS = [
   { id: "c1", post: "post-1", student: "sam", hoursAgo: 40, sent: "2 days ago",
     text: "JOIN! This sounds awesome." },
-  { id: "c2", post: "post-1", student: "ryan", hoursAgo: 26, sent: "Yesterday",
-    text: "JOIN. Do we need a full team to sign up?" },
-  { id: "c3", post: "post-2", student: "lorelai", hoursAgo: 72, sent: "3 days ago",
+  { id: "c3", post: "post-2", student: "sam", hoursAgo: 72, sent: "3 days ago",
     text: "Can we join virtually if we can't make it in person?" },
+  { id: "c5", post: "post-3", student: "kaiden", hoursAgo: 150, sent: "6 days ago",
+    text: "Interested! Just sent you a message." },
+  { id: "c6", post: "post-3", student: "sam", hoursAgo: 140, sent: "6 days ago",
+    text: "Is this open to juniors too?" },
   { id: "c4", post: "post-1", student: "kaiden", hoursAgo: 2, sent: "2 hours ago",
     text: "JOIN! Would a designer be helpful on a hackathon team? I'd love to work on the UI." }
 ];
@@ -66,9 +65,14 @@ function allPostComments() {
   return POST_COMMENTS.concat(typed);
 }
 
-// Newest comment first
-function mostRecentComment() {
-  return allPostComments().sort((a, b) => a.hoursAgo - b.hoursAgo)[0];
+// Student comments on one mentor's posts
+function commentsForMentor(mentorId = "ricky") {
+  return allPostComments().filter(c => (postById(c.post) || {}).mentor === mentorId);
+}
+
+// Newest comment on a mentor's posts (Ricky's by default)
+function mostRecentComment(mentorId = "ricky") {
+  return commentsForMentor(mentorId).sort((a, b) => a.hoursAgo - b.hoursAgo)[0];
 }
 
 // Comments on one post, oldest first (the order they appear on the post)

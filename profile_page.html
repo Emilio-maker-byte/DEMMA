@@ -9,19 +9,30 @@
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-page: #f5f4ef;
-      --bg-card: #ffffff;
-      --bg-subcard: #f6f6f2;
-      --primary-green: #147a57;
-      --primary-green-hover: #0f6246;
-      --mint-tint: #d5eee4;
-      --mint-icon: #167c59;
-      --peach-tint: #fde4db;
-      --peach-icon: #e06d53;
-      --text-dark: #1d2120;
-      --text-muted: #646a68;
-      --border-subtle: #ecebe4;
-      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.03);
+      /* Demma color scheme (same as the other pages) */
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --muted: #4A5058;
+      --line: #E4E1DB;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+      --peach: #FFDCD1;
+      --bg-page: var(--bg);
+      --bg-card: var(--surface);
+      --bg-subcard: var(--soft);
+      --primary-green: var(--accent);
+      --primary-green-hover: var(--accent-dark);
+      --mint-tint: var(--mint);
+      --mint-icon: var(--accent-dark);
+      --peach-tint: var(--peach);
+      --peach-icon: #A33A1F;
+      --text-dark: var(--ink);
+      --text-muted: var(--muted);
+      --border-subtle: var(--line);
+      --shadow-soft: 0 1px 3px rgba(31, 35, 40, 0.06);
     }
 
     * {
@@ -31,71 +42,84 @@
     }
 
     body {
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-dark);
       min-height: 100vh;
-      padding: 36px 24px 64px;
+      padding: 0 0 64px;
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Header & Pill Navigation */
-    .header {
+    /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
+    .top-header {
       display: flex;
-      flex-direction: column;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      gap: 22px;
-      margin-bottom: 48px;
+      gap: 16px;
+      padding: 20px 40px 0;
     }
 
-    .logo {
+    .wordmark {
       font-size: 24px;
       font-weight: 800;
-      letter-spacing: 0.14em;
-      color: var(--text-dark);
+      letter-spacing: 0.12em;
+      color: var(--ink);
       text-decoration: none;
     }
 
-    .logo span {
-      color: var(--primary-green);
+    .wordmark span {
+      color: var(--accent);
     }
 
-    .nav-pill {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg-card);
+    .wordmark:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
       padding: 6px;
       border-radius: 999px;
-      box-shadow: var(--shadow-soft);
-      gap: 6px;
-      flex-wrap: wrap;
-      justify-content: center;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
     }
 
     .nav-item {
-      text-decoration: none;
-      color: var(--text-dark);
-      font-size: 14px;
-      font-weight: 500;
-      padding: 10px 22px;
+      padding: 10px 18px;
       border-radius: 999px;
-      transition: all 0.2s ease;
-    }
-
-    .nav-item:hover:not(.active) {
-      background-color: var(--bg-subcard);
-    }
-
-    .nav-item.active {
-      background-color: var(--primary-green);
-      color: #ffffff;
+      color: var(--muted);
+      font-size: 14px;
       font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
     }
 
     /* Main Layout Grid */
     .container {
-      max-width: 1040px;
-      margin: 0 auto;
+      max-width: 1120px;
+      margin: 40px auto 0;
+      padding: 0 40px;
       display: grid;
       grid-template-columns: 360px 1fr;
       gap: 32px;
@@ -382,19 +406,47 @@
       opacity: 1;
       transform: translateY(0);
     }
+
+    /* Phones: DEMMA on top, nav centered underneath */
+    @media (max-width: 700px) {
+      .top-header {
+        flex-direction: column;
+        padding: 20px 20px 0;
+      }
+
+      .main-nav {
+        justify-content: center;
+      }
+
+      .nav-item {
+        padding: 10px 14px;
+      }
+
+      .container {
+        padding: 0 20px;
+      }
+    }
   </style>
+
+  <script>
+    // This is the student profile. If the saved account is the other kind,
+    // show that profile instead (e.g. arriving from a shared page).
+    try {
+      if (localStorage.getItem("demma-role") === "mentor") location.replace("alumni_profile_page.html");
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
-  <!-- Top Navigation -->
-  <header class="header">
-    <a href="home_student.html" class="logo">DEMMA<span>.</span></a>
-    <nav class="nav-pill" aria-label="Main Navigation">
+  <!-- Header: small DEMMA on the left, navigation on the right -->
+  <header class="top-header">
+    <a href="home_student.html" class="wordmark" aria-label="Demma home">DEMMA<span>.</span></a>
+    <nav class="main-nav" aria-label="Primary Navigation">
       <a href="home_student.html" class="nav-item">Home</a>
       <a href="coffee_filtered_page.html" class="nav-item">Find Mentor</a>
       <a href="coffee_chat_list.html" class="nav-item">Coffee Chats</a>
       <a href="post.html" class="nav-item">Opportunity Posts</a>
-      <a href="profile_page.html" class="nav-item active">Profile</a>
+      <a href="profile_page.html" class="nav-item" aria-current="page">Profile</a>
     </nav>
   </header>
 
@@ -404,13 +456,13 @@
     <!-- Left Column: Student Identity Card -->
     <aside class="card">
       <div class="profile-header">
-        <div class="avatar-circle">E</div>
+        <div class="avatar-circle">EK</div>
         <span class="status-badge">
           <span class="status-dot"></span>
           Open to Coffee Chats
         </span>
-        <h1 class="profile-name">Emilia Vance</h1>
-        <p class="profile-role">B.S. Computer Science • Class of 2027</p>
+        <h1 class="profile-name">Emma K.</h1>
+        <p class="profile-role">B.S. Computer Science • Junior</p>
       </div>
 
       <div class="profile-meta">
@@ -455,15 +507,16 @@
           <button class="edit-link" onclick="showToast('Editing bio & interests')">Edit</button>
         </div>
         <p class="bio-text">
-          Junior studying Computer Science with a focus on human-computer interaction and full-stack product engineering. Looking to connect with industry mentors for resume feedback, hackathon prep, and navigating early-career software engineering roles.
+          Junior studying computer science. I build small web apps for fun and I'm part of the campus coding club. I'd love to learn from mentors about landing a software engineering internship, improving my resume, and preparing for technical interviews.
         </p>
 
         <div class="tag-group">
-          <span class="tag highlight">Resume Review</span>
-          <span class="tag highlight">Hackathon Prep</span>
-          <span class="tag">Product Engineering</span>
-          <span class="tag">Frontend & UI/UX</span>
-          <span class="tag">Internship Search</span>
+          <span class="tag highlight">Land an internship</span>
+          <span class="tag highlight">Improve my resume</span>
+          <span class="tag highlight">Prepare for interviews</span>
+          <span class="tag">Coding side projects</span>
+          <span class="tag">Gaming</span>
+          <span class="tag">Hiking & Outdoors</span>
         </div>
       </section>
 
@@ -474,12 +527,12 @@
         </div>
 
         <div class="subcard-list">
-          <a href="#" class="subcard-item">
+          <a href="student_mentorship.html?with=Ricky" class="subcard-item">
             <div class="subcard-left">
               <div class="icon-box mint">R</div>
               <div>
                 <div class="subcard-title">Ricky</div>
-                <div class="subcard-desc">Current Mentor • Software Engineer</div>
+                <div class="subcard-desc">Current Mentor • Software Engineer at Brightline Software</div>
               </div>
             </div>
             <div class="circle-arrow">
@@ -507,7 +560,7 @@
                 </svg>
               </div>
               <div>
-                <div class="subcard-title">Emilia_Vance_Resume_2026.pdf</div>
+                <div class="subcard-title">Emma_K_Resume_2026.pdf</div>
                 <div class="subcard-desc">Updated 3 days ago • Visible to mentors</div>
               </div>
             </div>
@@ -527,7 +580,7 @@
               </div>
               <div>
                 <div class="subcard-title">LinkedIn & GitHub Portfolio</div>
-                <div class="subcard-desc">linkedin.com/in/emiliavance • github.com/evance</div>
+                <div class="subcard-desc">linkedin.com/in/emmak • github.com/emmak</div>
               </div>
             </div>
             <div class="circle-arrow">

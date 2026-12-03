@@ -6,20 +6,31 @@
   <title>Demma Alumni Mentor Profile</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-page: #f5f5f0;
-      --bg-card: #ffffff;
-      --bg-subtle: #f7f7f4;
-      --primary-green: #146c43;
-      --primary-green-hover: #0f5635;
-      --mint-bg: #d9efe3;
-      --mint-text: #146c43;
-      --text-main: #1b1f1d;
-      --text-muted: #5c635f;
-      --border-light: #e6e7e2;
-      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.035);
+      /* Demma color scheme (same as the other pages) */
+      --bg: #F4F2EE;
+      --surface: #FFFFFF;
+      --soft: #F7F6F3;
+      --ink: #1F2328;
+      --muted: #4A5058;
+      --line: #E4E1DB;
+      --accent: #17806A;
+      --accent-dark: #0F6553;
+      --mint: #C9EBDF;
+      --peach: #FFDCD1;
+      --bg-page: var(--bg);
+      --bg-card: var(--surface);
+      --bg-subtle: var(--soft);
+      --primary-green: var(--accent);
+      --primary-green-hover: var(--accent-dark);
+      --mint-bg: var(--mint);
+      --mint-text: var(--accent-dark);
+      --text-main: var(--ink);
+      --text-muted: var(--muted);
+      --border-light: var(--line);
+      --shadow-soft: 0 1px 3px rgba(31, 35, 40, 0.06);
       --radius-lg: 20px;
       --radius-md: 14px;
       --radius-pill: 999px;
@@ -32,69 +43,83 @@
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       background-color: var(--bg-page);
       color: var(--text-main);
       line-height: 1.5;
-      padding: 32px 24px 64px;
+      padding: 0 0 64px;
     }
 
-    /* Brand Header */
-    .brand-header {
-      text-align: center;
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-      margin-bottom: 24px;
-      color: var(--text-main);
-    }
-
-    .brand-header span {
-      color: var(--primary-green);
-    }
-
-    /* Top Pill Navigation */
-    .nav-wrapper {
+    /* ---------- Header: small DEMMA on the left, navigation on the right ---------- */
+    .top-header {
       display: flex;
-      justify-content: center;
-      margin-bottom: 40px;
-    }
-
-    .top-nav {
-      background: var(--bg-card);
-      padding: 6px 8px;
-      border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-soft);
-      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
       align-items: center;
-      gap: 6px;
-      border: 1px solid var(--border-light);
+      gap: 16px;
+      padding: 20px 40px 0;
     }
 
-    .top-nav a {
+    .wordmark {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      color: var(--ink);
       text-decoration: none;
-      color: var(--text-main);
+    }
+
+    .wordmark span {
+      color: var(--accent);
+    }
+
+    .wordmark:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 4px;
+      border-radius: 6px;
+    }
+
+    .main-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background-color: var(--surface);
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+    }
+
+    .nav-item {
+      padding: 10px 18px;
+      border-radius: 999px;
+      color: var(--muted);
       font-size: 14px;
-      font-weight: 500;
-      padding: 9px 20px;
-      border-radius: var(--radius-pill);
-      transition: background 0.2s, color 0.2s;
-    }
-
-    .top-nav a:hover:not(.active) {
-      background: var(--bg-subtle);
-    }
-
-    .top-nav a.active {
-      background: var(--primary-green);
-      color: #ffffff;
       font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-item:hover {
+      background-color: var(--soft);
+      color: var(--ink);
+    }
+
+    .nav-item:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Current page in the nav */
+    .nav-item[aria-current="page"] {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-weight: 700;
     }
 
     /* Main Layout Grid */
     .container {
-      max-width: 1080px;
-      margin: 0 auto;
+      max-width: 1120px;
+      margin: 40px auto 0;
+      padding: 0 40px;
       display: grid;
       grid-template-columns: 350px 1fr;
       gap: 28px;
@@ -106,7 +131,6 @@
       border-radius: var(--radius-lg);
       padding: 28px;
       box-shadow: var(--shadow-soft);
-      border: 1px solid var(--border-light);
     }
 
     /* Left Profile Sidebar */
@@ -196,7 +220,8 @@
       border-radius: var(--radius-pill);
       padding: 13px 20px;
       font-size: 14.5px;
-      font-weight: 600;
+      font-family: inherit;
+      font-weight: 700;
       cursor: pointer;
       transition: background 0.2s;
     }
@@ -346,30 +371,49 @@
       .container {
         grid-template-columns: 1fr;
       }
-      .top-nav {
-        flex-wrap: wrap;
+    }
+
+    /* Phones: DEMMA on top, nav centered underneath */
+    @media (max-width: 700px) {
+      .top-header {
+        flex-direction: column;
+        padding: 20px 20px 0;
+      }
+
+      .main-nav {
         justify-content: center;
+      }
+
+      .nav-item {
+        padding: 10px 14px;
+      }
+
+      .container {
+        padding: 0 20px;
       }
     }
   </style>
+
+  <script>
+    // This is the alumni profile. If the saved account is the other kind,
+    // show that profile instead (e.g. arriving from a shared page).
+    try {
+      if (localStorage.getItem("demma-role") === "student") location.replace("profile_page.html");
+    } catch (e) {}
+  </script>
 </head>
 <body>
 
-  <!-- Brand Title -->
-  <header class="brand-header">
-    DEMMA<span>.</span>
-  </header>
-
-  <!-- Pill Navigation adapted for Alumni Mentors -->
-  <div class="nav-wrapper">
-    <nav class="top-nav">
-      <a href="home_alumni.html">Home</a>
-      <!-- <a href="#">Mentees</a> -->
-      <a href="alumni_coffee_chat_list.html">Coffee Chats</a>
-      <a href="post.html">Post Opportunity</a>
-      <a href="alumni_profile_page.html" class="active">Profile</a>
+  <!-- Header: small DEMMA on the left, navigation on the right -->
+  <header class="top-header">
+    <a href="home_alumni.html" class="wordmark" aria-label="Demma home">DEMMA<span>.</span></a>
+    <nav class="main-nav" aria-label="Primary Navigation">
+      <a href="home_alumni.html" class="nav-item">Home</a>
+      <a href="alumni_coffee_chat_list.html" class="nav-item">Coffee Chats</a>
+      <a href="post.html" class="nav-item">Opportunity Posts</a>
+      <a href="alumni_profile_page.html" class="nav-item" aria-current="page">Profile</a>
     </nav>
-  </div>
+  </header>
 
   <!-- Main Two-Column Grid -->
   <main class="container">
@@ -383,8 +427,8 @@
         Accepting Mentees (2 Slots)
       </div>
 
-      <h1 class="profile-name">Ricky Chen</h1>
-      <p class="profile-subtitle">B.S. Computer Science • Class of 2021</p>
+      <h1 class="profile-name">Ricky</h1>
+      <p class="profile-subtitle">B.S. Computer Science • Class of 2020</p>
 
       <ul class="meta-list">
         <li class="meta-item">
@@ -393,7 +437,7 @@
             <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
           </svg>
-          <span>Senior Software Engineer at Stripe</span>
+          <span>Software Engineer at Brightline Software • 6 years</span>
         </li>
         <li class="meta-item">
           <!-- Graduation Cap Icon -->
@@ -437,15 +481,16 @@
         </div>
 
         <p class="bio-text">
-          UC CS '21 alum building distributed payment infrastructure and developer tools. Happy to help current students break into early-career SWE roles, refine technical resumes, practice system design fundamentals, and navigate internship offers.
+          Computer Science alum (Class of 2020) who builds web apps for a living at Brightline Software. I love helping students get ready for their first tech interviews, land internships, and build portfolios in software engineering, web development, and cloud / DevOps.
         </p>
 
         <div class="tags-container">
-          <span class="tag highlight">Resume &amp; Portfolio Review</span>
-          <span class="tag highlight">Mock Technical Interviews</span>
-          <span class="tag">Backend &amp; Distributed Systems</span>
-          <span class="tag">New Grad Career Advice</span>
-          <span class="tag">Referrals &amp; Recruiting</span>
+          <span class="tag highlight">Software Engineering</span>
+          <span class="tag highlight">Web Development</span>
+          <span class="tag highlight">Cloud / DevOps</span>
+          <span class="tag">Land an internship</span>
+          <span class="tag">Prepare for interviews</span>
+          <span class="tag">Build a portfolio</span>
         </div>
       </section>
 
@@ -457,23 +502,23 @@
         </div>
 
         <div class="list-stack">
-          <a href="#" class="row-item">
+          <a href="mentorship.html?with=Emma%20K." class="row-item">
             <div class="row-left">
-              <div class="row-badge circle">E</div>
+              <div class="row-badge circle">EK</div>
               <div>
-                <div class="row-title">Emilia Vance</div>
-                <div class="row-sub">B.S. CS '27 • Focus: Summer 2027 SWE Internships</div>
+                <div class="row-title">Emma K.</div>
+                <div class="row-sub">Computer Science • Junior • Focus: SWE internships &amp; interviews</div>
               </div>
             </div>
             <div class="chevron-btn">&rsaquo;</div>
           </a>
 
-          <a href="#" class="row-item">
+          <a href="mentorship.html?with=Kaiden%20C." class="row-item">
             <div class="row-left">
-              <div class="row-badge circle">M</div>
+              <div class="row-badge circle">KC</div>
               <div>
-                <div class="row-title">Marcus Rivera</div>
-                <div class="row-sub">B.S. EECS '26 • Focus: New Grad Backend Roles</div>
+                <div class="row-title">Kaiden C.</div>
+                <div class="row-sub">Graphic Design • Freshman • Focus: Front-end development</div>
               </div>
             </div>
             <div class="chevron-btn">&rsaquo;</div>
@@ -498,7 +543,7 @@
                 </svg>
               </div>
               <div>
-                <div class="row-title">Stripe Summer 2027 SWE Internship Referral</div>
+                <div class="row-title">Brightline Software Summer 2027 SWE Internship Referral</div>
                 <div class="row-sub">Opportunity Post • Open to Juniors</div>
               </div>
             </div>
@@ -515,7 +560,7 @@
               </div>
               <div>
                 <div class="row-title">Calendly &amp; LinkedIn Profile</div>
-                <div class="row-sub">calendly.com/rickychen-uc • linkedin.com/in/rickychen</div>
+                <div class="row-sub">calendly.com/ricky-brightline • linkedin.com/in/ricky-brightline</div>
               </div>
             </div>
             <div class="chevron-btn">&rsaquo;</div>

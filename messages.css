@@ -364,6 +364,23 @@
     }
 
     .chat-empty[hidden] { display: none; }
+    /* New chat with no messages yet */
+    .chat-start {
+      margin: auto;
+      max-width: 340px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 22px;
+      border-radius: 20px;
+      background: var(--surface);
+      border: 1.5px dashed var(--line);
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+    .chat-start strong { color: var(--ink); font-size: 15px; font-weight: 800; }
     .chat-empty strong { margin-bottom: 7px; color: var(--ink); font-size: 16px; }
     .chat-empty p { max-width: 290px; font-size: 13px; line-height: 1.6; }
     .message-list[hidden], .composer-wrap[hidden], .chat-header[hidden] { display: none; }

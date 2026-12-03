@@ -27,6 +27,10 @@ const POSTS = [
     body: "I'll be answering questions about the fall career fair: what to bring, how to talk to recruiters, and how to follow up after. Ask anything in the comments." },
 
   // ----- Jordan (Data Analyst): Emma's mentor at the start of the demo -----
+  // Newest, so it's the first post on Emma's home
+  { id: "post-10", mentor: "jordan", daysAgo: 0.5, when: "12 hours ago", likes: 15,
+    title: "BroncoHacks Hackathon: Data Track",
+    body: "BroncoHacks is coming up and I'm mentoring the data track this year! Comment JOIN if you'd like details on signing up or finding a team." },
   { id: "post-7", mentor: "jordan", daysAgo: 1, when: "1 day ago", likes: 9,
     title: "Data Analyst Internships at Summit Analytics",
     body: "Summit Analytics opens summer data analyst internships next month. Comment if you'd like me to look over your resume before you apply!" },

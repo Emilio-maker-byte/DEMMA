@@ -313,14 +313,25 @@
         };
       }
 
+      // Demo chats that already happened (Emma <-> Ricky/Jordan, Ricky <-> Emma/Kaiden/Sam)
+      const isDemoChat = (peer) => COFFEE_CHAT_SEED[role].includes(peer.id);
+
       function makeThread(peer) {
-        const request = createRequest(peer);
-        const seeded =
-          !isStudent && (peer.id === "emma" || peer.id === "kaiden");
+        // Demo chat: the opening message + the mentor's reply
+        if (isDemoChat(peer)) {
+          const request = createRequest(peer);
+          return {
+            peerId: peer.id,
+            messages: [request, createAlumniReply(peer, request.text)],
+            unread: !isStudent && peer.id === "kaiden",
+          };
+        }
+        // New chat. Student: empty, so you write the first message yourself.
+        // Mentor: only the student's coffee chat request, waiting for your reply.
         return {
           peerId: peer.id,
-          messages: [request, createAlumniReply(peer, request.text)],
-          unread: seeded && peer.id === "kaiden",
+          messages: !isStudent && peer.message ? [createRequest(peer)] : [],
+          unread: false,
         };
       }
 
@@ -358,6 +369,16 @@
 
       peers.forEach((peer) => {
         const key = conversationKey(peer);
+        // Clean up chats the old version made up: a new (non-demo) chat whose
+        // only messages were added automatically, not typed by anyone.
+        const old = threads[key];
+        if (old && Array.isArray(old.messages) && !isDemoChat(peer)) {
+          const auto = (m) => m.id === `request-${peer.id}` || m.id === `reply-${peer.id}`;
+          const madeUp = isStudent
+            ? old.messages.length > 0 && old.messages.every(auto)          // fake opener (+ fake reply)
+            : old.messages.some((m) => m.id === `reply-${peer.id}`) && old.messages.every(auto); // fake mentor reply
+          if (madeUp) threads[key] = makeThread(peer);
+        }
         if (
           !threads[key] ||
           !Array.isArray(threads[key].messages) ||
@@ -365,6 +386,7 @@
         ) {
           threads[key] = makeThread(peer);
         } else if (
+          isDemoChat(peer) &&
           threads[key].messages.length === 1 &&
           threads[key].messages[0].id === `request-${peer.id}`
         ) {
@@ -470,7 +492,7 @@
           descriptor.textContent = isStudent ? peer.role : peer.major;
           const preview = document.createElement("span");
           preview.className = "conversation-preview";
-          preview.textContent = last ? last.text : "";
+          preview.textContent = last ? last.text : "No messages yet. Say hi!";
           const dot = document.createElement("span");
           dot.className = "unread-dot";
           dot.hidden = !thread.unread;
@@ -488,6 +510,18 @@
         const list = $("message-list");
         list.replaceChildren();
         const thread = threads[conversationKey(peer)];
+        // Brand-new chat: nothing yet, so invite them to write first
+        if (!thread.messages.length) {
+          const start = document.createElement("div");
+          start.className = "chat-start";
+          const firstName = peer.name.split(" ")[0];
+          start.innerHTML = `<strong>Start your coffee chat with ${firstName.replace(/[&<>"']/g, "")}</strong>
+            <span>Introduce yourself and share what you'd love to learn about. ${firstName.replace(/[&<>"']/g, "")} will reply here.</span>`;
+          list.append(start);
+          $("message-input").placeholder = `Say hi to ${firstName}...`;
+          return;
+        }
+        $("message-input").placeholder = "Write a message...";
         // Your latest message gets a status: "Sent", or "Seen" once they reply
         const lastMine = thread.messages.map((m) => m.sender === role).lastIndexOf(true);
         thread.messages.forEach((message, index) => {
@@ -562,7 +596,7 @@
         if (matched) {
           addMessage(peer, "mentor", matched);
           renderConversations();
-          if (activeId === peer.id) renderMessages(peer);
+          if (activeId === peer.id) { renderMessages(peer); updateMentorshipButton(peer); }
           return;
         }
         const replies = [
@@ -576,7 +610,7 @@
         const reply = replies[(sentCount - 1) % replies.length];
         addMessage(peer, isStudent ? "mentor" : "student", reply);
         renderConversations();
-        if (activeId === peer.id) renderMessages(peer);
+        if (activeId === peer.id) { renderMessages(peer); updateMentorshipButton(peer); }
       }
 
       // ----- Request mentorship (after a coffee chat) -----
@@ -595,8 +629,10 @@
         const btn = $("mentorship-btn");
         btn.dataset.state = state;
         btn.textContent = MENTORSHIP_LABELS[state];
-        // Mentors don't send requests: only show the button once a student has asked
-        btn.hidden = !isStudent && state === "none";
+        // Mentors don't send requests: only show the button once a student has asked.
+        // Students: only after a real coffee chat (the mentor has written back).
+        const chatted = threads[conversationKey(peer)].messages.some((m) => m.sender === "mentor");
+        btn.hidden = isStudent ? state === "none" && !chatted : state === "none";
       }
 
       $("mentorship-btn").addEventListener("click", () => {

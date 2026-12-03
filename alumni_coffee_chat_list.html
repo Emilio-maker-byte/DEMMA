@@ -204,10 +204,7 @@
       transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.15s ease;
     }
 
-    .request-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 24px rgba(31, 35, 40, 0.08);
-    }
+    /* The card itself isn't clickable (only its buttons are), so it doesn't lift */
 
 
     /* Round avatar with the student's initials */
@@ -279,6 +276,81 @@
       color: var(--muted);
     }
 
+    /* Light blue "New" pill (same blue as the rest of the app, #D6E3FF) */
+    .new-pill {
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: #D6E3FF;
+      color: #24427A;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .new-pill[hidden] {
+      display: none;
+    }
+
+    /* Two labeled actions under the preview: View profile + Message */
+    .card-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .action-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .action-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Secondary: white with a thin border */
+    .action-btn.profile {
+      border: 1.5px solid var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .action-btn.profile:hover {
+      border-color: var(--accent);
+    }
+
+    .action-btn.profile svg {
+      color: var(--accent);
+    }
+
+    /* Main: solid green */
+    .action-btn.message {
+      border: 1.5px solid var(--accent);
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .action-btn.message:hover {
+      border-color: var(--accent-dark);
+      background-color: var(--accent-dark);
+    }
+
     /* Glance at their message: speech bubble, two lines max */
     .blurb {
       margin-top: 10px;
@@ -296,37 +368,6 @@
       display: block;
       max-height: 3em; /* 2 lines x 1.5 line height */
       overflow: hidden;
-    }
-
-    /* Round "view profile" button */
-    .profile-btn {
-      width: 46px;
-      height: 46px;
-      flex-shrink: 0;
-      align-self: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 50%;
-      background-color: var(--accent);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(23, 128, 106, 0.22);
-      transition: background-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .profile-btn:hover {
-      background-color: var(--accent-dark);
-      transform: scale(1.06);
-    }
-
-    .profile-btn:focus-visible {
-      outline: 3px solid var(--ink);
-      outline-offset: 3px;
-    }
-
-    .profile-btn svg {
-      width: 22px;
-      height: 22px;
     }
 
     /* Nothing in this tab */
@@ -390,7 +431,7 @@
         <a href="home_alumni.html" class="nav-item">Home</a>
         <a href="alumni_coffee_chat_list.html" class="nav-item" aria-current="page">Coffee Chats</a>
         <a href="post.html" class="nav-item">Opportunity Posts</a>
-        <a href="alumni_profile_page.html" class="nav-item">Profile</a>
+        <a href="mentor_profile_page.html" class="nav-item">Profile</a>
       </nav>
     </header>
 
@@ -420,15 +461,22 @@
   </div>
 
   <script src="students_data.js"></script>
+  <script src="mentorship_requests.js"></script>
   <script>
-    const PROFILE_LINK = id => `alumni_student_profile.html?id=${encodeURIComponent(id)}`;
+    const PROFILE_LINK = id => `student_profile.html?id=${encodeURIComponent(id)}`;
+    const CHAT_LINK = id => `messages.html?role=mentor&id=${encodeURIComponent(id)}`;
 
     const esc = str => String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
     const list = document.getElementById("request-list");
     const countEl = document.getElementById("list-count");
     function render() {
-      countEl.textContent = `${STUDENTS.length} request${STUDENTS.length === 1 ? "" : "s"}`;
+      // Students Ricky already messaged (same list as Messages)
+      const messaged = new Set(coffeeChatPeople("mentor").map(p => p.id));
+      const replied = STUDENTS.filter(s => messaged.has(s.id)).length;
+      const fresh = new Set(newRequestIds()); // not opened or messaged yet
+      countEl.textContent = `${STUDENTS.length} request${STUDENTS.length === 1 ? "" : "s"}`
+        + (fresh.size ? ` · ${fresh.size} new` : "") + ` · ${replied} messaged`;
 
       if (!STUDENTS.length) {
         list.innerHTML = `<li class="empty">No coffee chat requests right now.</li>`;
@@ -436,27 +484,40 @@
       }
 
       list.innerHTML = STUDENTS.map(s => {
+        const done = messaged.has(s.id);
         return `
-          <li class="request-card">
+          <li class="request-card${done ? " messaged" : ""}">
             <span class="avatar" style="background-color:${esc(s.tint)}" aria-hidden="true">${esc(s.initials)}</span>
             <div class="request-info">
               <div class="name-row">
                 <span class="student-name">${esc(s.name)}</span>
+                ${fresh.has(s.id) ? '<span class="new-pill">New</span>' : ""}
+                ${done ? '<span class="badge chat">✓ Messaged</span>' : ""}
                 <span class="sent">${esc(s.sent)}</span>
               </div>
               <span class="student-detail">${esc(s.major)} · ${esc(s.year)}</span>
               <p class="blurb"><span class="blurb-text" data-full="${esc(s.message)}">${esc(s.message)}</span></p>
+              <div class="card-actions">
+                <a class="action-btn profile" href="${PROFILE_LINK(s.id)}" aria-label="View ${esc(s.name)}'s profile">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"></path></svg>
+                  View profile
+                </a>
+                <a class="action-btn message" href="${CHAT_LINK(s.id)}" data-id="${esc(s.id)}" aria-label="Message ${esc(s.name)}">
+                  Message
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+                </a>
+              </div>
             </div>
-            <a class="profile-btn" href="${PROFILE_LINK(s.id)}" aria-label="View ${esc(s.name)}'s profile" title="View profile">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="8" r="3.5"></circle>
-                <path d="M5 20c1.2-3.6 3.8-5.5 7-5.5s5.8 1.9 7 5.5"></path>
-              </svg>
-            </a>
           </li>`;
       }).join("");
       fitBlurbs();
     }
+
+    // Opening a chat counts as seeing the request (no more "New")
+    list.addEventListener("click", e => {
+      const link = e.target.closest(".action-btn.message");
+      if (link) markRequestSeen(link.dataset.id);
+    });
 
     // Shorten each preview to whole words + "..." until it fits in two lines
     function fitBlurbs() {

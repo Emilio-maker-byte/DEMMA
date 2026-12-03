@@ -181,19 +181,31 @@
       color: var(--muted);
     }
 
+    /* The whole card is one link to the chat */
     .mentor-card {
       display: flex;
       align-items: center;
       gap: 16px;
       padding: 20px 22px;
       border-radius: 24px;
+      color: inherit;
+      text-decoration: none;
       background-color: var(--surface);
       box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
       transition: transform 0.15s ease, box-shadow 0.15s ease;
     }
 
+    .mentor-card:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 3px;
+    }
+
+    .mentor-card:hover .next-btn {
+      background-color: var(--accent-dark);
+    }
+
     /* Card opened from the chat button on mentor_swipe.html */
-    .mentor-card:target {
+    :target > .mentor-card {
       box-shadow: 0 0 0 2.5px var(--accent), 0 10px 24px rgba(23, 128, 106, 0.15);
       scroll-margin-top: 24px;
     }
@@ -464,7 +476,8 @@
 
     function cardHTML(m) {
       return `
-        <li class="mentor-card" id="mentor-${esc(m.id)}">
+        <li id="mentor-${esc(m.id)}">
+          <a class="mentor-card" href="${nextLink(m)}" aria-label="Open chat with ${esc(m.name)}">
           ${AVATAR}
           <div class="mentor-info">
             <span class="mentor-name">${esc(m.name)}</span>
@@ -472,7 +485,8 @@
             <span class="mentor-company">${BUILDING}${esc(m.company)} · ${m.years} year${m.years === 1 ? "" : "s"}</span>
             <div class="tag-row">${m.careers.map(c => `<span class="tag">${esc(c)}</span>`).join("")}</div>
           </div>
-          <a href="${nextLink(m)}" class="next-btn" aria-label="Continue with ${esc(m.name)}">${CHEVRON}</a>
+          <span class="next-btn" aria-hidden="true">${CHEVRON}</span>
+          </a>
         </li>`;
     }
 

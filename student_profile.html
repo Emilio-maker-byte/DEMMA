@@ -522,7 +522,7 @@
         <a href="home_alumni.html" class="nav-item">Home</a>
         <a href="alumni_coffee_chat_list.html" class="nav-item" aria-current="page">Coffee Chats</a>
         <a href="post.html" class="nav-item">Opportunity Posts</a>
-        <a href="alumni_profile_page.html" class="nav-item">Profile</a>
+        <a href="mentor_profile_page.html" class="nav-item">Profile</a>
       </nav>
     </header>
 
@@ -598,13 +598,14 @@
 
 
   <script src="students_data.js"></script>
+  <script src="mentorship_requests.js"></script>
   <script>
     const CHAT_LINK = id => `messages.html?role=mentor&id=${encodeURIComponent(id)}`; // role=mentor: open Messages as the alumni
 
     const $ = id => document.getElementById(id);
     const firstName = s => s.name.split(" ")[0];
 
-    // Which student? alumni_student_profile.html?id=emma (defaults to the first one)
+    // Which student? student_profile.html?id=emma (defaults to the first one)
     let index = Math.max(0, STUDENTS.findIndex(s => s.id === new URLSearchParams(location.search).get("id")));
     let choices = loadRequestChoices();
 
@@ -650,6 +651,7 @@
       tags($("interests"), s.interests);
 
 
+      markRequestSeen(s.id); // opened: no longer "New" on Coffee Chats
       renderPeople();
       history.replaceState(null, "", `?id=${encodeURIComponent(s.id)}`);
     }

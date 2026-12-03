@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Demma Alumni Post</title>
+  <title>Demma Opportunity Posts</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
@@ -257,6 +257,8 @@
     .content:has(#post-2:target, #post-2 :target) .post-link[href="#post-2"],
     .content:has(#post-3:target, #post-3 :target) .post-link[href="#post-3"],
     .content:has(#post-4:target, #post-4 :target) .post-link[href="#post-4"],
+    .content:has(#post-5:target, #post-5 :target) .post-link[href="#post-5"],
+    .content:has(#post-6:target, #post-6 :target) .post-link[href="#post-6"],
     .content:not(:has(:target)) .post-link[href="#post-1"]
     {
       background-color: #F3FAF8;
@@ -298,6 +300,61 @@
       margin-top: -12px;
       background: linear-gradient(to bottom, rgba(244, 242, 238, 0), var(--bg));
       pointer-events: none;
+    }
+
+    /* Only fade the bottom when there are more posts below */
+    .post-list:not(.has-more)::after {
+      display: none;
+    }
+
+    /* "6 posts · newest first" under the title */
+    .title-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .post-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--faint);
+    }
+
+    /* "Scroll for older posts" cue under the list */
+    .scroll-hint {
+      align-self: center;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 10px;
+      padding: 7px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--surface);
+      color: var(--accent-dark);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .scroll-hint[hidden] {
+      display: none;
+    }
+
+    .scroll-hint:hover {
+      border-color: var(--accent);
+    }
+
+    .scroll-hint:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .scroll-hint svg {
+      width: 14px;
+      height: 14px;
     }
 
     /* ---------- Right: selected post + comments ---------- */
@@ -519,21 +576,76 @@
       color: var(--faint);
     }
 
-    /* Simulated "after posting": your comment shows up */
-    .new-comment {
+    .no-comments[hidden] {
       display: none;
     }
 
-    .new-comment:target {
-      display: flex;
-    }
-
-    .new-comment .comment-text {
+    /* Your own comment: mint bubble + a Delete link */
+    .comment-item.mine .comment-text {
       background-color: var(--mint);
     }
 
-    .post-detail:has(.new-comment:target) .no-comments {
-      display: none;
+    /* Ricky's own comment on his post: green "R" */
+    .comment-item.by-mentor span.comment-avatar {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .comment-delete {
+      align-self: flex-start;
+      margin-top: 4px;
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .comment-delete:hover {
+      color: #A33A1F;
+    }
+
+    .comment-delete:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Empty comment box */
+    .composer input[data-invalid] {
+      border-color: #A33A1F;
+    }
+
+    /* Initials avatar for students (color from students_data.js) */
+    span.comment-avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Ricky's reply, tucked under the comment it answers */
+    .comment-item.mentor-reply {
+      margin-left: 46px;
+    }
+
+    .comment-item.mentor-reply span.comment-avatar {
+      background-color: var(--accent);
+      color: #FFFFFF;
+    }
+
+    .comment-item.mentor-reply .comment-text {
+      background-color: #EAF6F1;
+    }
+
+    .comment-time {
+      font-weight: 500;
+      color: var(--muted);
     }
 
     .just-now {
@@ -655,7 +767,7 @@
         <a href="coffee_filtered_page.html" class="nav-item" id="nav-find" hidden>Find Mentor</a>
         <a href="alumni_coffee_chat_list.html" class="nav-item" id="nav-coffee">Coffee Chats</a>
         <a href="post.html" class="nav-item" aria-current="page">Opportunity Posts</a>
-        <a href="alumni_profile_page.html" class="nav-item" id="nav-profile">Profile</a>
+        <a href="mentor_profile_page.html" class="nav-item" id="nav-profile">Profile</a>
       </nav>
     </header>
 
@@ -669,7 +781,10 @@
                 <polyline points="15 18 9 12 15 6"></polyline>
               </svg>
             </a>
-            <h1>Posts from Ricky</h1>
+            <div class="title-text">
+              <h1>Posts from Ricky</h1>
+              <p class="post-count" id="post-count">6 posts &middot; newest first</p>
+            </div>
           </div>
 
           <nav class="post-list" aria-label="Posts from Ricky">
@@ -712,7 +827,33 @@
               </span>
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
             </a>
+
+            <!-- LinkedIn Profile Tips -->
+            <a href="#post-5" class="post-link">
+              <span class="post-link-text">
+                <span class="post-link-title">LinkedIn Profile Tips</span>
+                <span class="post-link-snippet">A few quick LinkedIn tips: use a clear headshot, write a...</span>
+                <span class="post-link-date">3 weeks ago</span>
+              </span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
+
+            <!-- Career Fair Prep Q&amp;A -->
+            <a href="#post-6" class="post-link">
+              <span class="post-link-text">
+                <span class="post-link-title">Career Fair Prep Q&amp;A</span>
+                <span class="post-link-snippet">I'll be answering questions about the fall career fair: what...</span>
+                <span class="post-link-date">1 month ago</span>
+              </span>
+              <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </a>
           </nav>
+
+          <!-- Shown only when the list has more posts below -->
+          <button type="button" class="scroll-hint" id="scroll-hint" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            Scroll for older posts
+          </button>
         </div>
       </div>
 
@@ -748,31 +889,9 @@
           <div class="comments-panel">
             <h3 class="comments-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg> Comments</h3>
             <div class="comment-list">
-              <div class="comment-item">
-                <svg class="comment-avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>
-                <div class="comment-text">
-                  <span class="comment-name">Sam C.</span>
-                  <span>JOIN! This sounds awesome.</span>
-                </div>
-              </div>
-
-              <div class="comment-item">
-                <svg class="comment-avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>
-                <div class="comment-text">
-                  <span class="comment-name">Ryan G.</span>
-                  <span>JOIN. Do we need a full team to sign up?</span>
-                </div>
-              </div>
-              <!-- Simulated: appears after pressing Post -->
-              <div class="comment-item new-comment" id="post-1-commented">
-                <svg class="comment-avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>
-                <div class="comment-text">
-                  <span class="comment-name">You <span class="just-now">&middot; Just now</span></span>
-                  <span>JOIN! I'd love more details about the hackathon.</span>
-                </div>
-              </div>
+              <!-- Student comments are added here from post_comments.js -->
             </div>
-            <form class="composer" action="#post-1-commented" method="get">
+            <form class="composer" action="#post-1" method="get" data-post="post-1">
               <input type="text" name="comment" placeholder="Add a comment..." aria-label="Write a comment on BroncoHacks Hackathon" />
               <button type="submit" class="pill-btn">Post</button>
             </form>
@@ -809,23 +928,9 @@
           <div class="comments-panel">
             <h3 class="comments-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg> Comments</h3>
             <div class="comment-list">
-              <div class="comment-item">
-                <svg class="comment-avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>
-                <div class="comment-text">
-                  <span class="comment-name">Lorelai G.</span>
-                  <span>Can we join virtually if we can't make it in person?</span>
-                </div>
-              </div>
-              <!-- Simulated: appears after pressing Post -->
-              <div class="comment-item new-comment" id="post-2-commented">
-                <svg class="comment-avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>
-                <div class="comment-text">
-                  <span class="comment-name">You <span class="just-now">&middot; Just now</span></span>
-                  <span>I'll be there. Thanks for hosting this!</span>
-                </div>
-              </div>
+              <!-- Student comments are added here from post_comments.js -->
             </div>
-            <form class="composer" action="#post-2-commented" method="get">
+            <form class="composer" action="#post-2" method="get" data-post="post-2">
               <input type="text" name="comment" placeholder="Add a comment..." aria-label="Write a comment on Resume Review Workshop" />
               <button type="submit" class="pill-btn">Post</button>
             </form>
@@ -877,16 +982,8 @@
                   <span>Is this open to sophomores too?</span>
                 </div>
               </div>
-              <!-- Simulated: appears after pressing Post -->
-              <div class="comment-item new-comment" id="post-3-commented">
-                <svg class="comment-avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>
-                <div class="comment-text">
-                  <span class="comment-name">You <span class="just-now">&middot; Just now</span></span>
-                  <span>This is a great opportunity, thank you for sharing!</span>
-                </div>
-              </div>
             </div>
-            <form class="composer" action="#post-3-commented" method="get">
+            <form class="composer" action="#post-3" method="get" data-post="post-3">
               <input type="text" name="comment" placeholder="Add a comment..." aria-label="Write a comment on Summer Internship Referrals" />
               <button type="submit" class="pill-btn">Post</button>
             </form>
@@ -924,17 +1021,86 @@
             <h3 class="comments-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg> Comments</h3>
             <div class="comment-list">
               <p class="no-comments">No comments yet. Be the first!</p>
-              <!-- Simulated: appears after pressing Post -->
-              <div class="comment-item new-comment" id="post-4-commented">
-                <svg class="comment-avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>
-                <div class="comment-text">
-                  <span class="comment-name">You <span class="just-now">&middot; Just now</span></span>
-                  <span>Signed up! Excited to practice before the career fair.</span>
-                </div>
+            </div>
+            <form class="composer" action="#post-4" method="get" data-post="post-4">
+              <input type="text" name="comment" placeholder="Add a comment..." aria-label="Write a comment on Mock Interview Night" />
+              <button type="submit" class="pill-btn">Post</button>
+            </form>
+          </div>
+        </section>
+        <!-- LinkedIn Profile Tips (shown when #post-5 is selected) -->
+        <section class="post-detail" id="post-5">
+          <article class="post-card">
+            <div class="author-row">
+              <svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>
+              <div class="author-info">
+                <span class="author-name">Ricky</span>
+                <span class="author-role">Alumni Mentor &middot; 3 weeks ago</span>
               </div>
             </div>
-            <form class="composer" action="#post-4-commented" method="get">
-              <input type="text" name="comment" placeholder="Add a comment..." aria-label="Write a comment on Mock Interview Night" />
+            <h2 class="post-title">LinkedIn Profile Tips</h2>
+            <p class="post-body">A few quick LinkedIn tips: use a clear headshot, write a headline that says what you want to do next, and pin one project you're proud of. Drop your questions below!</p>
+            <div class="action-row">
+              <div class="like-group">
+                <label class="icon-btn">
+                  <input type="checkbox" name="like-5" aria-label="Like LinkedIn Profile Tips" />
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </label>
+                <span>14 likes</span>
+              </div>
+              <label class="icon-btn">
+                <input type="checkbox" name="bookmark-5" aria-label="Bookmark LinkedIn Profile Tips" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+              </label>
+            </div>
+          </article>
+
+          <div class="comments-panel">
+            <h3 class="comments-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg> Comments</h3>
+            <div class="comment-list">
+              <p class="no-comments">No comments yet. Be the first!</p>
+            </div>
+            <form class="composer" action="#post-5" method="get" data-post="post-5">
+              <input type="text" name="comment" placeholder="Add a comment..." aria-label="Write a comment on LinkedIn Profile Tips" />
+              <button type="submit" class="pill-btn">Post</button>
+            </form>
+          </div>
+        </section>
+
+        <!-- Career Fair Prep Q&amp;A (shown when #post-6 is selected) -->
+        <section class="post-detail" id="post-6">
+          <article class="post-card">
+            <div class="author-row">
+              <svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>
+              <div class="author-info">
+                <span class="author-name">Ricky</span>
+                <span class="author-role">Alumni Mentor &middot; 1 month ago</span>
+              </div>
+            </div>
+            <h2 class="post-title">Career Fair Prep Q&amp;A</h2>
+            <p class="post-body">I'll be answering questions about the fall career fair: what to bring, how to talk to recruiters, and how to follow up after. Ask anything in the comments.</p>
+            <div class="action-row">
+              <div class="like-group">
+                <label class="icon-btn">
+                  <input type="checkbox" name="like-6" aria-label="Like Career Fair Prep Q&amp;A" />
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>
+                </label>
+                <span>18 likes</span>
+              </div>
+              <label class="icon-btn">
+                <input type="checkbox" name="bookmark-6" aria-label="Bookmark Career Fair Prep Q&amp;A" />
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+              </label>
+            </div>
+          </article>
+
+          <div class="comments-panel">
+            <h3 class="comments-heading"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg> Comments</h3>
+            <div class="comment-list">
+              <p class="no-comments">No comments yet. Be the first!</p>
+            </div>
+            <form class="composer" action="#post-6" method="get" data-post="post-6">
+              <input type="text" name="comment" placeholder="Add a comment..." aria-label="Write a comment on Career Fair Prep Q&amp;A" />
               <button type="submit" class="pill-btn">Post</button>
             </form>
           </div>
@@ -943,6 +1109,115 @@
     </main>
 
   </div>
+  <script src="students_data.js"></script>
+  <script src="post_comments.js"></script>
+  <script>
+    // ----- Comments: demo ones, the ones you type, and Ricky's replies -----
+    // Same data as home_alumni.html (post_comments.js), so a comment Emma
+    // posts here shows up on Ricky's home too.
+    (function () {
+      const esc = str => String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      let me = "mentor";
+      try { me = localStorage.getItem("demma-role") === "student" ? "student" : "mentor"; } catch (e) {}
+
+      function bubble(cls, avatarHTML, name, time, text, deleteId) {
+        return `
+          <div class="comment-item live ${cls}">
+            ${avatarHTML}
+            <div class="comment-text">
+              <span class="comment-name">${esc(name)} <span class="comment-time">&middot; ${esc(time)}</span></span>
+              <span>${esc(text)}</span>
+              ${deleteId ? `<button type="button" class="comment-delete" data-delete="${esc(deleteId)}">Delete</button>` : ""}
+            </div>
+          </div>`;
+      }
+      const R = '<span class="comment-avatar" aria-hidden="true">R</span>';
+
+      function renderPost(postId) {
+        const list = document.querySelector(`#${postId} .comment-list`);
+        if (!list) return;
+        const answers = loadPostAnswers();
+
+        // Student comments (demo + typed) and Ricky's own comments, by time
+        const items = commentsFor(postId).map(c => ({ kind: "student", c, hoursAgo: c.hoursAgo }))
+          .concat(loadMyComments().filter(c => c.post === postId && c.role === "mentor")
+            .map(c => ({ kind: "mentor", c, hoursAgo: (Date.now() - new Date(c.at)) / 3600000 })))
+          .sort((a, b) => b.hoursAgo - a.hoursAgo);
+
+        const html = items.map(({ kind, c }) => {
+          if (kind === "mentor") {
+            return bubble("by-mentor" + (me === "mentor" ? " mine" : ""), R, "Ricky · Mentor", timeAgo(c.at), c.text, me === "mentor" ? c.id : "");
+          }
+          const who = commentAuthor(c);
+          const yours = c.mine && me === "student";
+          const avatar = `<span class="comment-avatar" style="background-color:${esc(who.tint)}" aria-hidden="true">${esc(who.initials)}</span>`;
+          const replies = (answers[c.id] || []).map(text => bubble("mentor-reply", R, "Ricky", "Mentor", text, "")).join("");
+          return bubble(yours ? "mine" : "", avatar, yours ? "You" : who.name, c.sent, c.text, yours ? c.id : "") + replies;
+        }).join("");
+
+        list.querySelectorAll(".live").forEach(el => el.remove());
+        list.insertAdjacentHTML("beforeend", html);
+        const empty = list.querySelector(".no-comments");
+        if (empty) empty.hidden = list.querySelectorAll(".comment-item").length > 0;
+      }
+
+      Object.keys(POST_TITLES).forEach(renderPost);
+
+      // Post a comment: save it, then redraw that post's comments
+      document.querySelectorAll(".composer[data-post]").forEach(form => {
+        const input = form.querySelector("input");
+        input.addEventListener("input", () => input.removeAttribute("data-invalid"));
+        form.addEventListener("submit", e => {
+          e.preventDefault(); // stay on this post
+          const text = input.value.trim();
+          if (!text) {
+            input.setAttribute("data-invalid", "");
+            input.placeholder = "Type a comment first...";
+            input.focus();
+            return;
+          }
+          const mine = loadMyComments();
+          mine.push({ id: "my-" + Date.now(), post: form.dataset.post, role: me, text, at: new Date().toISOString() });
+          saveMyComments(mine);
+          input.value = "";
+          input.placeholder = "Add a comment...";
+          renderPost(form.dataset.post);
+          const list = form.closest(".comments-panel").querySelector(".comment-list");
+          list.scrollTop = list.scrollHeight;
+        });
+      });
+
+      // Delete one of your own comments
+      document.addEventListener("click", e => {
+        const btn = e.target.closest(".comment-delete");
+        if (!btn) return;
+        const postId = btn.closest(".post-detail").id;
+        saveMyComments(loadMyComments().filter(c => c.id !== btn.dataset.delete));
+        renderPost(postId);
+      });
+    })();
+  </script>
+  <script>
+    // ----- Post count + "Scroll for older posts" cue -----
+    (function () {
+      const list = document.querySelector(".post-list");
+      const hint = document.getElementById("scroll-hint");
+      const total = list.querySelectorAll(".post-link").length;
+      document.getElementById("post-count").textContent =
+        `${total} post${total === 1 ? "" : "s"} \u00b7 newest first`;
+
+      // More below? Show the fade + button. Hide them at the bottom.
+      function update() {
+        const more = list.scrollHeight - list.scrollTop - list.clientHeight > 8;
+        list.classList.toggle("has-more", more);
+        hint.hidden = !more;
+      }
+      hint.addEventListener("click", () => list.scrollBy({ top: list.clientHeight * 0.8, behavior: "smooth" }));
+      list.addEventListener("scroll", update);
+      window.addEventListener("resize", update);
+      update();
+    })();
+  </script>
   <script>
     // post.html is shared by students and alumni. The home page they came from
     // saved "demma-role", so point Home / Back / Coffee Chats to their side.

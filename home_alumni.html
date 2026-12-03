@@ -272,6 +272,15 @@
       outline-offset: 3px;
     }
 
+    /* Small gray line under a card's title */
+    .card-sub {
+      display: block;
+      margin-top: 3px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--muted);
+    }
+
     .card-text {
       font-weight: 700;
     }
@@ -337,7 +346,7 @@
       font-weight: 700;
     }
 
-    /* Boxed Section (Post from Your Mentor) */
+    /* Boxed Section (Replies to Your Posts) */
     .section-box {
       padding: 20px;
       border-radius: 24px;
@@ -365,6 +374,181 @@
       text-decoration: underline;
     }
 
+    /* ----- Replies to Your Posts ----- */
+    /* "4 new": light blue, same as every other "new" in the app */
+    .new-count {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: #D6E3FF;
+      color: #24427A;
+      font-size: 12px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .new-count[hidden] {
+      display: none;
+    }
+
+    .reply-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 14px;
+      list-style: none;
+    }
+
+    .reply-item {
+      padding: 16px;
+      border-radius: 18px;
+      background-color: var(--soft);
+    }
+
+    .reply-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .reply-avatar {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .reply-who {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .reply-who small {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .reply-who a {
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    .reply-who a:hover {
+      text-decoration: underline;
+    }
+
+    .reply-time {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .reply-text {
+      margin: 10px 0 0 46px;
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--ink);
+    }
+
+    /* Your answers, in a mint bubble under the student's comment */
+    .my-answer {
+      margin: 10px 0 0 46px;
+      padding: 10px 14px;
+      border-radius: 4px 16px 16px 16px;
+      background-color: var(--mint);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .my-answer strong {
+      display: block;
+      font-size: 12px;
+      color: var(--accent-dark);
+    }
+
+    .reply-actions {
+      margin: 10px 0 0 46px;
+    }
+
+    .reply-toggle {
+      padding: 7px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .reply-toggle:hover {
+      border-color: var(--accent);
+    }
+
+    .reply-form {
+      display: flex;
+      gap: 8px;
+      margin: 10px 0 0 46px;
+    }
+
+    .reply-form[hidden] {
+      display: none;
+    }
+
+    .reply-form textarea {
+      flex: 1;
+      min-height: 44px;
+      padding: 10px 12px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      resize: vertical;
+    }
+
+    .reply-form textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(23, 128, 106, 0.18);
+    }
+
+    .reply-send {
+      align-self: flex-end;
+      padding: 10px 18px;
+      border: none;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reply-send:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .reply-toggle:focus-visible,
+    .reply-send:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
     /* On phones, stack banner above cards (kept last so it wins) */
     @media (max-width: 760px) {
       .content {
@@ -383,6 +567,79 @@
         font-size: 14px;
       }
     }
+    /* ---------- "Mentorship ended" notices (see mentorship_end.js) ---------- */
+    /* Same width as the cards below, with the same 16px space between
+       each notice and the Reminder / My Mentorship cards */
+    .end-notices {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 440px;
+      margin: 0 auto 16px;
+    }
+
+    .end-notices[hidden] {
+      display: none;
+    }
+
+    .end-notice {
+      padding: 16px 18px;
+      border-radius: 20px;
+      background-color: #FFF6F2;
+      box-shadow: 0 0 0 2px var(--peach);
+    }
+
+    .end-notice-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .end-notice-text {
+      margin-top: 2px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .end-notice-reason {
+      margin-top: 8px;
+      padding: 10px 14px;
+      border-radius: 4px 16px 16px 16px;
+      background-color: var(--surface);
+      font-size: 14px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .end-notice-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 10px;
+    }
+
+    .end-notice-actions a,
+    .end-notice-actions button {
+      padding: 0;
+      border: none;
+      background: none;
+      color: #A33A1F;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .end-notice-actions button {
+      color: var(--muted);
+    }
+
+    .end-notice-actions a:focus-visible,
+    .end-notice-actions button:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
   </style>
 </head>
 <body>
@@ -394,7 +651,7 @@
         <a href="home_alumni.html" class="nav-item" aria-current="page">Home</a>
         <a href="alumni_coffee_chat_list.html" class="nav-item">Coffee Chats</a>
         <a href="post.html" class="nav-item">Opportunity Posts</a>
-        <a href="alumni_profile_page.html" class="nav-item">Profile</a>
+        <a href="mentor_profile_page.html" class="nav-item">Profile</a>
       </nav>
     </header>
 
@@ -406,6 +663,9 @@
           <div class="welcome-card">
             Find your mentee today with a simple <span>coffee chat!</span>
           </div>
+
+          <!-- "Mentorship ended" notices for both people (mentorship_end.js) -->
+          <div class="end-notices" id="end-notices" data-side="mentor" aria-live="polite" hidden></div>
 
           <!-- Reminder Card -->
           <div class="reminder-card">
@@ -422,7 +682,7 @@
           </div>
 
           <!-- Mentorship Card (clickable) -->
-          <a href="mentorship.html" class="reminder-card mentorship-card">
+          <a href="my_mentees.html" class="reminder-card mentorship-card">
             <span class="reminder-icon mentorship-icon">
               <!-- Handshake / two people icon -->
               <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -434,7 +694,7 @@
             </span>
             <div>
               <h3>My Mentorship</h3>
-              <p>See your mentee and schedule your next talk.</p>
+              <p>See your mentees and pick one to open your mentorship.</p>
             </div>
             <span class="chevron-wrap">
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -464,7 +724,7 @@
 
             <div class="action-list">
               <a href="alumni_coffee_chat_list.html" class="action-card">
-                <span class="card-text">Coffee Chat with a Future Mentee</span>
+                <span class="card-text">See Coffee Chat Requests <span class="new-count" id="chat-new-count" hidden></span><span class="card-sub">Students who'd like to chat with you</span></span>
                 <span class="chevron-wrap">
                   <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6"></polyline>
@@ -473,7 +733,7 @@
               </a>
 
               <a href="match.html?role=mentor" class="action-card">
-                <span class="card-text">Ready to Establish a NEW Mentorship</span>
+                <span class="card-text">Make Your Mentorship Official<span class="card-sub">Approve or decline requests from students you've chatted with</span></span>
                 <span class="chevron-wrap">
                   <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6"></polyline>
@@ -483,53 +743,23 @@
             </div>
           </section>
 
+          <!-- Replies to Your Posts: the most recent student comment
+               (from post_comments.js, the same comments as post.html) -->
           <section class="section-box">
             <div class="section-header">
               <h2 class="section-title">
-                Post from Your Mentor
+                Replies to Your Posts
                 <svg class="title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <rect x="4" y="3" width="16" height="18" rx="2"></rect>
-                  <line x1="8" y1="8" x2="16" y2="8"></line>
-                  <line x1="8" y1="12" x2="16" y2="12"></line>
-                  <line x1="8" y1="16" x2="13" y2="16"></line>
+                  <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.9A8 8 0 1 1 21 12z"></path>
                 </svg>
               </h2>
+              <span class="new-count" id="new-count" hidden></span>
             </div>
 
-            <div class="action-list">
-              <a href="post.html#post-1" class="action-card post-card">
-                <div class="post-body">
-                  <div class="post-author">
-                    <span class="avatar" aria-hidden="true">R</span>
-                    <span>Ricky</span>
-                  </div>
-                  <span class="post-title">Hackathon Opportunity</span>
-                </div>
-                <span class="chevron-wrap">
-                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </span>
-              </a>
-
-              <a href="post.html#post-2" class="action-card post-card">
-                <div class="post-body">
-                  <div class="post-author">
-                    <span class="avatar" aria-hidden="true">R</span>
-                    <span>Ricky</span>
-                  </div>
-                  <span class="post-title">Resume Review Workshop</span>
-                </div>
-                <span class="chevron-wrap">
-                  <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                  </svg>
-                </span>
-              </a>
-            </div>
+            <ul class="reply-list" id="reply-list"></ul>
 
             <a href="post.html" class="see-all">
-              See all
+              See all comments
               <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="9 18 15 12 9 6"></polyline>
               </svg>
@@ -539,10 +769,91 @@
       </div>
     </main>
   </div>
+  <script src="students_data.js"></script>
+  <script src="post_comments.js"></script>
   <script>
+    // ----- Replies to Your Posts: the most recent student comment -----
+    // Comments come from post_comments.js (the same ones shown on post.html),
+    // and your reply shows up under the comment on post.html too.
+    const esc = str => String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    let answers = loadPostAnswers();
+    const replyList = document.getElementById("reply-list");
+
+    function renderReplies() {
+      const c = mostRecentComment();
+      const st = commentAuthor(c);
+      const postLink = `post.html#${c.post}`;
+      const mine = (answers[c.id] || []).map(a => `<p class="my-answer"><strong>You replied</strong>${esc(a)}</p>`).join("");
+      replyList.innerHTML = `
+        <li class="reply-item" data-id="${c.id}">
+          <div class="reply-head">
+            <span class="reply-avatar" style="background-color:${esc(st.tint)}" aria-hidden="true">${esc(st.initials)}</span>
+            <span class="reply-who">${esc(st.name)}<small>on <a href="${postLink}">${esc(POST_TITLES[c.post])}</a></small></span>
+            <span class="reply-time">${esc(c.sent)}</span>
+          </div>
+          <p class="reply-text">${esc(c.text)}</p>
+          ${mine}
+          <div class="reply-actions">
+            <button type="button" class="reply-toggle" aria-expanded="false">${mine ? "Reply again" : "Reply"}</button>
+          </div>
+          <form class="reply-form" hidden>
+            <textarea aria-label="Reply to ${esc(st.name)}" placeholder="Write a reply to ${esc(st.name.split(" ")[0])}..."></textarea>
+            <button type="submit" class="reply-send">Send</button>
+          </form>
+        </li>`;
+
+      // Badge: comments on any of your posts that you haven't answered yet
+      const waiting = allPostComments().filter(x => !(answers[x.id] || []).length).length;
+      const badge = document.getElementById("new-count");
+      badge.hidden = !waiting;
+      badge.textContent = `${waiting} new`;
+    }
+
+    // Reply opens a small box; Send saves your answer under their comment
+    replyList.addEventListener("click", e => {
+      const toggle = e.target.closest(".reply-toggle");
+      if (!toggle) return;
+      const form = toggle.closest(".reply-item").querySelector(".reply-form");
+      form.hidden = !form.hidden;
+      toggle.setAttribute("aria-expanded", String(!form.hidden));
+      if (!form.hidden) form.querySelector("textarea").focus();
+    });
+
+    replyList.addEventListener("submit", e => {
+      e.preventDefault();
+      const item = e.target.closest(".reply-item");
+      const text = e.target.querySelector("textarea").value.trim();
+      if (!text) return;
+      (answers[item.dataset.id] = answers[item.dataset.id] || []).push(text);
+      savePostAnswers(answers);
+      renderReplies();
+    });
+
+    // Enter sends, Shift+Enter makes a new line
+    replyList.addEventListener("keydown", e => {
+      if (e.target.matches(".reply-form textarea") && e.key === "Enter" && !e.shiftKey) {
+        e.preventDefault();
+        e.target.form.requestSubmit();
+      }
+    });
+
+    renderReplies();
+
     // Remember which side the user is on, so shared pages (like post.html)
     // send Home back to the right home page.
     try { localStorage.setItem("demma-role", "mentor"); } catch (e) {}
+  </script>
+  <script src="mentors_data.js"></script>
+  <script src="mentorship_requests.js"></script>
+  <script src="mentorship_end.js"></script>
+  <script>
+    // "2 new" on the Coffee Chat Requests card (requests not opened yet)
+    (function () {
+      const count = newRequestIds().length;
+      const pill = document.getElementById("chat-new-count");
+      pill.hidden = !count;
+      pill.textContent = `${count} new`;
+    })();
   </script>
 </body>
 </html>

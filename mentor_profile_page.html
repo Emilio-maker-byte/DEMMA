@@ -348,6 +348,19 @@
       color: var(--text-main);
     }
 
+    /* "Request pending" tag next to a mentee's name */
+    .pending-pill {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background-color: var(--peach);
+      color: #A33A1F;
+      font-size: 11.5px;
+      font-weight: 800;
+      vertical-align: middle;
+    }
+
     .row-sub {
       font-size: 12.5px;
       color: var(--text-muted);
@@ -373,6 +386,59 @@
       }
     }
 
+    /* Below the profile card: go back to the Get Started page (pick student or alumni again) */
+    /* Left column: profile card with the button right below it */
+    .left-column {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .start-over {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .start-over-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border: 1.5px solid var(--line);
+      border-radius: 999px;
+      background-color: var(--surface);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
+      transition: border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .start-over-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .start-over-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    .start-over-btn svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+    }
+
+    .start-over p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
     /* Phones: DEMMA on top, nav centered underneath */
     @media (max-width: 700px) {
       .top-header {
@@ -392,6 +458,149 @@
         padding: 0 20px;
       }
     }
+    /* ---------- Editing (see profile_edit.js) ---------- */
+    .edit-input {
+      display: block;
+      width: 100%;
+      margin: 0 0 10px;
+      padding: 11px 14px;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background-color: var(--soft);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    .edit-input.big {
+      min-height: 130px;
+      line-height: 1.5;
+      resize: vertical;
+    }
+
+    .edit-input:focus {
+      outline: none;
+      border-color: var(--accent);
+      background-color: #FFFFFF;
+    }
+
+    .edit-input[data-invalid] {
+      border-color: #A33A1F;
+      background-color: #FFF6F2;
+    }
+
+    .edit-bar {
+      margin-top: 14px;
+    }
+
+    .edit-error {
+      margin: 0 0 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #A33A1F;
+      text-align: left;
+    }
+
+    .edit-error[hidden] {
+      display: none;
+    }
+
+    .edit-actions {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .edit-save {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 999px;
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .edit-save:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .edit-cancel,
+    .row-delete {
+      padding: 0;
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .row-delete:hover {
+      color: #A33A1F;
+    }
+
+    .edit-save:focus-visible,
+    .edit-cancel:focus-visible,
+    .row-delete:focus-visible,
+    .row-open:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* "+ Add" form at the top of the list */
+    .add-form {
+      padding: 16px;
+      border-radius: 18px;
+      background-color: var(--soft);
+    }
+
+    .add-form .edit-input {
+      background-color: #FFFFFF;
+    }
+
+    /* Links you added: Open + Delete instead of an arrow */
+    .row-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-shrink: 0;
+    }
+
+    .row-open {
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* "✓ Saved" message */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition: all 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
   </style>
 
   <script>
@@ -402,7 +611,7 @@
     } catch (e) {}
   </script>
 </head>
-<body>
+<body data-profile="mentor">
 
   <!-- Header: small DEMMA on the left, navigation on the right -->
   <header class="top-header">
@@ -411,7 +620,7 @@
       <a href="home_alumni.html" class="nav-item">Home</a>
       <a href="alumni_coffee_chat_list.html" class="nav-item">Coffee Chats</a>
       <a href="post.html" class="nav-item">Opportunity Posts</a>
-      <a href="alumni_profile_page.html" class="nav-item" aria-current="page">Profile</a>
+      <a href="mentor_profile_page.html" class="nav-item" aria-current="page">Profile</a>
     </nav>
   </header>
 
@@ -419,6 +628,7 @@
   <main class="container">
 
     <!-- Left Column: Alumni Mentor Summary -->
+    <div class="left-column">
     <aside class="card profile-card">
       <div class="avatar">R</div>
 
@@ -427,8 +637,8 @@
         Accepting Mentees (2 Slots)
       </div>
 
-      <h1 class="profile-name">Ricky</h1>
-      <p class="profile-subtitle">B.S. Computer Science • Class of 2020</p>
+      <h1 class="profile-name" data-edit="name" data-section="card" data-label="Name">Ricky</h1>
+      <p class="profile-subtitle" data-edit="degree" data-section="card" data-label="Degree and class year">B.S. Computer Science • Class of 2020</p>
 
       <ul class="meta-list">
         <li class="meta-item">
@@ -437,7 +647,7 @@
             <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
             <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
           </svg>
-          <span>Software Engineer at Brightline Software • 6 years</span>
+          <span data-edit="job" data-section="card" data-label="Job">Software Engineer at Brightline Software • 6 years</span>
         </li>
         <li class="meta-item">
           <!-- Graduation Cap Icon -->
@@ -445,7 +655,7 @@
             <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
             <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
           </svg>
-          <span>University of California Alumni</span>
+          <span data-edit="school" data-section="card" data-label="School">University of California Alumni</span>
         </li>
         <li class="meta-item">
           <!-- Pin Icon -->
@@ -453,7 +663,7 @@
             <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
             <circle cx="12" cy="10" r="3"></circle>
           </svg>
-          <span>San Francisco Bay Area, CA</span>
+          <span data-edit="location" data-section="card" data-label="Location">San Francisco Bay Area, CA</span>
         </li>
         <li class="meta-item">
           <!-- Calendar/Availability Icon -->
@@ -463,12 +673,22 @@
             <line x1="8" y1="2" x2="8" y2="6"></line>
             <line x1="3" y1="10" x2="21" y2="10"></line>
           </svg>
-          <span>3 Coffee Chats / month • Tue &amp; Thu evenings</span>
+          <span data-edit="availability" data-section="card" data-label="Availability">3 Coffee Chats / month • Tue &amp; Thu evenings</span>
         </li>
       </ul>
 
-      <button class="btn-primary">Edit Mentor Profile</button>
+      <button type="button" class="btn-primary" data-edit-btn="card">Edit Mentor Profile</button>
     </aside>
+
+      <!-- Back to Get Started: lets you switch between the student and alumni views -->
+      <div class="start-over">
+        <a href="get_started.html" class="start-over-btn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          Back to Get Started
+        </a>
+        <p>Choose student or alumni again.</p>
+      </div>
+    </div>
 
     <!-- Right Column: Mentorship Details -->
     <div class="right-column">
@@ -477,10 +697,10 @@
       <section class="card">
         <div class="section-header">
           <h2 class="section-title">About &amp; How I Can Help</h2>
-          <a href="#" class="action-link">Edit</a>
+          <a href="#" class="action-link" role="button" data-edit-btn="about">Edit</a>
         </div>
 
-        <p class="bio-text">
+        <p class="bio-text" data-edit="bio" data-section="about" data-multiline data-label="About you">
           Computer Science alum (Class of 2020) who builds web apps for a living at Brightline Software. I love helping students get ready for their first tech interviews, land internships, and build portfolios in software engineering, web development, and cloud / DevOps.
         </p>
 
@@ -497,28 +717,41 @@
       <!-- Card 2: Active Mentees -->
       <section class="card">
         <div class="section-header">
-          <h2 class="section-title">Active Mentees</h2>
-          <a href="#" class="action-link">Manage (2/4)</a>
+          <h2 class="section-title">Mentees</h2>
+          <a href="my_mentees.html" class="action-link">See all</a>
         </div>
 
         <div class="list-stack">
-          <a href="mentorship.html?with=Emma%20K." class="row-item">
+          <!-- Emma asked Ricky to be her mentor: pending until he accepts on
+               match.html (the script switches this row once accepted) -->
+          <a href="match.html?role=mentor" class="row-item" id="emma-row">
             <div class="row-left">
               <div class="row-badge circle">EK</div>
               <div>
-                <div class="row-title">Emma K.</div>
-                <div class="row-sub">Computer Science • Junior • Focus: SWE internships &amp; interviews</div>
+                <div class="row-title">Emma K. <span class="pending-pill" id="emma-pill">Request pending</span></div>
+                <div class="row-sub" id="emma-sub">Computer Science • Junior • Waiting for your approval</div>
               </div>
             </div>
             <div class="chevron-btn">&rsaquo;</div>
           </a>
 
-          <a href="mentorship.html?with=Kaiden%20C." class="row-item">
+          <a href="mentorship.html?with=Kaiden%20C." class="row-item" id="kaiden-row">
             <div class="row-left">
               <div class="row-badge circle">KC</div>
               <div>
                 <div class="row-title">Kaiden C.</div>
                 <div class="row-sub">Graphic Design • Freshman • Focus: Front-end development</div>
+              </div>
+            </div>
+            <div class="chevron-btn">&rsaquo;</div>
+          </a>
+
+          <a href="mentorship.html?with=Sam%20C." class="row-item" id="sam-row">
+            <div class="row-left">
+              <div class="row-badge circle">SC</div>
+              <div>
+                <div class="row-title">Sam C.</div>
+                <div class="row-sub">Psychology • Junior • Focus: Exploring software careers</div>
               </div>
             </div>
             <div class="chevron-btn">&rsaquo;</div>
@@ -530,10 +763,10 @@
       <section class="card">
         <div class="section-header">
           <h2 class="section-title">Opportunities &amp; Resources</h2>
-          <a href="#" class="action-link">+ Add</a>
+          <a href="#" class="action-link" role="button" data-add-btn="links">+ Add</a>
         </div>
 
-        <div class="list-stack">
+        <div class="list-stack" data-add-list="links">
           <a href="#" class="row-item">
             <div class="row-left">
               <div class="row-badge amber">
@@ -571,5 +804,42 @@
     </div>
   </main>
 
+
+  <script src="mentorship_requests.js"></script>
+  <script>
+    // Mentee rows follow match.html / mentorship.html: Emma is pending until
+    // accepted; a mentorship Ricky ended drops off the list
+    (function () {
+      const state = loadMentorship("mentor").emma;
+      if (state === "accepted") {
+        document.getElementById("emma-pill").remove();
+        document.getElementById("emma-row").href = "mentorship.html?with=Emma%20K.";
+        document.getElementById("emma-sub").textContent = "Computer Science • Junior • Focus: SWE internships & interviews";
+      } else if (state === "declined" || state === "ended") {
+        document.getElementById("emma-row").remove();
+      }
+      // Kaiden's / Sam's rows go away if Ricky ended that mentorship
+      ["kaiden", "sam"].forEach(id => {
+        if (loadMentorship("mentor")[id] !== "accepted") document.getElementById(`${id}-row`).remove();
+      });
+    })();
+  </script>
+  <!-- A link added with "+ Add" (filled in by profile_edit.js) -->
+  <template id="links-row">
+    <div class="row-item">
+      <div class="row-left">
+        <div class="row-badge"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <div>
+          <div class="row-title" data-field="title"></div>
+          <div class="row-sub" data-field="sub"></div>
+        </div>
+      </div>
+      <div class="row-actions">
+        <a class="row-open" data-field="open">Open</a>
+        <button type="button" class="row-delete" data-field="delete">Delete</button>
+      </div>
+    </div>
+  </template>
+  <script src="profile_edit.js"></script>
 </body>
 </html>

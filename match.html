@@ -257,20 +257,36 @@
     .choice:focus-visible,
     .update-btn:focus-visible,
     .next-btn:focus-visible,
-    .continue-btn:focus-visible,
-    .reset-link:focus-visible {
+    .continue-btn:focus-visible {
       outline: 3px solid var(--ink);
       outline-offset: 2px;
     }
 
     /* Which step a card shows: set by the script as data-state on each card
-       (new | waiting | approved | skipped) */
+       none | incoming | sent | accepted | declined | ended (see mentorship_requests.js) */
+    .choices,
+    .confirm-box,
+    .request-box,
     .pending-box,
-    .approved-box {
+    .approved-box,
+    .declined-box,
+    .ended-box {
       display: none;
     }
 
-    .pending-box {
+    .student-card[data-state="none"] .request-box,
+    .student-card[data-state="incoming"] .choices,
+    .student-card[data-state="confirm"] .confirm-box,
+    .student-card[data-state="sent"] .pending-box,
+    .student-card[data-state="accepted"] .approved-box,
+    .student-card[data-state="declined"] .declined-box,
+    .student-card[data-state="ended"] .ended-box {
+      display: flex;
+    }
+
+    .pending-box,
+    .declined-box,
+    .ended-box {
       flex-direction: column;
       align-items: flex-end;
       gap: 6px;
@@ -281,18 +297,61 @@
       gap: 10px;
     }
 
-    .student-card[data-state="waiting"] .choices,
-    .student-card[data-state="approved"] .choices {
-      display: none;
+    /* Accept step 2: "Accept Emma as your mentee?" Confirm / Cancel */
+    .confirm-box {
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      max-width: 220px;
+      text-align: right;
     }
 
-    .student-card[data-state="waiting"] .pending-box,
-    .student-card[data-state="approved"] .approved-box {
+    .confirm-text {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+
+    .confirm-actions {
       display: flex;
+      align-items: center;
+      gap: 10px;
     }
 
-    /* Approved: green ring, light green fill */
-    .student-card[data-state="approved"] {
+    .student-card[data-state="confirm"] {
+      background-color: #F3FAF8;
+      box-shadow: 0 0 0 2px var(--mint);
+    }
+
+    /* Undo under "Mentorship started!" right after accepting */
+    .approved-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 2px;
+    }
+
+    /* They asked you: peach note under their name */
+    .incoming-note {
+      display: none;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #A33A1F;
+    }
+
+    .student-card[data-state="incoming"] .incoming-note {
+      display: block;
+    }
+
+    .student-card[data-state="incoming"] {
+      background-color: #FFF6F2;
+      box-shadow: 0 0 0 2px var(--peach);
+    }
+
+    /* Accepted: green ring, light green fill */
+    .student-card[data-state="accepted"] {
       background-color: #F3FAF8;
       box-shadow: 0 0 0 2.5px var(--accent);
     }
@@ -303,14 +362,76 @@
       color: var(--accent-dark);
     }
 
-    .student-card[data-state="skipped"] {
-      opacity: 0.5;
+    .student-card[data-state="declined"],
+    .student-card[data-state="ended"] {
+      opacity: 0.6;
     }
 
-    .student-card[data-state="skipped"] .choice.no {
-      border-color: var(--muted);
-      background-color: var(--muted);
+    .declined-text {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    /* "Request mentorship" pill */
+    .request-btn {
+      padding: 9px 16px;
+      border: none;
+      border-radius: 999px;
+      background-color: var(--accent);
       color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+    }
+
+    .request-btn:hover {
+      background-color: var(--accent-dark);
+    }
+
+    .request-btn:focus-visible,
+    .text-btn:focus-visible {
+      outline: 3px solid var(--ink);
+      outline-offset: 2px;
+    }
+
+    /* Small underlined "Undo" */
+    .text-btn {
+      border: none;
+      background: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* No coffee chats yet */
+    .empty-state {
+      padding: 32px 20px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.55;
+    }
+
+    .empty-state a {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    /* Initials avatar (same as Messages) */
+    .avatar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 800;
     }
 
     /* Small pill button: "Check status" */
@@ -450,22 +571,6 @@
       display: none;
     }
 
-    .reset-link {
-      display: block;
-      margin: 16px auto 0;
-      border: none;
-      background: none;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--faint);
-      text-decoration: underline;
-      cursor: pointer;
-    }
-
-    .reset-link:hover {
-      color: var(--accent);
-    }
 
     /* On phones: stack heading above list, page scrolls normally */
     @media (max-width: 700px) {
@@ -520,11 +625,12 @@
     <header class="top-header">
       <a href="#" class="wordmark" id="logo-home" aria-label="Demma home">DEMMA<span>.</span></a>
       <nav class="main-nav" aria-label="Primary Navigation">
-        <a href="#" class="nav-item" id="nav-home">Home</a>
+        <!-- These pages are reached from Home, so Home is highlighted -->
+        <a href="#" class="nav-item" id="nav-home" aria-current="page">Home</a>
         <a href="coffee_filtered_page.html" class="nav-item" id="nav-find" hidden>Find Mentor</a>
         <a href="alumni_coffee_chat_list.html" class="nav-item" id="nav-coffee">Coffee Chats</a>
         <a href="post.html" class="nav-item">Opportunity Posts</a>
-        <a href="alumni_profile_page.html" class="nav-item" id="nav-profile">Profile</a>
+        <a href="mentor_profile_page.html" class="nav-item" id="nav-profile">Profile</a>
       </nav>
     </header>
 
@@ -534,8 +640,6 @@
         <div class="intro">
           <h1 id="page-title">Request for Your Future Mentorship</h1>
           <p class="subtitle" id="page-subtitle"></p>
-          <a href="#" class="continue-btn" id="back-home" hidden>Back to Home</a>
-          <button type="button" class="reset-link" id="reset">Reset demo</button>
         </div>
       </div>
 
@@ -547,61 +651,50 @@
 
   </div>
 
+  <script src="students_data.js"></script>
+  <script src="mentors_data.js"></script>
+  <script src="mentorship_requests.js"></script>
   <script>
-    // ----- Settings for each role (edit names/text here) -----
-    const ROLES = {
-      // Alumni mentor choosing students
+    // Mentorship requests come AFTER a coffee chat: only people you've chatted
+    // with are listed. One person asks, the other accepts or declines.
+    // Which side? match.html?role=student or ?role=mentor (defaults to mentor)
+    const side = new URLSearchParams(location.search).get("role") === "student" ? "student" : "mentor";
+    const isStudent = side === "student";
+
+    // ----- Text for each side (edit here) -----
+    const TEXT = {
       mentor: {
-        title: "Request for Your Future Mentorship",
-        subtitle: "Tap the check to request a mentorship, or the X to deny. Remember both have to approve of the mentorship, so check back within 24 hours for an updated response!",
+        title: "Make Your Mentorship Official",
+        subtitle: "Students you've had coffee chats with who asked you to be their mentor. Approve or decline each request.",
         home: "home_alumni.html",
-        next: "mentorship.html",
-        people: [
-          { id: "emma",    name: "Emma K.",    detail: "Computer Science · Junior" },
-          { id: "lorelai", name: "Lorelai G.", detail: "Business · Sophomore" },
-          { id: "ryan",    name: "Ryan G.",    detail: "Biology · Senior" },
-          { id: "kaiden",  name: "Kaiden C.",  detail: "Graphic Design · Freshman" },
-          { id: "sam",     name: "Sam C.",     detail: "Psychology · Junior" }
-        ]
+        coffee: "alumni_coffee_chat_list.html",
+        empty: 'No mentorship requests yet. Students you\'ve chatted with in <a href="alumni_coffee_chat_list.html">Coffee Chats</a> can send you one.'
       },
-      // Student choosing mentors
       student: {
-        title: "Find Your Future Mentor",
-        subtitle: "Tap the check to request a mentor, or the X to pass. Remember both have to approve of the mentorship, so check back within 24 hours for an updated response!",
+        title: "Make Your Mentorship Official",
+        subtitle: "Mentors you've had coffee chats with. When a chat goes well, ask them to make it official. They'll accept or decline.",
         home: "home_student.html",
         coffee: "coffee_chat_list.html",
-        next: "student_mentorship.html",
-        people: [
-          { id: "ricky",  name: "Ricky",     detail: "Software Engineer · Class of 2020" },
-          { id: "maya",   name: "Maya T.",   detail: "Marketing Manager · Class of 2019" },
-          { id: "jordan", name: "Jordan P.", detail: "Data Analyst · Class of 2021" },
-          { id: "priya",  name: "Priya S.",  detail: "UX Designer · Class of 2018" },
-          { id: "marcus", name: "Marcus L.", detail: "Nurse Practitioner · Class of 2016" }
-        ]
+        empty: 'No coffee chats yet. <a href="coffee_filtered_page.html">Find a mentor</a> and start a chat first.'
       }
-    };
+    }[side];
 
-    // Which role? match.html?role=student or ?role=mentor (defaults to mentor)
-    const roleName = new URLSearchParams(location.search).get("role") === "student" ? "student" : "mentor";
-    const role = ROLES[roleName];
-    const STORE_KEY = "demma-match-" + roleName;
+    let states = loadMentorship(side);
+    // Not saved: which card is asking "Are you sure?", and who was accepted
+    // on this visit (only those get an Undo, so older mentorships stay put).
+    let confirming = null;
+    const justAccepted = new Set();
+    // Mentors never send requests, they only answer them, so they only see
+    // students who asked. Students see everyone they've chatted with.
+    const visiblePeople = () => coffeeChatPeople(side).filter(p => isStudent || (states[p.id] && states[p.id] !== "ended"));
 
-    // ----- Remember each card's step in this browser -----
-    function loadStates() {
-      try { return JSON.parse(localStorage.getItem(STORE_KEY)) || {}; }
-      catch (e) { return {}; }
-    }
-
-    function saveStates() {
-      try { localStorage.setItem(STORE_KEY, JSON.stringify(states)); }
-      catch (e) { /* storage blocked: page still works, just won't remember */ }
-    }
-
-    let states = loadStates();
+    const esc = str => String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const initialsOf = p => p.initials || p.name.split(/\s+/).map(w => w[0]).join("").slice(0, 2).toUpperCase();
+    const detailOf = p => isStudent ? `${p.role} · ${p.company}` : `${p.major} · ${p.year}`;
+    const firstName = p => p.name.split(" ")[0];
 
     // ----- Icons -----
     const ICON = {
-      avatar: '<svg class="avatar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"></circle><circle cx="12" cy="9.5" r="2.8"></circle><path d="M7 18.2c1.1-2.3 2.9-3.4 5-3.4s3.9 1.1 5 3.4"></path></svg>',
       check: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="5 12.5 10 17.5 19 7"></polyline></svg>',
       x: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18"></line><line x1="18" y1="6" x2="6" y2="18"></line></svg>',
       refresh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.3-5.7"></path><polyline points="20 4 20 9 15 9"></polyline></svg>',
@@ -610,30 +703,62 @@
 
     // ----- Build one card -----
     function cardHTML(p) {
+      const name = esc(p.name);
       return `
-        <div class="student-card" id="${p.id}" data-id="${p.id}">
-          ${ICON.avatar}
+        <div class="student-card" data-id="${esc(p.id)}" data-state="${confirming === p.id ? "confirm" : (states[p.id] || "none")}">
+          <span class="avatar" style="background-color:${esc(p.tint || "#C9EBDF")}" aria-hidden="true">${esc(initialsOf(p))}</span>
           <div class="student-info">
-            <span class="student-name">${p.name}</span>
-            <span class="student-detail">${p.detail}</span>
+            <span class="student-name">${name}</span>
+            <span class="student-detail">${esc(detailOf(p))}</span>
+            <span class="incoming-note">Asked you to be ${isStudent ? "their mentee" : "their mentor"}</span>
           </div>
 
-          <!-- Step 1: check / X -->
+          <!-- Nobody has asked yet -->
+          <div class="request-box">
+            <button type="button" class="request-btn" data-action="request">Request mentorship</button>
+          </div>
+
+          <!-- They asked: accept / decline -->
           <div class="choices">
-            <button type="button" class="choice yes" data-action="request" aria-label="Request ${p.name}">${ICON.check}</button>
-            <button type="button" class="choice no" data-action="skip" aria-label="Skip ${p.name}">${ICON.x}</button>
+            <button type="button" class="choice yes" data-action="accept" aria-label="Accept ${name}'s request">${ICON.check}</button>
+            <button type="button" class="choice no" data-action="decline" aria-label="Decline ${name}'s request">${ICON.x}</button>
           </div>
 
-          <!-- Step 2: waiting -->
+          <!-- Accept step 2: confirm before it becomes official -->
+          <div class="confirm-box">
+            <span class="confirm-text">Accept ${esc(firstName(p))} as your ${isStudent ? "mentor" : "mentee"}?</span>
+            <span class="confirm-actions">
+              <button type="button" class="text-btn" data-action="cancel">Cancel</button>
+              <button type="button" class="request-btn" data-action="confirm">Confirm</button>
+            </span>
+          </div>
+
+          <!-- I asked: waiting -->
           <div class="pending-box">
-            <span class="status pending">Waiting for response...</span>
+            <span class="status pending">Waiting for ${esc(firstName(p))}...</span>
             <button type="button" class="update-btn" data-action="check">${ICON.refresh}Check status</button>
+            <button type="button" class="text-btn" data-action="withdraw">Cancel request</button>
           </div>
 
-          <!-- Step 3: approved -->
+          <!-- Official -->
           <div class="approved-box">
-            <span class="status approved-text">Approved!</span>
-            <a href="${role.next}?with=${encodeURIComponent(p.name)}" class="next-btn" aria-label="Continue with ${p.name}">${ICON.chevron}</a>
+            <span class="approved-wrap">
+              <span class="status approved-text">Mentorship started!</span>
+              ${justAccepted.has(p.id) ? '<button type="button" class="text-btn" data-action="unaccept">Undo</button>' : ""}
+            </span>
+            <a href="${MENTORSHIP_PAGE[side](p.name)}" class="next-btn" aria-label="Go to your mentorship with ${name}">${ICON.chevron}</a>
+          </div>
+
+          <!-- Mentorship ended (either person ended it) -->
+          <div class="ended-box">
+            <span class="declined-text">Mentorship ended</span>
+            <a href="${MENTORSHIP_PAGE[side](p.name)}" class="text-btn">See why</a>
+          </div>
+
+          <!-- I declined -->
+          <div class="declined-box">
+            <span class="declined-text">Declined</span>
+            <button type="button" class="text-btn" data-action="undo">Undo</button>
           </div>
         </div>`;
     }
@@ -642,44 +767,57 @@
     const list = document.getElementById("people-list");
 
     function render() {
-      list.innerHTML = role.people.map(cardHTML).join("");
-      list.querySelectorAll(".student-card").forEach(card => {
-        card.dataset.state = states[card.dataset.id] || "new";
-      });
-      document.getElementById("back-home").hidden = !Object.values(states).includes("approved");
+      const people = visiblePeople();
+      list.innerHTML = people.length
+        ? people.map(cardHTML).join("")
+        : `<p class="empty-state">${TEXT.empty}</p>`;
     }
 
-    document.title = "Demma " + role.title;
-    document.getElementById("page-title").textContent = role.title;
-    document.getElementById("page-subtitle").textContent = role.subtitle;
-    document.getElementById("back-home").href = role.home;
-    document.getElementById("logo-home").href = role.home;
-    document.getElementById("nav-home").href = role.home;
-    if (role.coffee) document.getElementById("nav-coffee").href = role.coffee;
-    if (roleName === "student") {
+    document.title = "Demma " + TEXT.title;
+    document.getElementById("page-title").textContent = TEXT.title;
+    document.getElementById("page-subtitle").textContent = TEXT.subtitle;
+    document.getElementById("logo-home").href = TEXT.home;
+    document.getElementById("nav-home").href = TEXT.home;
+    document.getElementById("nav-coffee").href = TEXT.coffee;
+    if (isStudent) {
       document.getElementById("nav-find").hidden = false; // Find Mentor is a student page
       document.getElementById("nav-profile").href = "profile_page.html";
     }
 
-    // ----- Button clicks: check -> waiting, Check status -> approved, X -> skip/unskip -----
+    // ----- Button clicks -----
+    // Request -> sent, Check status -> accepted (simulated: they said yes),
+    // Accept -> "Are you sure?" -> Confirm -> accepted (Undo right after),
+    // Decline -> declined, Undo -> back to their request
     list.addEventListener("click", e => {
       const btn = e.target.closest("button[data-action]");
       if (!btn) return;
       const id = btn.closest(".student-card").dataset.id;
-      const current = states[id] || "new";
-      const next = {
-        request: "waiting",
-        check: "approved",              // simulated: the other person said yes
-        skip: current === "skipped" ? "new" : "skipped"
-      }[btn.dataset.action];
-      states[id] = next;
-      saveStates();
-      render();
-    });
+      const action = btn.dataset.action;
 
-    document.getElementById("reset").addEventListener("click", () => {
-      states = {};
-      saveStates();
+      // Accept asks first; Cancel goes back to the request
+      if (action === "accept" || action === "cancel") {
+        confirming = action === "accept" ? id : null;
+        render();
+        const focus = list.querySelector(`.student-card[data-id="${id}"] [data-action="${action === "accept" ? "confirm" : "accept"}"]`);
+        if (focus) focus.focus();
+        return;
+      }
+      confirming = null;
+      if (action === "confirm") justAccepted.add(id);
+      if (action === "unaccept") justAccepted.delete(id);
+
+      const next = {
+        request: "sent",
+        check: "accepted",
+        confirm: "accepted",
+        unaccept: "incoming",
+        decline: "declined",
+        undo: "incoming",
+        withdraw: undefined // Cancel request: back to "Request mentorship"
+      }[action];
+      if (next === undefined) delete states[id];
+      else states[id] = next;
+      saveMentorship(side, states);
       render();
     });
 

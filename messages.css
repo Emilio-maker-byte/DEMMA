@@ -75,35 +75,37 @@
       flex: 1;
       min-height: 0;
       margin: 0 auto;
-      padding: 30px 40px 36px;
+      padding: 24px 40px 36px;
       display: flex;
       flex-direction: column;
     }
 
-    .page-heading { margin-bottom: 20px; }
-
-    /* Pill "Back" button (same as "All requests" on the student profile page) */
-    .page-back {
-      display: inline-flex;
+    /* Round back button + "Messages" on one row (same as "Posts from Ricky") */
+    .page-heading {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      margin-bottom: 14px;
-      padding: 9px 16px 9px 12px;
+      gap: 20px;
+      margin-bottom: 16px;
+    }
+
+    .page-back {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       border: 1.5px solid var(--line);
-      border-radius: 999px;
+      border-radius: 50%;
       background: var(--surface);
-      color: var(--ink);
-      font-size: 14px;
-      font-weight: 700;
-      text-decoration: none;
+      box-shadow: 0 1px 3px rgba(31, 35, 40, 0.06);
       transition: border-color 0.15s ease;
     }
 
     .page-back:hover { border-color: var(--accent); }
     .page-back:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
-    .page-back svg { width: 16px; height: 16px; color: var(--accent); }
-    .page-heading h1 { font-size: clamp(26px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em; }
-    .page-heading p { margin-top: 5px; color: var(--muted); font-size: 14px; }
+    .page-back svg { width: 18px; height: 18px; color: var(--accent); }
+    .page-heading h1 { font-size: clamp(24px, 3vw, 30px); font-weight: 800; letter-spacing: -0.02em; }
 
     .storage-notice {
       margin-bottom: 12px;
@@ -224,7 +226,42 @@
       border-bottom: 1px solid var(--line);
     }
 
-    .chat-header-copy { min-width: 0; }
+    .chat-header-copy { min-width: 0; flex: 1; }
+
+    /* "Request mentorship" pill on the right of the chat header */
+    .mentorship-btn {
+      flex-shrink: 0;
+      padding: 9px 16px;
+      border: none;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .mentorship-btn:hover { background: var(--accent-dark); }
+    .mentorship-btn[hidden] { display: none; }
+    .mentorship-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+    /* Already asked / declined: quieter outline pill that opens the requests page */
+    .mentorship-btn[data-state="sent"],
+    .mentorship-btn[data-state="declined"] {
+      border: 1.5px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+    }
+
+    .mentorship-btn[data-state="sent"]:hover,
+    .mentorship-btn[data-state="declined"]:hover { border-color: var(--accent); }
+
+    /* They asked you: peach so it stands out */
+    .mentorship-btn[data-state="incoming"] { background: #FFDCD1; color: #A33A1F; }
+    .mentorship-btn[data-state="incoming"]:hover { background: #FFC9B8; }
     .chat-header h2 { overflow: hidden; font-size: 16px; font-weight: 800; text-overflow: ellipsis; white-space: nowrap; }
     .chat-header p { margin-top: 3px; color: var(--muted); font-size: 12px; }
     .back-button {
@@ -275,6 +312,7 @@
     }
 
     .message-time { margin: 5px 4px 0; color: var(--muted); font-size: 10px; }
+    .message-status { color: var(--accent-dark); font-weight: 700; }
     .composer {
       display: flex;
       align-items: flex-end;
@@ -340,7 +378,6 @@
       .conversation-list { min-height: 440px; border-right: 0; }
       .chat-panel { display: none; }
       .page-heading { margin-bottom: 14px; }
-      .page-heading p { font-size: 12px; }
       body.mobile-chat-active .top-header,
       body.mobile-chat-active .page-heading { display: none; }
       body.mobile-chat-active main { position: fixed; inset: 0; max-width: none; padding: 0; }

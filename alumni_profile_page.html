@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demma Alumni Mentor Profile</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-page: #f5f5f0;
+      --bg-card: #ffffff;
+      --bg-subtle: #f7f7f4;
+      --primary-green: #146c43;
+      --primary-green-hover: #0f5635;
+      --mint-bg: #d9efe3;
+      --mint-text: #146c43;
+      --text-main: #1b1f1d;
+      --text-muted: #5c635f;
+      --border-light: #e6e7e2;
+      --shadow-soft: 0 4px 20px rgba(0, 0, 0, 0.035);
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 32px 24px 64px;
+    }
+
+    /* Brand Header */
+    .brand-header {
+      text-align: center;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      margin-bottom: 24px;
+      color: var(--text-main);
+    }
+
+    .brand-header span {
+      color: var(--primary-green);
+    }
+
+    /* Top Pill Navigation */
+    .nav-wrapper {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 40px;
+    }
+
+    .top-nav {
+      background: var(--bg-card);
+      padding: 6px 8px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-soft);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border-light);
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 14px;
+      font-weight: 500;
+      padding: 9px 20px;
+      border-radius: var(--radius-pill);
+      transition: background 0.2s, color 0.2s;
+    }
+
+    .top-nav a:hover:not(.active) {
+      background: var(--bg-subtle);
+    }
+
+    .top-nav a.active {
+      background: var(--primary-green);
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Main Layout Grid */
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 350px 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid var(--border-light);
+    }
+
+    /* Left Profile Sidebar */
+    .profile-card {
+      text-align: center;
+      padding: 36px 28px 28px;
+    }
+
+    .avatar {
+      width: 84px;
+      height: 84px;
+      border-radius: 50%;
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      font-size: 28px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 16px;
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 14px;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary-green);
+    }
+
+    .profile-name {
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .profile-subtitle {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 20px;
+    }
+
+    .meta-list {
+      list-style: none;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 28px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 13.5px;
+      color: var(--text-main);
+    }
+
+    .meta-icon {
+      width: 18px;
+      height: 18px;
+      color: var(--primary-green);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--primary-green);
+      color: #ffffff;
+      border: none;
+      border-radius: var(--radius-pill);
+      padding: 13px 20px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-green-hover);
+    }
+
+    /* Right Column Sections */
+    .right-column {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .action-link {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--primary-green);
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .action-link:hover {
+      text-decoration: underline;
+    }
+
+    .bio-text {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 20px;
+    }
+
+    /* Topic Tags */
+    .tags-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .tag {
+      font-size: 13px;
+      font-weight: 500;
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      background: var(--bg-subtle);
+      color: var(--text-main);
+    }
+
+    .tag.highlight {
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      font-weight: 600;
+    }
+
+    /* Inner List Rows */
+    .list-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-subtle);
+      padding: 14px 18px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      color: inherit;
+      transition: background 0.2s;
+    }
+
+    .row-item:hover {
+      background: #efefea;
+    }
+
+    .row-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .row-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--mint-bg);
+      color: var(--mint-text);
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .row-badge.circle {
+      border-radius: 50%;
+    }
+
+    .row-badge.amber {
+      background: #fce8d8;
+      color: #c2591b;
+    }
+
+    .row-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .row-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .chevron-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #e9eae4;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 820px) {
+      .container {
+        grid-template-columns: 1fr;
+      }
+      .top-nav {
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Brand Title -->
+  <header class="brand-header">
+    DEMMA<span>.</span>
+  </header>
+
+  <!-- Pill Navigation adapted for Alumni Mentors -->
+  <div class="nav-wrapper">
+    <nav class="top-nav">
+      <a href="home_alumni.html">Home</a>
+      <!-- <a href="#">Mentees</a> -->
+      <a href="alumni_coffee_chat_list.html">Coffee Chats</a>
+      <a href="post.html">Post Opportunity</a>
+      <a href="alumni_profile_page.html" class="active">Profile</a>
+    </nav>
+  </div>
+
+  <!-- Main Two-Column Grid -->
+  <main class="container">
+
+    <!-- Left Column: Alumni Mentor Summary -->
+    <aside class="card profile-card">
+      <div class="avatar">R</div>
+
+      <div class="status-badge">
+        <span class="status-dot"></span>
+        Accepting Mentees (2 Slots)
+      </div>
+
+      <h1 class="profile-name">Ricky Chen</h1>
+      <p class="profile-subtitle">B.S. Computer Science • Class of 2021</p>
+
+      <ul class="meta-list">
+        <li class="meta-item">
+          <!-- Briefcase Icon -->
+          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
+            <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+          </svg>
+          <span>Senior Software Engineer at Stripe</span>
+        </li>
+        <li class="meta-item">
+          <!-- Graduation Cap Icon -->
+          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          <span>University of California Alumni</span>
+        </li>
+        <li class="meta-item">
+          <!-- Pin Icon -->
+          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span>San Francisco Bay Area, CA</span>
+        </li>
+        <li class="meta-item">
+          <!-- Calendar/Availability Icon -->
+          <svg class="meta-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+            <line x1="16" y1="2" x2="16" y2="6"></line>
+            <line x1="8" y1="2" x2="8" y2="6"></line>
+            <line x1="3" y1="10" x2="21" y2="10"></line>
+          </svg>
+          <span>3 Coffee Chats / month • Tue &amp; Thu evenings</span>
+        </li>
+      </ul>
+
+      <button class="btn-primary">Edit Mentor Profile</button>
+    </aside>
+
+    <!-- Right Column: Mentorship Details -->
+    <div class="right-column">
+
+      <!-- Card 1: Bio & Mentorship Offerings -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">About &amp; How I Can Help</h2>
+          <a href="#" class="action-link">Edit</a>
+        </div>
+
+        <p class="bio-text">
+          UC CS '21 alum building distributed payment infrastructure and developer tools. Happy to help current students break into early-career SWE roles, refine technical resumes, practice system design fundamentals, and navigate internship offers.
+        </p>
+
+        <div class="tags-container">
+          <span class="tag highlight">Resume &amp; Portfolio Review</span>
+          <span class="tag highlight">Mock Technical Interviews</span>
+          <span class="tag">Backend &amp; Distributed Systems</span>
+          <span class="tag">New Grad Career Advice</span>
+          <span class="tag">Referrals &amp; Recruiting</span>
+        </div>
+      </section>
+
+      <!-- Card 2: Active Mentees -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">Active Mentees</h2>
+          <a href="#" class="action-link">Manage (2/4)</a>
+        </div>
+
+        <div class="list-stack">
+          <a href="#" class="row-item">
+            <div class="row-left">
+              <div class="row-badge circle">E</div>
+              <div>
+                <div class="row-title">Emilia Vance</div>
+                <div class="row-sub">B.S. CS '27 • Focus: Summer 2027 SWE Internships</div>
+              </div>
+            </div>
+            <div class="chevron-btn">&rsaquo;</div>
+          </a>
+
+          <a href="#" class="row-item">
+            <div class="row-left">
+              <div class="row-badge circle">M</div>
+              <div>
+                <div class="row-title">Marcus Rivera</div>
+                <div class="row-sub">B.S. EECS '26 • Focus: New Grad Backend Roles</div>
+              </div>
+            </div>
+            <div class="chevron-btn">&rsaquo;</div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Card 3: Shared Resources & Opportunities -->
+      <section class="card">
+        <div class="section-header">
+          <h2 class="section-title">Opportunities &amp; Resources</h2>
+          <a href="#" class="action-link">+ Add</a>
+        </div>
+
+        <div class="list-stack">
+          <a href="#" class="row-item">
+            <div class="row-left">
+              <div class="row-badge amber">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <rect x="2" y="7" width="20" height="14" rx="2"></rect>
+                  <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="row-title">Stripe Summer 2027 SWE Internship Referral</div>
+                <div class="row-sub">Opportunity Post • Open to Juniors</div>
+              </div>
+            </div>
+            <div class="chevron-btn">&rsaquo;</div>
+          </a>
+
+          <a href="#" class="row-item">
+            <div class="row-left">
+              <div class="row-badge">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+                  <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+                </svg>
+              </div>
+              <div>
+                <div class="row-title">Calendly &amp; LinkedIn Profile</div>
+                <div class="row-sub">calendly.com/rickychen-uc • linkedin.com/in/rickychen</div>
+              </div>
+            </div>
+            <div class="chevron-btn">&rsaquo;</div>
+          </a>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+</body>
+</html>

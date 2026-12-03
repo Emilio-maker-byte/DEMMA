@@ -38,7 +38,7 @@
             >Coffee Chats</a
           >
           <a href="post.html" class="nav-item">Opportunity Posts</a>
-          <a href="profile_page.html" class="nav-item">Profile</a>
+          <a href="alumni_profile_page.html" class="nav-item" id="nav-profile">Profile</a>
         </nav>
       </header>
 
@@ -192,6 +192,7 @@
         $("nav-home").href = "home_student.html";
         $("nav-coffee").href = "coffee_chat_list.html";
         $("nav-find").hidden = false;
+        $("nav-profile").href = "profile_page.html";
       }
 
       const isStudent = role === "student";

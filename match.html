@@ -524,7 +524,7 @@
         <a href="coffee_filtered_page.html" class="nav-item" id="nav-find" hidden>Find Mentor</a>
         <a href="alumni_coffee_chat_list.html" class="nav-item" id="nav-coffee">Coffee Chats</a>
         <a href="post.html" class="nav-item">Opportunity Posts</a>
-        <a href="#" class="nav-item">Profile</a>
+        <a href="alumni_profile_page.html" class="nav-item" id="nav-profile">Profile</a>
       </nav>
     </header>
 
@@ -656,7 +656,10 @@
     document.getElementById("logo-home").href = role.home;
     document.getElementById("nav-home").href = role.home;
     if (role.coffee) document.getElementById("nav-coffee").href = role.coffee;
-    if (roleName === "student") document.getElementById("nav-find").hidden = false; // Find Mentor is a student page
+    if (roleName === "student") {
+      document.getElementById("nav-find").hidden = false; // Find Mentor is a student page
+      document.getElementById("nav-profile").href = "profile_page.html";
+    }
 
     // ----- Button clicks: check -> waiting, Check status -> approved, X -> skip/unskip -----
     list.addEventListener("click", e => {

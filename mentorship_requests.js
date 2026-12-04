@@ -13,12 +13,20 @@
 // =====================================================================
 const MENTORSHIP_KEY = side => "demma-mentorship-" + side;
 
+// Emma <-> Ricky's real chat (one conversation both sides use, in messages.html)
+const SHARED_CHAT_KEY = "shared:emma-ricky";
+
 // Only students send requests; mentors approve or decline them.
-// Demo starting point: Ricky already has two mentees (Kaiden and Sam) and
-// Emma has asked him to be her mentor. Emma already has one mentor (Jordan).
+// Starting story (the same on every page):
+//   - Ricky already has two mentees (Kaiden and Sam)
+//   - Emma already has one mentor (Jordan)
+//   - Emma added Ricky, they had a coffee chat in Messages, and she has asked
+//     him to be her mentor: waiting for Ricky to accept or decline
+// "none" = nobody has asked (saved instead of deleting, so the starting
+// story doesn't come back after someone cancels).
 const MENTORSHIP_SEED = {
   mentor: { emma: "incoming", kaiden: "accepted", sam: "accepted" },
-  student: { jordan: "accepted" }
+  student: { ricky: "sent", jordan: "accepted" }
 };
 
 function loadMentorship(side) {
@@ -41,24 +49,101 @@ const MENTORSHIP_PAGE = {
   student: name => `student_mentorship.html?with=${encodeURIComponent(name)}`
 };
 
-// People this side has coffee chatted with (the only ones who can be asked).
-// Matches who shows up in messages.html.
+// People who already had a coffee chat before the demo starts.
+// Emma <-> Ricky's chat is the shared one below; the others start with a
+// couple of messages in messages.html.
 const COFFEE_CHAT_SEED = { mentor: ["emma", "kaiden", "sam"], student: ["ricky", "jordan"] };
 
-function coffeeChatPeople(side) {
-  const read = (key, fallback) => {
-    try { return JSON.parse(localStorage.getItem(key)) || fallback; }
-    catch (e) { return fallback; }
+// ----- Emma and Ricky's coffee chat so far (starting story) -----
+// Saved once, so every page (Messages, both coffee chat lists, the "New"
+// counts) sees the same conversation. After that it's whatever they type.
+function sharedChatSeed() {
+  const ago = hours => new Date(Date.now() - hours * 3600000).toISOString();
+  return {
+    peerId: "shared",
+    messages: [
+      { id: "seed-1", sender: "student", createdAt: ago(50),
+        text: "Hi Ricky! I'm a junior studying computer science, and I'd love to get to know more about your journey into software engineering and how you prepared for interviews when you were starting out." },
+      { id: "seed-2", sender: "mentor", createdAt: ago(46),
+        text: "Hi Emma, great to meet you! I got into software engineering through a campus coding club, and for interviews I practiced problems out loud with friends. Happy to share more. What are you working on right now?" },
+      { id: "seed-3", sender: "student", createdAt: ago(26),
+        text: "I'm applying for summer internships and building a portfolio site. Thanks so much for the advice on talking through problems out loud!" },
+      { id: "seed-4", sender: "mentor", createdAt: ago(25),
+        text: "That's a great plan. Send me your portfolio when it's ready and I'll take a look!" },
+      { id: "seed-5", sender: "student", createdAt: ago(2),
+        text: "I've really enjoyed getting to know you, Ricky! I just sent a request to make our mentorship official." }
+    ],
+    unreadFor: { mentor: true, student: false },
+    seenAt: { student: ago(2) }
   };
-  const threads = read("demma-messages-v3", {});
-  const people = side === "student" ? MENTORS : STUDENTS;
-  const choices = side === "student"
-    ? read("demma-coffee-chat-swipes", {})   // student swiped "chat" on a mentor
-    : read("demma-mentor-requests", {});     // mentor tapped Message on a student
-  return people.filter(p =>
-    COFFEE_CHAT_SEED[side].includes(p.id) ||
+}
+(function saveSharedChatOnce() {
+  try {
+    const threads = JSON.parse(localStorage.getItem("demma-messages-v3")) || {};
+    if (!threads[SHARED_CHAT_KEY]) {
+      threads[SHARED_CHAT_KEY] = sharedChatSeed();
+      localStorage.setItem("demma-messages-v3", JSON.stringify(threads));
+    }
+  } catch (e) { /* storage blocked */ }
+})();
+
+function readStore(key, fallback) {
+  try { return JSON.parse(localStorage.getItem(key)) || fallback; }
+  catch (e) { return fallback; }
+}
+
+// ----- Emma adding Ricky (swiping right on him) -----
+// The swipe page saves when she added each mentor, so Ricky's request list
+// can say "Just now" / "5 min ago".
+const ADDED_AT_KEY = "demma-coffee-chat-added-at";
+function rememberAdded(mentorId) {
+  const at = readStore(ADDED_AT_KEY, {});
+  at[mentorId] = new Date().toISOString();
+  try { localStorage.setItem(ADDED_AT_KEY, JSON.stringify(at)); } catch (e) {}
+}
+function emmaAddedRicky() {
+  return COFFEE_CHAT_SEED.student.includes(DEMO_USER.mentor.id) ||
+    readStore("demma-coffee-chat-swipes", {})[DEMO_USER.mentor.id] === "chat";
+}
+
+// Coffee chat requests Ricky sees: the demo students, plus Emma once she has
+// added him. Her card shows the first thing she wrote to him (if anything).
+function coffeeRequests() {
+  const others = STUDENTS.filter(s => s.id !== DEMO_USER.student.id);
+  if (!emmaAddedRicky()) return others;
+  const emma = STUDENTS.find(s => s.id === DEMO_USER.student.id);
+  const thread = readStore("demma-messages-v3", {})[SHARED_CHAT_KEY];
+  const first = thread && (thread.messages || []).find(m => m.sender === "student");
+  const at = (first && first.createdAt) || readStore(ADDED_AT_KEY, {})[DEMO_USER.mentor.id];
+  const ago = iso => {
+    if (!iso) return "Just now";
+    const mins = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000));
+    if (mins < 1) return "Just now";
+    if (mins < 60) return `${mins} min ago`;
+    const hours = Math.round(mins / 60);
+    if (hours < 24) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+    const days = Math.round(hours / 24);
+    return days === 1 ? "Yesterday" : `${days} days ago`;
+  };
+  return [Object.assign({}, emma, {
+    sent: ago(at),
+    message: first ? first.text : `${emma.name.split(" ")[0]} added you to her coffee chat list. Say hi to start your chat!`
+  })].concat(others);
+}
+
+function coffeeChatPeople(side) {
+  const threads = readStore("demma-messages-v3", {});
+  if (side === "student") {
+    // Only the mentors you added, plus the ones you already had a chat with
+    const swipes = readStore("demma-coffee-chat-swipes", {});
+    return MENTORS.filter(p => COFFEE_CHAT_SEED.student.includes(p.id) || swipes[p.id] === "chat");
+  }
+  const choices = readStore("demma-mentor-requests", {}); // mentor tapped Message on a student
+  return coffeeRequests().filter(p =>
+    COFFEE_CHAT_SEED.mentor.includes(p.id) ||
     choices[p.id] === "chat" ||
-    threads[`${side}:${p.id}`]
+    threads[`mentor:${p.id}`] ||
+    (p.id === DEMO_USER.student.id && threads[SHARED_CHAT_KEY] && threads[SHARED_CHAT_KEY].messages.length)
   );
 }
 
@@ -137,7 +222,7 @@ function undoEndMentorship(side, partner) {
   const restore = (s, id) => {
     if (!(s in prev)) return;
     const states = loadMentorship(s);
-    if (prev[s] === undefined) delete states[id]; else states[id] = prev[s];
+    states[id] = prev[s] === undefined ? "none" : prev[s];
     saveMentorship(s, states);
   };
   restore(side, partner.id);
@@ -167,16 +252,18 @@ function markRequestSeen(id) {
 
 // Has the mentor written to this student? (demo chats count)
 function mentorMessaged(id) {
-  if (COFFEE_CHAT_SEED.mentor.includes(id)) return true;
   let threads = {};
   try { threads = JSON.parse(localStorage.getItem("demma-messages-v3")) || {}; } catch (e) {}
-  const thread = threads["mentor:" + id];
+  const isEmma = id === DEMO_USER.student.id;
+  if (!isEmma && COFFEE_CHAT_SEED.mentor.includes(id)) return true;
+  const thread = threads[isEmma ? SHARED_CHAT_KEY : "mentor:" + id];
   return !!(thread && Array.isArray(thread.messages) && thread.messages.some(m => m.sender === "mentor"));
 }
 
 // Ids of students whose request the mentor hasn't looked at yet
 function newRequestIds() {
   const seen = loadSeenRequests();
-  const talked = new Set(STUDENTS.filter(s => mentorMessaged(s.id)).map(s => s.id));
-  return STUDENTS.filter(s => !seen[s.id] && !talked.has(s.id)).map(s => s.id);
+  const requests = coffeeRequests();
+  const talked = new Set(requests.filter(s => mentorMessaged(s.id)).map(s => s.id));
+  return requests.filter(s => !seen[s.id] && !talked.has(s.id)).map(s => s.id);
 }

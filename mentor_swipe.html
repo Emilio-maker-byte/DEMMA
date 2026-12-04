@@ -1179,7 +1179,9 @@
     </div>
   </aside>
 
+  <script src="students_data.js"></script>
   <script src="mentors_data.js"></script>
+  <script src="mentorship_requests.js"></script>
   <script src="careers_data.js"></script>
   <script>
     // MENTORS come from mentors_data.js (edit mentor info there)
@@ -1263,7 +1265,12 @@
     let pool = [];
 
     function buildPool() {
-      pool = MENTORS.map(m => ({ ...m, match: matchInfo(m) }));
+      // Mentors you already have an official mentorship with don't need a card
+      const myMentorState = loadMentorship("student");
+      pool = MENTORS
+        // ...and mentors already on your coffee chat list from before (Ricky)
+        .filter(m => myMentorState[m.id] !== "accepted" && !COFFEE_CHAT_SEED.student.includes(m.id))
+        .map(m => ({ ...m, match: matchInfo(m) }));
       if (!prefs) {
         notice.innerHTML = 'Showing all mentors. <a href="coffee_filtered_page.html">Fill out your filters</a> to see your best matches first.';
         notice.hidden = false;
@@ -1405,7 +1412,8 @@
     }
 
     function renderList() {
-      const picked = MENTORS.filter(m => decisions[m.id] === "chat");
+      const states = loadMentorship("student");
+      const picked = MENTORS.filter(m => decisions[m.id] === "chat" && states[m.id] !== "accepted");
       if (!picked.length) {
         chatList.innerHTML = '<li class="chat-empty">No mentors yet. Swipe right on someone you\'d like to meet!</li>';
         return;
@@ -1438,6 +1446,7 @@
       card.style.opacity = "0";
       setTimeout(() => {
         decisions[card.dataset.id] = choice;
+        if (choice === "chat") rememberAdded(card.dataset.id);
         history.push(card.dataset.id);
         store(DECISIONS_KEY, decisions);
         busy = false;

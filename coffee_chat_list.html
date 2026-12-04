@@ -173,6 +173,53 @@
       list-style: none;
     }
 
+    /* Section headers: "Your Mentors" and "Coffee Chats" */
+    .list-section {
+      max-width: 720px;
+      margin: 0 auto 28px;
+    }
+    .list-section[hidden] { display: none; }
+    .section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .section-head h2 {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+    .section-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+    /* "✓ Your mentor" pill on a mentor's card */
+    .mentor-badge {
+      display: inline-flex;
+      align-self: flex-start;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--mint);
+      color: var(--accent-dark);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .section-empty {
+      padding: 18px 20px;
+      border: 2px dashed var(--line);
+      border-radius: 20px;
+      color: var(--muted);
+      font-size: 14px;
+      text-align: center;
+    }
+    .section-empty a { color: var(--accent-dark); font-weight: 800; }
+
     .list-count {
       max-width: 720px;
       margin: 0 auto 14px;
@@ -425,14 +472,30 @@
             </svg>
           </span>
           <h1>Your Coffee Chat List</h1>
-          <p class="subtitle">These are the mentors you swiped right on. Tap the arrow on a mentor to keep going.</p>
+          <p class="subtitle">Your official mentors are at the top. Below are the mentors you added: tap one to keep chatting.</p>
         </div>
       </div>
 
       <!-- Bottom: list of approved mentors (filled in by the script) -->
       <div class="right-side">
-        <p class="list-count" id="list-count" hidden></p>
-        <ul class="mentor-list" id="mentor-list"></ul>
+        <!-- Mentors who accepted you (cards open the chat, like the ones below) -->
+        <section class="list-section" id="my-mentors-section" aria-labelledby="my-mentors-heading" hidden>
+          <div class="section-head">
+            <h2 id="my-mentors-heading">Your Mentors</h2>
+            <span class="section-note" id="my-mentors-count"></span>
+          </div>
+          <ul class="mentor-list" id="my-mentors-list"></ul>
+        </section>
+
+        <!-- Mentors you swiped right on: open the chat -->
+        <section class="list-section" id="chats-section" aria-labelledby="chats-heading" hidden>
+          <div class="section-head">
+            <h2 id="chats-heading">Coffee Chats</h2>
+            <span class="section-note" id="list-count"></span>
+          </div>
+          <ul class="mentor-list" id="mentor-list"></ul>
+          <p class="section-empty" id="chats-empty" hidden>No coffee chats right now. <a href="mentor_swipe.html">Find more mentors</a></p>
+        </section>
 
         <!-- Shown when nobody has been swiped right yet -->
         <div class="empty" id="empty" hidden>
@@ -449,7 +512,9 @@
 
   </div>
 
+  <script src="students_data.js"></script>
   <script src="mentors_data.js"></script>
+  <script src="mentorship_requests.js"></script>
   <script>
     // "?id=" tells messages.html which mentor was tapped.
     const NEXT_PAGE = "messages.html";
@@ -474,16 +539,20 @@
       return NEXT_PAGE === "#" ? "#" : `${NEXT_PAGE}?role=student&id=${encodeURIComponent(m.id)}`;
     }
 
-    function cardHTML(m) {
+    function cardHTML(m, isMentor) {
+      // Every card opens your chat with that mentor in Messages
+      const href = nextLink(m);
+      const label = `Open chat with ${esc(m.name)}${isMentor ? " (your mentor)" : ""}`;
       return `
         <li id="mentor-${esc(m.id)}">
-          <a class="mentor-card" href="${nextLink(m)}" aria-label="Open chat with ${esc(m.name)}">
+          <a class="mentor-card" href="${href}" aria-label="${label}">
           ${AVATAR}
           <div class="mentor-info">
             <span class="mentor-name">${esc(m.name)}</span>
             <span class="mentor-role">${esc(m.role)} · ${esc(m.year)}</span>
             <span class="mentor-company">${BUILDING}${esc(m.company)} · ${m.years} year${m.years === 1 ? "" : "s"}</span>
             <div class="tag-row">${m.careers.map(c => `<span class="tag">${esc(c)}</span>`).join("")}</div>
+            ${isMentor ? '<span class="mentor-badge">&#10003; Your mentor</span>' : ""}
           </div>
           <span class="next-btn" aria-hidden="true">${CHEVRON}</span>
           </a>
@@ -491,14 +560,26 @@
     }
 
     const decisions = loadDecisions();
-    const approved = MENTORS.filter(m => decisions[m.id] === "chat");
+    // Official mentors (they accepted your request) get their own section on top
+    const states = loadMentorship("student");
+    const myMentors = MENTORS.filter(m => states[m.id] === "accepted");
+    const mentorIds = new Set(myMentors.map(m => m.id));
+    // Only the mentors you added (swiped right on), minus your official mentors
+    // (plus anyone you were already chatting with when the demo starts)
+    const approved = MENTORS.filter(m =>
+      (decisions[m.id] === "chat" || COFFEE_CHAT_SEED.student.includes(m.id)) && !mentorIds.has(m.id));
 
-    if (approved.length) {
-      document.getElementById("mentor-list").innerHTML = approved.map(cardHTML).join("");
-      const count = document.getElementById("list-count");
-      count.textContent = `${approved.length} mentor${approved.length === 1 ? "" : "s"} on your list`;
-      count.hidden = false;
-      document.getElementById("list-actions").hidden = false;
+    if (myMentors.length || approved.length) {
+      const $ = id => document.getElementById(id);
+      $("my-mentors-section").hidden = !myMentors.length;
+      $("my-mentors-list").innerHTML = myMentors.map(m => cardHTML(m, true)).join("");
+      $("my-mentors-count").textContent = `${myMentors.length} mentor${myMentors.length === 1 ? "" : "s"}`;
+
+      $("chats-section").hidden = false;
+      $("mentor-list").innerHTML = approved.map(m => cardHTML(m, false)).join("");
+      $("list-count").textContent = approved.length ? `${approved.length} on your list` : "";
+      $("chats-empty").hidden = approved.length > 0;
+      $("list-actions").hidden = !approved.length;
 
       // Opened from a chat button on mentor_swipe.html (e.g. #mentor-ricky): scroll to that card.
       // The cards are added by this script, so the browser can't jump there on its own.

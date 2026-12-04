@@ -376,6 +376,13 @@
 
     /* ----- Replies to Your Posts ----- */
     /* "4 new": light blue, same as every other "new" in the app */
+    /* Pills on the action cards: space between the card title and the pill */
+    .card-text .new-count {
+      display: inline-block;
+      margin-left: 10px;
+      vertical-align: 2px;
+    }
+
     .new-count {
       padding: 4px 10px;
       border-radius: 999px;
@@ -724,7 +731,7 @@
 
             <div class="action-list">
               <a href="alumni_coffee_chat_list.html" class="action-card">
-                <span class="card-text">See Coffee Chat Requests <span class="new-count" id="chat-new-count" hidden></span><span class="card-sub">Students who'd like to chat with you</span></span>
+                <span class="card-text">See Coffee Chat Requests<span class="new-count" id="chat-new-count" hidden></span><span class="card-sub">Students who'd like to chat with you</span></span>
                 <span class="chevron-wrap">
                   <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6"></polyline>
@@ -733,7 +740,7 @@
               </a>
 
               <a href="match.html?role=mentor" class="action-card">
-                <span class="card-text">Make Your Mentorship Official<span class="card-sub">Approve or decline requests from students you've chatted with</span></span>
+                <span class="card-text">Make Your Mentorship Official<span class="new-count" id="mentorship-waiting-count" hidden></span><span class="card-sub">Approve or decline requests from students you've chatted with</span></span>
                 <span class="chevron-wrap">
                   <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <polyline points="9 18 15 12 9 6"></polyline>
@@ -854,6 +861,17 @@
       const pill = document.getElementById("chat-new-count");
       pill.hidden = !count;
       pill.textContent = `${count} new`;
+    })();
+
+    // "1 waiting" on the Make Your Mentorship Official card: mentorship
+    // requests the mentor hasn't approved or declined yet (same list as match.html)
+    (function () {
+      const states = loadMentorship("mentor");
+      const count = coffeeChatPeople("mentor").filter(p => states[p.id] === "incoming").length;
+      const pill = document.getElementById("mentorship-waiting-count");
+      pill.hidden = !count;
+      pill.textContent = `${count} waiting`;
+      pill.setAttribute("aria-label", `${count} mentorship request${count === 1 ? "" : "s"} waiting`);
     })();
   </script>
 </body>

@@ -270,6 +270,7 @@
     .pending-box,
     .approved-box,
     .declined-box,
+    .rejected-box,
     .ended-box {
       display: none;
     }
@@ -280,12 +281,21 @@
     .student-card[data-state="sent"] .pending-box,
     .student-card[data-state="accepted"] .approved-box,
     .student-card[data-state="declined"] .declined-box,
+    .student-card[data-state="rejected"] .rejected-box,
     .student-card[data-state="ended"] .ended-box {
       display: flex;
     }
 
+    /* "Ricky hasn't answered yet" after Check status */
+    .check-note {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
     .pending-box,
     .declined-box,
+    .rejected-box,
     .ended-box {
       flex-direction: column;
       align-items: flex-end;
@@ -738,6 +748,13 @@
             <span class="status pending">Waiting for ${esc(firstName(p))}...</span>
             <button type="button" class="update-btn" data-action="check">${ICON.refresh}Check status</button>
             <button type="button" class="text-btn" data-action="withdraw">Cancel request</button>
+            ${checkNote[p.id] ? `<span class="check-note" role="status">${esc(checkNote[p.id])}</span>` : ""}
+          </div>
+
+          <!-- (student) The mentor declined my request -->
+          <div class="rejected-box">
+            <span class="declined-text">${esc(firstName(p))} declined your request</span>
+            <button type="button" class="text-btn" data-action="request">Request again</button>
           </div>
 
           <!-- Official -->
@@ -787,21 +804,25 @@
     // ----- Emma and Ricky are both played in this demo -----
     // When one of them acts on the other, update the other person's side too,
     // e.g. Ricky accepts Emma -> Emma sees Ricky as her mentor (and his posts).
+    const isOtherPlayer = id => id === DEMO_USER[isStudent ? "mentor" : "student"].id;
     function mirrorToOtherSide(id, action) {
       const other = isStudent ? "mentor" : "student";
-      if (id !== DEMO_USER[other].id) return; // not the other demo person
+      if (!isOtherPlayer(id)) return; // not the other demo person
       const me = DEMO_USER[side].id;
       const theirNext = isStudent
-        ? { request: "incoming", check: "accepted" }[action]   // Emma asks / Ricky said yes
-        : { confirm: "accepted", unaccept: "sent" }[action];   // Ricky accepts / undoes it
-      if (!theirNext) return;
+        ? { request: "incoming", withdraw: null }[action]                 // Emma asks / cancels
+        : { confirm: "accepted", unaccept: "sent", decline: "rejected", undo: "sent" }[action]; // Ricky answers
+      if (theirNext === undefined) return;
       const theirs = loadMentorship(other);
-      theirs[me] = theirNext;
+      theirs[me] = theirNext === null ? "none" : theirNext;
       saveMentorship(other, theirs);
     }
 
+    // Notes under "Waiting for Ricky..." after pressing Check status
+    const checkNote = {};
+
     // ----- Button clicks -----
-    // Request -> sent, Check status -> accepted (simulated: they said yes),
+    // Request -> sent, Check status -> shows the mentor's real answer,
     // Accept -> "Are you sure?" -> Confirm -> accepted (Undo right after),
     // Decline -> declined, Undo -> back to their request
     list.addEventListener("click", e => {
@@ -819,6 +840,16 @@
         return;
       }
       confirming = null;
+
+      // Check status: only the mentor's real answer counts (Ricky answers on
+      // his side; demo mentors don't answer on their own)
+      if (action === "check") {
+        states = loadMentorship(side);
+        checkNote[id] = states[id] === "sent" ? `${firstName(visiblePeople().find(p => p.id === id) || { name: "They" })} hasn't answered yet.` : "";
+        render();
+        return;
+      }
+      delete checkNote[id];
       if (action === "confirm") justAccepted.add(id);
       if (action === "unaccept") justAccepted.delete(id);
 
@@ -831,8 +862,7 @@
         undo: "incoming",
         withdraw: undefined // Cancel request: back to "Request mentorship"
       }[action];
-      if (next === undefined) delete states[id];
-      else states[id] = next;
+      states[id] = next === undefined ? "none" : next;
       saveMentorship(side, states);
       mirrorToOtherSide(id, action);
       render();

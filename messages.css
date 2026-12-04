@@ -381,6 +381,23 @@
       line-height: 1.55;
     }
     .chat-start strong { color: var(--ink); font-size: 15px; font-weight: 800; }
+    /* "Coffee chat started!" under the first message of a new chat */
+    .chat-started {
+      align-self: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      max-width: 340px;
+      padding: 12px 20px;
+      border-radius: 18px;
+      background: var(--mint);
+      color: var(--accent-dark);
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .chat-started strong { font-size: 15px; font-weight: 800; }
     .chat-empty strong { margin-bottom: 7px; color: var(--ink); font-size: 16px; }
     .chat-empty p { max-width: 290px; font-size: 13px; line-height: 1.6; }
     .message-list[hidden], .composer-wrap[hidden], .chat-header[hidden] { display: none; }

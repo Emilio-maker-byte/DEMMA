@@ -472,18 +472,20 @@
     const countEl = document.getElementById("list-count");
     function render() {
       // Students Ricky already messaged (same list as Messages)
-      const messaged = new Set(STUDENTS.filter(s => mentorMessaged(s.id)).map(s => s.id));
-      const replied = STUDENTS.filter(s => messaged.has(s.id)).length;
+      // Demo students + Emma once she has added Ricky (mentorship_requests.js)
+      const REQUESTS = coffeeRequests();
+      const messaged = new Set(REQUESTS.filter(s => mentorMessaged(s.id)).map(s => s.id));
+      const replied = REQUESTS.filter(s => messaged.has(s.id)).length;
       const fresh = new Set(newRequestIds()); // not opened or messaged yet
-      countEl.textContent = `${STUDENTS.length} request${STUDENTS.length === 1 ? "" : "s"}`
+      countEl.textContent = `${REQUESTS.length} request${REQUESTS.length === 1 ? "" : "s"}`
         + (fresh.size ? ` · ${fresh.size} new` : "") + ` · ${replied} messaged`;
 
-      if (!STUDENTS.length) {
+      if (!REQUESTS.length) {
         list.innerHTML = `<li class="empty">No coffee chat requests right now.</li>`;
         return;
       }
 
-      list.innerHTML = STUDENTS.map(s => {
+      list.innerHTML = REQUESTS.map(s => {
         const done = messaged.has(s.id);
         return `
           <li class="request-card${done ? " messaged" : ""}">

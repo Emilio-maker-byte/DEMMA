@@ -128,6 +128,7 @@
     <script src="students_data.js"></script>
     <script src="mentors_data.js"></script>
     <script src="mentorship_requests.js"></script>
+    <script src="mentor_replies.js"></script>
     <script>
       const MESSAGE_KEY = "demma-messages-v3"; // v3: friendly first messages and replies
       const REQUEST_CHOICES_KEY = "demma-mentor-requests";
@@ -279,9 +280,21 @@
           .toUpperCase();
       }
 
+      // Emma and Ricky are the two accounts you can play, so their chat is ONE
+      // conversation both sides read and write (saved in this browser).
+      // Everyone else is a demo person who answers automatically.
+      const SHARED_KEY = SHARED_CHAT_KEY; // from mentorship_requests.js
+      const isShared = (peer) =>
+        peer.id === (isStudent ? DEMO_USER.mentor.id : DEMO_USER.student.id);
+      const otherRole = isStudent ? "mentor" : "student";
+
       function conversationKey(peer) {
-        return `${role}:${peer.id}`;
+        return isShared(peer) ? SHARED_KEY : `${role}:${peer.id}`;
       }
+
+      // Unread: shared chat keeps it per side, the others use one flag
+      const isUnread = (peer, thread) =>
+        isShared(peer) ? !!(thread.unreadFor && thread.unreadFor[role]) : !!thread.unread;
 
       function createRequest(peer) {
         if (!isStudent && peer.message) {
@@ -303,6 +316,14 @@
 
       // The mentor's first reply answers the student's opening message
       function createAlumniReply(peer, requestText) {
+        if (isStudent) {
+          return {
+            id: `reply-${peer.id}`,
+            sender: "mentor",
+            text: mentorReplyTo(peer, requestText, [], DEMO_USER.student.name),
+            createdAt: new Date().toISOString(),
+          };
+        }
         const focus = (peer.role || peer.major || "your career").toLowerCase();
         const studentName = isStudent ? "" : peer.name;
         return {
@@ -317,6 +338,10 @@
       const isDemoChat = (peer) => COFFEE_CHAT_SEED[role].includes(peer.id);
 
       function makeThread(peer) {
+        if (isShared(peer)) {
+          // Emma and Ricky's coffee chat so far (mentorship_requests.js)
+          return sharedChatSeed();
+        }
         // Demo chat: the opening message + the mentor's reply
         if (isDemoChat(peer)) {
           const request = createRequest(peer);
@@ -350,19 +375,18 @@
               requestChoices && requestChoices[student.id] === "chat",
           );
 
-      if (isStudent) {
-        // Demo: the student is already chatting with Ricky and Jordan
-        ["jordan", "ricky"].forEach((id) => {
-          const seeded = MENTORS.find((mentor) => mentor.id === id);
-          if (seeded && !peers.some((peer) => peer.id === id)) peers.unshift(seeded);
-        });
-      }
-      if (!isStudent) {
-        ["sam", "kaiden", "emma"].forEach((id) => {
-          const seeded = STUDENTS.find((student) => student.id === id);
-          if (seeded && !peers.some((peer) => peer.id === id))
-            peers.unshift(seeded);
-        });
+      // Your chats: the people you added (swiped right on / tapped Message),
+      // your official mentors or mentees, and anyone you already had a chat
+      // with. Emma shows up for Ricky only after she adds him.
+      {
+        const states = loadMentorship(role);
+        const known = coffeeChatPeople(role);
+        const pool = isStudent ? MENTORS : coffeeRequests();
+        pool
+          .filter((p) => states[p.id] === "accepted" || known.some((k) => k.id === p.id))
+          .forEach((p) => { if (!peers.some((peer) => peer.id === p.id)) peers.push(p); });
+        // Ricky's card for Emma uses her latest info (when she added him, etc.)
+        if (!isStudent) peers = peers.map((p) => pool.find((q) => q.id === p.id) || p);
       }
       if (requestedPeer && !peers.some((peer) => peer.id === requestedPeer.id))
         peers.unshift(requestedPeer);
@@ -372,7 +396,7 @@
         // Clean up chats the old version made up: a new (non-demo) chat whose
         // only messages were added automatically, not typed by anyone.
         const old = threads[key];
-        if (old && Array.isArray(old.messages) && !isDemoChat(peer)) {
+        if (old && Array.isArray(old.messages) && !isDemoChat(peer) && !isShared(peer)) {
           const auto = (m) => m.id === `request-${peer.id}` || m.id === `reply-${peer.id}`;
           const madeUp = isStudent
             ? old.messages.length > 0 && old.messages.every(auto)          // fake opener (+ fake reply)
@@ -386,6 +410,7 @@
         ) {
           threads[key] = makeThread(peer);
         } else if (
+          !isShared(peer) &&
           isDemoChat(peer) &&
           threads[key].messages.length === 1 &&
           threads[key].messages[0].id === `request-${peer.id}`
@@ -495,8 +520,9 @@
           preview.textContent = last ? last.text : "No messages yet. Say hi!";
           const dot = document.createElement("span");
           dot.className = "unread-dot";
-          dot.hidden = !thread.unread;
-          dot.setAttribute("aria-label", thread.unread ? "Unread message" : "");
+          const unread = isUnread(peer, thread);
+          dot.hidden = !unread;
+          dot.setAttribute("aria-label", unread ? "Unread message" : "");
 
           topline.append(name, time);
           copy.append(topline, descriptor, preview);
@@ -515,8 +541,8 @@
           const start = document.createElement("div");
           start.className = "chat-start";
           const firstName = peer.name.split(" ")[0];
-          start.innerHTML = `<strong>Start your coffee chat with ${firstName.replace(/[&<>"']/g, "")}</strong>
-            <span>Introduce yourself and share what you'd love to learn about. ${firstName.replace(/[&<>"']/g, "")} will reply here.</span>`;
+          start.innerHTML = `<strong>Start your ${isStudent ? "coffee chat" : "chat"} with ${firstName.replace(/[&<>"']/g, "")}</strong>
+            <span>Introduce yourself and share what you'd love to learn about. ${firstName.replace(/[&<>"']/g, "")}'s reply will show up here.</span>`;
           list.append(start);
           $("message-input").placeholder = `Say hi to ${firstName}...`;
           return;
@@ -538,12 +564,34 @@
           if (index === lastMine) {
             const status = document.createElement("span");
             status.className = "message-status";
-            status.textContent = index === thread.messages.length - 1 ? "✓ Sent" : "✓ Seen";
+            const seen = isShared(peer)
+              ? !!(thread.seenAt && thread.seenAt[otherRole] && thread.seenAt[otherRole] >= message.createdAt) ||
+                index !== thread.messages.length - 1
+              : index !== thread.messages.length - 1;
+            status.textContent = seen ? "✓ Seen" : "✓ Sent";
             time.append(" · ", status);
           }
           row.append(bubble, time);
           list.append(row);
         });
+        // Student started a new coffee chat and the mentor hasn't answered yet:
+        // say clearly that it worked (goes away once they reply)
+        if (
+          isStudent &&
+          thread.messages[0].sender === "student" &&
+          !thread.messages.some((m) => m.sender === "mentor")
+        ) {
+          const done = document.createElement("div");
+          done.className = "chat-started";
+          done.setAttribute("role", "status");
+          const firstName = peer.name.split(" ")[0];
+          const strong = document.createElement("strong");
+          strong.textContent = "✓ Coffee chat started!";
+          const span = document.createElement("span");
+          span.textContent = `${firstName} will see your message and reply here.`;
+          done.append(strong, span);
+          list.append(done);
+        }
         list.scrollTop = list.scrollHeight;
       }
 
@@ -551,9 +599,7 @@
         const peer = findPeer(id);
         if (!peer) return;
         activeId = id;
-        const thread = threads[conversationKey(peer)];
-        thread.unread = false;
-        conversationStore.save(threads);
+        markRead(peer);
         $("chat-avatar").textContent = peer.initials || initials(peer.name);
         $("chat-avatar").style.backgroundColor = peer.tint || "#C9EBDF";
         $("chat-name").textContent = peer.name;
@@ -577,7 +623,22 @@
         }
       }
 
+      // Opening a chat reads it; in the shared chat the other side sees "Seen"
+      function markRead(peer) {
+        threads = conversationStore.load();
+        const thread = threads[conversationKey(peer)];
+        if (!thread) return;
+        if (isShared(peer)) {
+          thread.unreadFor = Object.assign({}, thread.unreadFor, { [role]: false });
+          thread.seenAt = Object.assign({}, thread.seenAt, { [role]: new Date().toISOString() });
+        } else {
+          thread.unread = false;
+        }
+        conversationStore.save(threads);
+      }
+
       function addMessage(peer, sender, text) {
+        threads = conversationStore.load(); // pick up anything the other side sent
         const thread = threads[conversationKey(peer)];
         thread.messages.push({
           id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
@@ -585,11 +646,26 @@
           text,
           createdAt: new Date().toISOString(),
         });
-        thread.unread = activeId !== peer.id;
+        if (isShared(peer)) {
+          // The person who didn't send it has something new to read
+          const reader = sender === "student" ? "mentor" : "student";
+          thread.unreadFor = Object.assign({}, thread.unreadFor, { [reader]: true, [sender]: false });
+        } else {
+          thread.unread = activeId !== peer.id;
+        }
         conversationStore.save(threads);
       }
 
       function autoReply(peer, sentText) {
+        // Student account: the mentor answers what the student wrote, using
+        // that mentor's own role, company, careers... (mentor_replies.js)
+        if (isStudent) {
+          const history = threads[conversationKey(peer)].messages;
+          addMessage(peer, "mentor", mentorReplyTo(peer, sentText, history, DEMO_USER.student.name));
+          renderConversations();
+          if (activeId === peer.id) { renderMessages(peer); updateMentorshipButton(peer); }
+          return;
+        }
         const focus = (peer.role || peer.major || "your career").toLowerCase();
         // Student account: if the message matches a template, the mentor answers it
         const matched = isStudent ? mentorReplyFor(sentText, "", focus, false) : "";
@@ -621,6 +697,7 @@
         incoming: "Respond to request",
         accepted: "View mentorship",
         declined: "Request declined",
+        rejected: "Request declined",
         ended: "Mentorship ended",
       };
 
@@ -630,8 +707,8 @@
         btn.dataset.state = state;
         btn.textContent = MENTORSHIP_LABELS[state];
         // Mentors don't send requests: only show the button once a student has asked.
-        // Students: only after a real coffee chat (the mentor has written back).
-        const chatted = threads[conversationKey(peer)].messages.some((m) => m.sender === "mentor");
+        // Students: once they've started the coffee chat (sent a message).
+        const chatted = threads[conversationKey(peer)].messages.some((m) => m.sender === "student");
         btn.hidden = isStudent ? state === "none" && !chatted : state === "none";
       }
 
@@ -647,6 +724,11 @@
         } else {
           states[peer.id] = "sent";
           saveMentorship(role, states);
+          if (isShared(peer)) {
+            const theirs = loadMentorship("mentor");
+            theirs[DEMO_USER.student.id] = "incoming";
+            saveMentorship("mentor", theirs);
+          }
           addMessage(
             peer,
             role,
@@ -667,7 +749,9 @@
         $("message-input").value = "";
         renderMessages(peer);
         renderConversations();
-        window.setTimeout(() => autoReply(peer, text), 2000);
+        updateMentorshipButton(peer);
+        // Nobody answers automatically: messages wait for a real reply.
+        // (Emma <-> Ricky: switch roles to answer.)
       });
 
       $("message-input").addEventListener("keydown", (event) => {
@@ -681,11 +765,30 @@
         document.body.classList.remove("mobile-chat-active");
       });
 
+      window.addEventListener("storage", (event) => {
+        if (event.key !== MESSAGE_KEY) return;
+        threads = conversationStore.load();
+        const peer = findPeer(activeId);
+        if (peer && threads[conversationKey(peer)]) {
+          markRead(peer);
+          renderMessages(peer);
+          updateMentorshipButton(peer);
+        }
+        renderConversations();
+      });
+
       renderConversations();
       if (requestedPeer) {
         openConversation(requestedPeer.id, false);
       } else if (peers.length) {
-        openConversation(peers[0].id, false);
+        // Open the chat at the top of the list, but leave unread chats
+        // unread so you can see the dot (open one with a tap)
+        const byNewest = peers.slice().sort((a, b) => {
+          const t = (p) => new Date((latestMessage(threads[conversationKey(p)]) || {}).createdAt || 0);
+          return t(b) - t(a);
+        });
+        const first = byNewest.find((p) => !isUnread(p, threads[conversationKey(p)])) || byNewest[0];
+        openConversation(first.id, false);
       }
     </script>
   </body>
